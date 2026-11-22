@@ -26,7 +26,7 @@ Each row links to its plan file when one exists.
 
 | ID | Type | Title | Status | Detail | Updated | Next Action |
 | -- | ---- | ----- | ------ | ------ | ------- | ----------- |
-| `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-10-22 | Compatible Vitest/Vite patches, root checks, peers, smokes, and nine example audits pass; assess dev-only advisories and complete example/Docker matrix |
+| `0b959aed` | infrastructure | Review and plan Zacatl dependency updates | in-progress | [plan](active/0b959aed/plan.md) | 2026-10-29 | Read-only audit found four production advisory paths and four affected SQLite example locks; implement compatible security refresh in a separate approved task |
 | `19965b11` | improvement | Design reusable modular ServiceConfig composition | in-progress | [plan](active/19965b11/plan.md) | 2026-10-22 | Keep the PR description aligned with the breaking DI path move; complete the three-config transitive Vitest smoke test |
 | `0ab7e9b2` | improvement | Document real-world Zacatl Service composition lessons | in-progress | [plan](active/0ab7e9b2/plan.md) | 2026-10-22 | Website local 0.0.66 symlink and dev/API/HTML+JSON 404 checks pass; Mongo URI example corrected; update website dependency/lock after publication |
 | `f1080c66` | bug | Define restart behavior and clean up partial database connections | in-progress | [plan](active/f1080c66/plan.md) | 2026-10-22 | Pending-connect shutdown race fixed with regression and docs; run full release checks, then keep restart contract as follow-up |
@@ -37,6 +37,8 @@ Each row links to its plan file when one exists.
 | `a7728e13-5fd4-42bb-ab62-28693f428172` | improvement | Create a hand-drawn Zacatl Featured-card SVG | in-progress | [plan](active/a7728e13-5fd4-42bb-ab62-28693f428172/plan.md) | 2026-10-21 | Build a private SVG concept from verified modular-service architecture; keep it out of site and package assets until owner review |
 | `04b3e320` | task | Audit documentation for current source layout and public module paths | in-progress | [plan](active/04b3e320/plan.md) | 2026-10-22 | Archive-index link, MongoDB URI example, and ESLint source map corrected; HAWP Markdown index verified; broader doc consistency review remains |
 | `b74c989a` | bug | Restore the publish dry-run lint gate after the Service alias migration | in-progress | [plan](active/b74c989a/plan.md) | 2026-10-22 | Local publish dry-run passes; verify the pushed-head CI run before closing |
+| `e626bbee` | improvement | Plan a reusable React SSR pages integration and metadata contract | plan-ready | [plan](active/e626bbee/plan.md) | 2026-10-30 | Owner review the API/design questions; keep implementation and release outside this planning item |
+| `b115939e` | decision | Clarify APP_ENV and NODE_ENV roles and environment-specific MongoDB database naming | plan-ready | [plan](active/b115939e/plan.md) | 2026-10-31 | Compare env-var roles and propose safe per-product/per-environment MongoDB database selection; no implementation in this item |
 
 ## Blocked / Parked
 
