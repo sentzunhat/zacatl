@@ -229,8 +229,12 @@ try {
     process.exit(1);
   }
 
-  const packResult = JSON.parse(pack.output) as Array<{ filename: string }>;
-  const tarballName = packResult[0]?.filename;
+  const packResult = JSON.parse(pack.output) as
+    | Array<{ filename?: string }>
+    | Record<string, { filename?: string }>;
+  const tarballName = Array.isArray(packResult)
+    ? packResult[0]?.filename
+    : Object.values(packResult)[0]?.filename;
   if (tarballName == null) {
     console.error(`Could not read tarball name from npm pack output: ${pack.output}`);
     process.exit(1);
