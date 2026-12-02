@@ -286,6 +286,28 @@ current verification state are recorded below.
 - No runtime source, optional-peer range, unrelated dependency, or Zacatl
   package version was changed.
 
+#### Dependency inventory and path classification
+
+| Finding / path | Observed scope and risk | Implementation state |
+| --- | --- | --- |
+| body-parser | Root production tree at 2.3.0; high request-triggered DoS advisory. | Updated to 2.4.0. |
+| Undici | Root production 7.30.0; four SQLite example production locks at 6.29.0; high DoS/TLS/redirect advisories. | Root 7.30.3; examples 6.29.1, staying in each major. |
+| fast-uri | Root production tree at 4.2.1 and four nested 3.1.8 copies; moderate URI parsing advisories. | Updated to 4.2.4 and 3.1.9. |
+| ws / qs | Root production tree: ws 8.21.3 through @fastify/http-proxy; qs 6.16.0 through request parsing. | Updated to ws 8.23.1 and qs 6.17.1. |
+| glob / minimatch | Root production path: @fastify/static 10.1.6 → glob 13.0.7 → minimatch 10.2.6; moderate findings. Minimatch is also shared with dev tooling. | Remain unresolved. Existing parent ranges do not select a patched version; review parent majors or a scoped override and regression coverage. |
+| tar | Root dev path through sqlite3 6.0.1 / node-gyp; four SQLite example production locks use the same dependency family. High advisories affect tar 7.x; fix starts at 8.0.2. | Root moved 7.5.22 → 7.5.24 but remains vulnerable; example locks stay 7.5.22. No major override applied. |
+| cross-spawn | Root dev tooling through ESLint; critical Windows batch-file command injection when untrusted arguments reach batch files. | Updated 7.0.6 → 7.1.2 within major 7. Windows-specific behavior remains a regression test risk. |
+| follow-redirects | Root dev-only path through mongodb-memory-server; high finding. | Updated 1.16.1 → 1.16.3. |
+| http-proxy-middleware | Root dev dependency / optional peer tooling; high findings. | Updated 4.2.0 → 4.2.2; optional-peer range unchanged. |
+| Mongoose | Root dev dependency 9.11.2; production direct dependencies in both Mongo examples at 9.7.4 / 9.8.0; critical/high filter-sanitization advisories. | Root and both examples now use 9.13.1 in major 9; optional-peer range unchanged. |
+| TypeScript-ESLint | Root dev-only packages at 8.71.2; moderate findings in its parser/tooling tree. | Compatible 8.x packages updated to 8.74.0; TypeScript remains in the supported <6.1.0 peer range. |
+| Vite | Root and eight frontend dev-tooling locks; upstream critical dev-server RCE through 8.3.6 if the server is network-exposed. | Root and eight frontends use 8.3.8; the ninth example has no Vite resolution. |
+| @vitest/mocker | Root and a SQLite example already at patched 4.1.12. | No change. |
+
+Example-level npm audits now show five clean lockfiles and one remaining high
+tar finding in each of the four SQLite examples. The Postgres and Mongo
+examples audit clean after their applicable updates.
+
 #### Current audit findings and deferred decisions
 
 - Root full audit is reduced from 18 to 3 findings: moderate `glob` and
