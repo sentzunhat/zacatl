@@ -221,6 +221,10 @@ and GitHub latest release were rechecked as `0.0.66`. The existing open PR is
   publish dry-run. Nothing was published.
 - Docker smoke [46970309457](https://github.com/sentzunhat/zacatl/actions/runs/46970309457)
   passed all eight example containers, health checks, CRUD, and SPA smoke.
+- Repeated the Docker matrix on branch head
+  `14b6d371396de22c58c19412222c0ddc9c57e13a` in run
+  [46973489325](https://github.com/sentzunhat/zacatl/actions/runs/46973489325);
+  all eight examples passed again.
 - Dry-run compatibility fixes: `publish:dry:ci` now runs Vitest without file
   parallelism because parallel Mongo memory-server startup hit hosted
   `ETXTBSY`; consumer fixtures parse both array and object `npm pack --json`
