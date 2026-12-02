@@ -366,6 +366,36 @@ examples audit clean after their applicable updates.
   compatibility decision for the `@fastify/static` 11 dotfile behavior and
   SQLite `tar` 8 path. Do not claim the residual audits are clean.
 
+### Owner-approved patch release preparation — 2026-12-02
+
+After rechecking npm and GitHub, the owner authorized preparing the next patch
+version because `0.0.66` is already published. npm latest and the latest
+GitHub release remain `0.0.66`; the new `0.0.67` version is not published.
+Updated `package.json`, the root lock, all eight example lockfiles that embed
+the local Zacatl package, and `docs/changelog.md` for the `0.0.67` release
+candidate. The release changelog now records that `0.0.66` was published on
+2026-10-22. `.node-version` and `.npm-version` now match the already tested
+Node `26.14.0` and npm `12.2.3` toolchain, as do `packageManager` and CI/release
+workflow pins.
+
+**Directly verified:** root `npm ci` and `npm run prepublish:guard` pass;
+the guard confirms version/changelog alignment for
+`@sentzunhat/zacatl@0.0.67` and that `0.0.67` is not yet published. All nine
+example directories installed and their available builds completed under
+Node `26.14.0` / npm `12.2.3`; the Neutralino experiment has no production
+build scaffold, and npm 12 blocked native SQLite install scripts under
+example-local policy. No tag, merge, or npm publish has been made. Full
+publish dry-run, Docker, and PR CI for the updated `0.0.67` candidate are to
+be run on the updated PR head before review completion.
+
+The request to migrate the publisher is owned by existing P0 item
+`NPM-OIDC-001` (`c875af4f-bf21-452e-a60d-cb1efa4c3d9f`); it has been
+reactivated at
+`.hawp/work/active/c875af4f-bf21-452e-a60d-cb1efa4c3d9f/plan.md` rather than
+duplicated. Its plan is ready for review; actual npm/GitHub publisher
+settings and successful OIDC publication remain unverified and are outside
+this dependency PR.
+
 Sources: `.hawp/work/status/2026/11/28/0b959aed/status.md`, current root and
 example `package-lock.json` files, `.github/workflows/ci.yml`,
 `.github/workflows/docker-smoke.yml`, and upstream advisories:

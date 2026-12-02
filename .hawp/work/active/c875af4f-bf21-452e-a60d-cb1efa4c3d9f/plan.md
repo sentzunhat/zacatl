@@ -1,7 +1,8 @@
 # NPM-OIDC-001 — replace publish token with npm Trusted Publishing
 
-**UUID:** `NPM-OIDC-001` · **Type:** security/release · **Priority:** P0 · **Reported:** 2026-08-15
-**Status:** parked · **Owner:** agent (unassigned)
+**Legacy ID:** `NPM-OIDC-001` · **UUID:** `c875af4f-bf21-452e-a60d-cb1efa4c3d9f`
+**Type:** security/release · **Priority:** P0 · **Reported:** 2026-08-15
+**Status:** plan-ready · **Owner:** unassigned
 
 ## Schedule and deadline
 
@@ -83,9 +84,63 @@ still supplies `secrets.NPM_TOKEN` as `NODE_AUTH_TOKEN` to the publish step.
 implementation window. Complete and verify the migration before npm's January
 2027 policy cutoff; do not let the parked status push work past that deadline.
 
+## Reactivated — 2026-12-02
+
+The owner requested that the npm publishing path be changed before the January
+2027 cutoff. This existing item already owns that intent, so it was moved from
+`.hawp/work/parked/NPM-OIDC-001.md` to
+`.hawp/work/active/c875af4f-bf21-452e-a60d-cb1efa4c3d9f/plan.md`, assigned a
+canonical UUID, and retained its legacy ID `NPM-OIDC-001`; no duplicate work
+item was created. The item is `plan-ready`; implementation remains gated
+because the trusted publisher must be configured against verified npm/GitHub
+targets, and the first successful publish is a real external package
+publication.
+
+### Current evidence — 2026-12-02
+
+- npm's official token policy says direct publishing with bypass-2FA granular
+  access tokens is scheduled to end in January 2027, but does not specify an
+  exact cutoff day. Confirm the effective policy and account/package settings
+  again immediately before implementation.
+- `.github/workflows/release.yml` still passes `secrets.NPM_TOKEN` to
+  `NODE_AUTH_TOKEN` for `npm publish ./publish --access public --tag latest
+  --provenance`. The secret's token type and current npm Trusted Publisher
+  configuration were not inspected; do not assume either state.
+- The release workflow already has job-scoped `id-token: write`, and current
+  `package.json` declares npm `12.2.3`. npm documents Trusted Publishing from
+  npm 11.5.1 and dist-tag management from npm 12.2.0; the pinned CLI meets
+  both version floors. Actual OIDC trust and dist-tag settings remain
+  unverified.
+- `.github/workflows/release-tag.yml` automatically tags a verified main
+  commit after CI and dispatches the tag-driven `Release` workflow. That
+  workflow creates the GitHub Release after publishing. Review these coupled
+  stages together when changing the publisher; preserve the no-token exposure
+  to test/build steps and the existing release gates.
+- Dependency patch PR #191 prepares Zacatl `0.0.67` but is not merged or
+  published. It does not implement this OIDC item. Do not use a real release
+  of `0.0.67` as an unreviewed OIDC test; coordinate a safe staged or approved
+  first-publish verification path before the cutoff.
+- Scope overlap: current dependency item `0b959aed` pins the Node/npm release
+  toolchain, and active item `b74c989a` covers the publish dry-run lint gate.
+  Reconcile those plans before editing `.github/workflows/release.yml`.
+
+### Decision gate and next action
+
+The recommended direction remains npm Trusted Publishing (OIDC) for the
+GitHub-hosted tag release, with npm staged publishing as a reviewed fallback
+if the first-publish trust validation cannot be scheduled safely. Before code
+or settings changes, review and approve this plan, inspect the package's live
+npm Trusted Publisher settings without exposing credentials, verify the exact
+workflow identity, determine whether `NPM_TOKEN` is a bypass-2FA granular
+token, and book the required first successful publish within 48 hours of
+creating the npm trust configuration. Keep this item active until the publish
+path succeeds without a publish token and provenance is verified.
+
 ## References
 
 - npm Trusted Publishing: https://docs.npmjs.com/trusted-publishers/
 - npm access-token policy: https://docs.npmjs.com/about-access-tokens/
 - npm provenance: https://docs.npmjs.com/generating-provenance-statements/
 - GitHub Actions OIDC: https://docs.github.com/en/actions/reference/security/oidc
+- npm's 2026 granular-token direct-publish cutoff: January 2027; exact date
+  not specified in [npm access-token policy](https://docs.npmjs.com/about-access-tokens/)
