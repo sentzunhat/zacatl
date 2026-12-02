@@ -1,0 +1,128 @@
+# Checkpoint — Zacatl dependency security updates
+
+## 1. Title and provenance
+
+Project: public repository `sentzunhat/zacatl`; existing HAWP item
+`0b959aed-8edc-4173-a3da-cd23e61e5c3a`, “Audit and refresh Zacatl dependencies after 0.0.64.”
+Event window: 2026-10-15 through 2026-12-02. Checkpoint date: 2026-12-02.
+
+Sources checked: the task instructions; `.hawp/work/active/0b959aed/plan.md`;
+`.hawp/work/BACKLOG.md`; the Nov 28 companion status; `package.json`; all nine
+example lockfiles; npm registry and audit responses; root CI and Docker-smoke
+workflows; GitHub release metadata; and upstream package advisories linked
+from the plan. Verification is local to this branch unless a remote push
+result is stated below.
+
+## 2. Before → During → After
+
+- **Before:** the dependency review was active. The Nov 28 audit identified
+  vulnerable runtime and development resolutions, but no dependency files
+  had changed. The checkout was on `main` at
+  `ba5607aceae79e0e71d2e246ce5c3befac0e9fec`, with the dependency backlog,
+  plan, and Nov 28 status already modified/untracked. Those records were
+  preserved and carried into this branch.
+- **Earlier history:** the existing plan records compatible refreshes and
+  release reviews on Oct 16, 17, and 22. The Nov 28 pass added new advisory
+  findings and implementation candidates without changing dependency files.
+- **During:** checked Node `v26.3.0` / npm `11.17.0`, declared engines,
+  current npm advisories and versions, all example lockfiles, CI requirements,
+  and the Git workflow standard. Created
+  `chore/deps/package-security-updates` from the verified `main` head;
+  applied compatible security fixes, updated the existing HAWP plan/backlog,
+  ran local checks, committed, and pushed the branch.
+- **After:** implementation commit
+  `9a5fa241e2dbe5349d74bf12dfe2103cb5499742` is on
+  `origin/chore/deps/package-security-updates`. npm registry latest and the
+  GitHub latest release still identify Zacatl `0.0.66`; no package version
+  bump, merge, publication, or pull request occurred.
+
+## 3. Decisions and strategic impact
+
+Kept updates within existing package major lines. Root and example locks now
+include compatible fixes for body-parser, Undici, fast-uri, Mongoose,
+cross-spawn, follow-redirects, http-proxy-middleware, ws, TypeScript-ESLint,
+and the patched Vite 8.3 line. Vite was raised to `8.3.8` in the root and
+eight frontend manifests/locks. The ninth example,
+`examples/node-sqlite-store/`, does not resolve Vite. `@vitest/mocker@4.1.12`
+was already patched and was not changed.
+
+Did not force major overrides for the remaining findings. The root production
+tree retains moderate `glob` and `minimatch` advisories; the root full audit
+also retains high `tar`. Four SQLite example audits each retain one high
+`tar` finding. The `glob` / `minimatch` fixes require reviewing newer parent
+ranges, and the SQLite `tar` paths are constrained to tar 7 by
+`sqlite3@6.0.1` and `node-gyp`. These need a separate compatibility decision
+and install/build evidence.
+
+## 4. Verified completion vs planned or uncertain
+
+- **Verified complete:** `npm ci`; 85 test files / 766 tests;
+  `npm run type:check`; `npm run lint:silent` (0 errors, 45 warnings);
+  `npm run build`; `npm run check:optional-peers` (311 entrypoint builds);
+  `npm run smoke:consumers`; and `git diff --check` passed.
+- **Verified audit state:** root audit changed from 18 findings to 3; root
+  production-only audit changed from 7 to 2. Five example lockfiles audit
+  clean; the four SQLite examples retain one high `tar` advisory each. Audit
+  commands with those residual findings exit nonzero. The SQL consumer smoke
+  fixtures continue to show their Sequelize-owned `uuid` finding; this is
+  consumer fixture evidence, not a Zacatl runtime dependency update.
+- **Unproven / outstanding:** the eight-example Docker CRUD matrix and hosted
+  CI were not run. A local Docker-matrix command that included broad
+  temporary-data cleanup was rejected by the execution environment; no
+  containers were started. The full publish dry-run was not run because
+  `0.0.66` is already published and the task kept the version unchanged.
+- **Confidence boundary:** lockfile findings establish dependency presence,
+  not reachability of every vulnerable path in every consumer. Vite's upstream
+  critical advisory requires its dev server to be exposed to the network; the
+  selected `8.3.8` is past the upstream fixed `8.3.7` floor.
+
+## 5. Continuation state
+
+Current source of truth: `.hawp/work/active/0b959aed/plan.md` and the branch
+above. The item remains in progress. Next actions:
+
+1. Review compatible parent-major or scoped-override options for `glob` and
+   `minimatch`.
+2. Identify a supported route from SQLite's `tar@7` ranges to a patched
+   release without breaking native installation.
+3. After that compatibility review, run fresh installs and the eight-example
+   Docker CRUD matrix, then re-run root/example audits and hosted CI on a
+   review pull request.
+
+No owner input blocks the completed patch set. The remaining choices are open
+because they cross dependency major lines.
+
+## 6. Cross-project references
+
+Repository discovery checked the `sentzunhat` organization and `beltrd` user
+repository listings. `sentzunhat/zacatl` is the confirmed matching public
+repository. No matching `beltrd` repository was identified for this Zacatl
+dependency work. No other repository was changed.
+
+## 7. Execution record
+
+- **Mode:** EXECUTE.
+- **Branch:** `chore/deps/package-security-updates`, created from `main` at
+  `ba5607aceae79e0e71d2e246ce5c3befac0e9fec`.
+- **Implementation files:** root `package.json` / `package-lock.json`, eight
+  frontend `package.json` files and all nine example `package-lock.json`
+  files; `.hawp/work/BACKLOG.md`; the existing dependency plan; and the
+  Nov 28 companion status captured with its original event date.
+- **Implementation commit:**
+  `9a5fa241e2dbe5349d74bf12dfe2103cb5499742`, subject
+  `patched compatible dependency advisories and recorded verification in HAWP.`
+- **Push:** implementation branch push succeeded to
+  `origin/chore/deps/package-security-updates`. No pull request, merge, or
+  release was created.
+- **Checkpoint destination:** this file at
+  `.hawp/work/status/2026/12/02/0b959aed/status.md`. Its commit identifier is
+  reported in the execution response to avoid a self-referential commit hash.
+- **Memory:** no memory update was performed; the HAWP plan and this report
+  are the durable project records.
+- **Privacy:** public-repository review passed; the report uses
+  repository-relative paths and contains no credentials, personal contact
+  details, or machine-local paths.
+- **HAWP validation:** backlog consistency, evidence integrity, verification
+  clarity, and dead-link checks passed. Overall validation reports
+  pre-existing completeness failures in unrelated closed work records; no
+  closed record was changed for this task.
