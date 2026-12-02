@@ -264,3 +264,31 @@ peers; package-level overrides cannot govern those external package roots.
 The trial changes are being applied to the existing review branch and remain
 subject to hosted CI, publish dry-run, Docker smoke, and PR review. No release
 or publication occurred.
+
+## Final hosted verification — 2026-12-02
+
+The audit remediation was pushed to
+`chore/deps/package-security-updates` at
+`35f5386830942715d3f285c221030430570f9868` in the existing PR
+[sentzunhat/zacatl#191](https://github.com/sentzunhat/zacatl/pull/191).
+
+- Final lockfile audits: root full 0, root production-only 0, all nine
+  example locks 0 vulnerabilities.
+- Hosted PR CI
+  [46977658775](https://github.com/sentzunhat/zacatl/actions/runs/46977658775)
+  passed pending-release, CVE scan, and peer import.
+- Hosted publish dry-run
+  [46977674712](https://github.com/sentzunhat/zacatl/actions/runs/46977674712)
+  passed tests, type/lint/build, package preparation, optional peers,
+  consumer smoke, and npm dry-run. Nothing was published.
+- Hosted Docker matrix
+  [46977673688](https://github.com/sentzunhat/zacatl/actions/runs/46977673688)
+  passed all eight configured example containers, health, CRUD, and SPA
+  smoke.
+- The synthetic SQLite/Sequelize consumer fixtures can still report findings
+  in independently installed SQL peers. These are external consumer root
+  dependencies and cannot be overridden by Zacatl's published manifest; all
+  checked Zacatl example locks are clean.
+
+PR #191 remains open for maintainer review; no merge or publication occurred.
+The separate npm OIDC work item remains active for the January 2027 cutoff.

@@ -26,7 +26,7 @@ Each row links to its plan file when one exists.
 
 | ID | Type | Title | Status | Detail | Updated | Next Action |
 | -- | ---- | ----- | ------ | ------ | ------- | ----------- |
-| `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-02 | Run hosted CI, dry-publish and Docker smoke on the updated audit remediation; review PR #191; report SQL-owned external consumer audit findings separately |
+| `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-02 | Review PR #191 and record the outcome; keep independently installed SQL consumer findings separate from Zacatl's clean root/example audits |
 | `c875af4f-bf21-452e-a60d-cb1efa4c3d9f` | security | Replace npm publish token with GitHub Actions OIDC | plan-ready | [plan](active/c875af4f-bf21-452e-a60d-cb1efa4c3d9f/plan.md) | 2026-12-02 | Review and approve the trusted-publisher migration plan; implement and verify before npm's January 2027 cutoff |
 | `19965b11` | improvement | Design reusable modular ServiceConfig composition | in-progress | [plan](active/19965b11/plan.md) | 2026-10-22 | Keep the PR description aligned with the breaking DI path move; complete the three-config transitive Vitest smoke test |
 | `0ab7e9b2` | improvement | Document real-world Zacatl Service composition lessons | in-progress | [plan](active/0ab7e9b2/plan.md) | 2026-10-22 | Website local 0.0.66 symlink and dev/API/HTML+JSON 404 checks pass; Mongo URI example corrected; update website dependency/lock after publication |
