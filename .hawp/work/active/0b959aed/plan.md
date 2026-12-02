@@ -483,6 +483,10 @@ sqlite3's native install script where that peer is used.
   [46970309457](https://github.com/sentzunhat/zacatl/actions/runs/46970309457)
   passed all eight configured examples, including container health, CRUD, and
   SPA smoke.
+- Repeated the Docker matrix at final PR head
+  `14b6d371396de22c58c19412222c0ddc9c57e13a` in run
+  [46973489325](https://github.com/sentzunhat/zacatl/actions/runs/46973489325);
+  all eight example containers passed health, CRUD, and SPA smoke.
 - An initial parallel test attempt failed one Mongo memory-server suite with
   `spawn ETXTBSY`; the serial dry-run adjustment passed on hosted CI. A local
   Node 26 rerun with MongoDB 8.0.0 and file parallelism disabled passed all
