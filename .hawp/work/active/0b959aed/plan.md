@@ -361,3 +361,58 @@ example `package-lock.json` files, `.github/workflows/ci.yml`,
 [Vite](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7),
 [tar](https://github.com/advisories/GHSA-7c32-79xj-j3jp), and
 [Mongoose](https://github.com/advisories/GHSA-gg4r-jv3p-qx3c).
+
+### Dependency review PR verification — 2026-12-02
+
+The registry and GitHub latest release were rechecked before the review PR:
+`@sentzunhat/zacatl@0.0.66` remains npm `latest`, and the latest GitHub release
+is `v0.0.66`. The package version is unchanged. Node `v26.14.0` is the current
+Node 26 LTS and npm `12.2.3` is the current npm latest. The repository had
+declared `packageManager: npm@12.0.0` and pinned Node `26.3.0` in its CI and
+release workflows. This branch updates the package-manager declaration and
+workflow pins to Node `26.14.0` plus explicit npm `12.2.3` installs; both were
+used for local verification. Official references: [Node downloads](https://nodejs.org/en/download/current/),
+[Node release schedule](https://github.com/nodejs/Release), and
+[npm registry package](https://www.npmjs.com/package/npm).
+
+#### Remaining advisory parent review
+
+- **glob/minimatch:** current root path is `@fastify/static@10.1.6` →
+  `glob@13.0.7` → `minimatch@10.2.6`. Registry metadata shows
+  `@fastify/static@11.0.0` moves the parent to `glob@^14.0.0`, where
+  `glob@14.0.6` is outside the current advisory range and resolves patched
+  `minimatch@11.0.10`. However, v11 changes the default for serving dotfiles
+  from `allow` to `ignore`; this changes observable static-file behavior.
+  Keeping v10 and forcing glob/minimatch across the declared major ranges is
+  also unverified. Defer this path from this compatible patch set pending
+  explicit compatibility policy and regression coverage.
+- **tar:** current root and SQLite example path is `sqlite3@6.0.1` /
+  `node-gyp@12.4.0` → `tar@7.5.24`. `sqlite3@6.0.1` declares tar `^7.5.10`
+  and peer `node-gyp@12.x`; `node-gyp@12.4.0` declares tar `^7.5.7`. Current
+  patched tar is `8.0.5`; current `node-gyp@13.1.0` still declares tar 7 and
+  does not satisfy sqlite3's node-gyp peer. A tar 8 override crosses both
+  parents' declared major ranges, so no override was made without native
+  install/build evidence.
+
+#### Local verification under latest Node/npm
+
+- **Passed:** root install, type-check, lint (0 errors; 45 warnings), build,
+  optional-peer checks (311 entrypoint builds), consumer smoke, and all 766
+  tests. The first full test run had a shared MongoDB 8.2.6 download/MD5 lock
+  failure; rerunning with the already cached MongoDB 8.0.0 and Vitest
+  `--fileParallelism=false` passed all 85 files and 766 tests.
+- **Passed:** clean install and build across all nine example directories.
+  The Neutralino experiment has no committed lockfile; it used a no-save,
+  no-lock install and its build script reports that no production build is
+  scaffolded. npm 12 blocked SQLite example install scripts under each
+  example's allow-scripts policy; installs and TypeScript/Vite builds passed.
+  Docker CRUD matrix remains the check for actual container/native runtime
+  behavior.
+- **Audit residuals:** root full audit reports 2 moderate (`glob`,
+  `minimatch`) and 1 high (`tar`); root `--omit=dev` reports the 2 moderates.
+  Five example audits are clean; four SQLite example audits each report the
+  same high `tar` advisory. These findings are documented as unresolved, not
+  passing audits.
+- `git diff --check` passed before the final HAWP/CI edits. Docker matrix and
+  hosted CI are pending on the review PR. No publish dry-run or version bump
+  is included because `0.0.66` is already published.
