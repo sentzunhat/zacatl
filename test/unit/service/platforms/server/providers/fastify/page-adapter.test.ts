@@ -40,8 +40,9 @@ describe('FastifyPageAdapter', () => {
       expect(mockServer.register).toHaveBeenCalledOnce();
       const firstCall = mockServer.register.mock.calls[0];
       expect(firstCall).toBeDefined();
-      const [, options] = firstCall as [unknown, { root?: string; prefix?: string }];
+      const [, options] = firstCall as [unknown, { root?: string; prefix?: string; dotfiles?: string }];
       expect(options.root).toBe('/dist/client');
+      expect(options.dotfiles).toBe('ignore');
     });
 
     it('should include prefix when provided', () => {

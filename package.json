@@ -167,7 +167,7 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@fastify/http-proxy": "^11.6.4",
-    "@fastify/static": "^10.1.6",
+    "@fastify/static": "^11.0.0",
     "express": "^5.3.0",
     "fastify": "^5.12.7",
     "fastify-type-provider-zod": "^7.0.0",
@@ -999,6 +999,12 @@
     "postcss": "^8.5.19",
     "sequelize": {
       "uuid": "^11.1.1"
+    },
+    "sqlite3": {
+      "tar": "^8.1.0"
+    },
+    "node-gyp": {
+      "tar": "^8.1.0"
     }
   },
   "allowScripts": {

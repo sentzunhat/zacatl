@@ -240,3 +240,27 @@ work remains the separate active HAWP item
 `c875af4f-bf21-452e-a60d-cb1efa4c3d9f`; publisher settings and a successful
 trusted publish are unverified. The unrelated dirty
 `docs/guidelines/project-context.md` remains untouched.
+
+## Follow-up: remaining npm audit fixes — 2026-12-02
+
+The owner asked to complete the remaining dependency audits on the existing
+review branch. In an isolated worktree, current npm reports were rechecked;
+the remaining root paths were `@fastify/static` → glob/minimatch and
+`sqlite3`/`node-gyp` → tar.
+
+**Directly verified in the trial worktree:** `@fastify/static@11.0.0` resolves
+glob 14.0.7 and minimatch 11.0.10; SQLite and node-gyp resolve tar 8.1.0 via
+scoped overrides. Root full and production-only audits, and all nine example
+audits, report zero findings. All 85 test files / 766 tests, type checks,
+lint (zero errors), build, optional-peer checks, consumer smoke, and nine
+example installs/builds passed. A live Fastify smoke served a normal file
+(HTTP 200) and hid a dotfile (HTTP 404) with explicit `dotfiles: 'ignore'`.
+
+The SQLite examples explicitly allow `sqlite3@6.0.1` lifecycle scripts under
+npm 12. Their `npm ci` and build checks passed. Synthetic SQL consumer fixtures
+may still report advisories in their independently installed SQLite/Sequelize
+peers; package-level overrides cannot govern those external package roots.
+
+The trial changes are being applied to the existing review branch and remain
+subject to hosted CI, publish dry-run, Docker smoke, and PR review. No release
+or publication occurred.
