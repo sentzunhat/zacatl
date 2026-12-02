@@ -460,3 +460,38 @@ used for local verification. Official references: [Node downloads](https://nodej
 - `git diff --check` passed before the final HAWP/CI edits. Docker matrix and
   hosted CI are pending on the review PR. No publish dry-run or version bump
   is included because `0.0.66` is already published.
+
+#### Updated review PR verification — 2026-12-02
+
+The owner approved preparing patch `0.0.67` and running the full hosted review
+checks. Registry guard confirms `0.0.67` is not published. To make the dry-run
+compatible with pinned npm 12, the branch serializes Vitest file execution for
+the dry-publish command and updates the consumer smoke helper for npm 12's
+object-shaped `npm pack --json` output. The fixture now explicitly allows
+sqlite3's native install script where that peer is used.
+
+- Hosted CI on final implementation head
+  `f121efc6b24540b3d5ca62147758e401c3be30d3` passed pending-release, production
+  CVE scan, and peer-install checks. PR-conditional publish and Docker jobs
+  remain skipped by design.
+- Manual publish dry-run
+  [46972648849](https://github.com/sentzunhat/zacatl/actions/runs/46972648849)
+  passed all 766 tests, type checks, lint, build, publish preparation, 311
+  optional-peer entrypoint checks, consumer install/build smokes, and npm
+  publish dry-run. No publication occurred.
+- Manual Docker smoke
+  [46970309457](https://github.com/sentzunhat/zacatl/actions/runs/46970309457)
+  passed all eight configured examples, including container health, CRUD, and
+  SPA smoke.
+- An initial parallel test attempt failed one Mongo memory-server suite with
+  `spawn ETXTBSY`; the serial dry-run adjustment passed on hosted CI. A local
+  Node 26 rerun with MongoDB 8.0.0 and file parallelism disabled passed all
+  85 files / 766 tests. The system default Node 18/npm 8 is below this repo's
+  pin; explicit Node 26.14.0 was used locally.
+
+The open PR is
+[sentzunhat/zacatl#191](https://github.com/sentzunhat/zacatl/pull/191), current
+head `f121efc6b24540b3d5ca62147758e401c3be30d3`. The root full audit still has
+2 moderate `glob`/`minimatch` and 1 high `tar`; four SQLite example audits
+retain high `tar`. These compatibility risks remain outside this patch set.
+The prior pending-verification statements above are superseded by this result.
