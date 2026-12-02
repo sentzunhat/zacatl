@@ -173,3 +173,9 @@ dependency work. No other repository was changed.
   present; the next action is maintainer review and a separate compatibility
   decision on the static dotfile behavior and SQLite tar-major path. No
   release or publication is authorized by this checkpoint.
+- After the HAWP-only follow-up commit, PR synchronization CI
+  [46951205235](https://github.com/sentzunhat/zacatl/actions/runs/46951205235)
+  and manual CI [46951272233](https://github.com/sentzunhat/zacatl/actions/runs/46951272233)
+  both passed at head `4b5d2e86b743ac019bfc33786485ff9915f48cba`. The earlier
+  Docker matrix passed on `f42ae717`; that later commit changed HAWP records
+  only, leaving implementation and workflows identical.

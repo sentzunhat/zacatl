@@ -356,6 +356,12 @@ examples audit clean after their applicable updates.
   `chore/deps/package-security-updates`. The implementation and toolchain
   checks were run at `f42ae71771c25e07f9f4bbccef9351c54a0093f5`; no merge,
   publish, or release was performed. Package version remains `0.0.66`.
+- After the HAWP-only follow-up, PR synchronization CI run
+  [46951205235](https://github.com/sentzunhat/zacatl/actions/runs/46951205235)
+  passed on head `4b5d2e86b743ac019bfc33786485ff9915f48cba`; the manually
+  dispatched CI run [46951272233](https://github.com/sentzunhat/zacatl/actions/runs/46951272233)
+  passed on the same head. The Docker run was completed before that docs-only
+  follow-up, at `f42ae717`; application and workflow files were unchanged.
 - Keep this item active for review of the patch-only PR and a separate
   compatibility decision for the `@fastify/static` 11 dotfile behavior and
   SQLite `tar` 8 path. Do not claim the residual audits are clean.
