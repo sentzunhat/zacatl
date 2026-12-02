@@ -344,13 +344,21 @@ examples audit clean after their applicable updates.
   nine example lockfiles were audited: five are clean; the four SQLite
   examples each retain one high tar finding. The audit exit failures are
   documented residuals, not passing checks.
-- **Not run:** local Docker CRUD matrix and remote CI. The branch has not been
-  merged or published. The publish dry-run guard cannot be used for the
-  already-published `0.0.66` baseline without a version bump.
-- Next: review the `glob`/`minimatch` parent-major choices and a compatible
-  tar 8 path; then run lockfile install, example build/Docker smoke, audits,
-  and hosted CI on a review PR. Keep this item active until residual audits
-  and the applicable CI/release gates are resolved.
+- **Passed on the review PR:** hosted CI run
+  [46950424981](https://github.com/sentzunhat/zacatl/actions/runs/46950424981)
+  passed the pending-release check, production CVE scan, and peer-install
+  check. Publish dry-run and the integrated Docker job were correctly skipped
+  by the PR workflow because there is no new package version and no opt-in
+  label. The separate eight-example Docker CRUD matrix
+  [46950334556](https://github.com/sentzunhat/zacatl/actions/runs/46950334556)
+  completed successfully for all eight configured examples.
+- Review PR: [#191](https://github.com/sentzunhat/zacatl/pull/191), branch
+  `chore/deps/package-security-updates`. The implementation and toolchain
+  checks were run at `f42ae71771c25e07f9f4bbccef9351c54a0093f5`; no merge,
+  publish, or release was performed. Package version remains `0.0.66`.
+- Keep this item active for review of the patch-only PR and a separate
+  compatibility decision for the `@fastify/static` 11 dotfile behavior and
+  SQLite `tar` 8 path. Do not claim the residual audits are clean.
 
 Sources: `.hawp/work/status/2026/11/28/0b959aed/status.md`, current root and
 example `package-lock.json` files, `.github/workflows/ci.yml`,

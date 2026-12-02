@@ -155,9 +155,21 @@ dependency work. No other repository was changed.
   default; tar 8 remains outside the current sqlite3/node-gyp declared ranges.
   Neither compatibility change was forced in this patch set.
 
-### Current continuation state
+### Hosted review result
 
-The review PR and hosted Docker/CI verification are the next steps. Keep this
-HAWP item in progress until remote check results have been read back and the
-remaining advisory and release decisions are recorded. No merge or release is
-authorized by this checkpoint.
+- Open review PR: [#191](https://github.com/sentzunhat/zacatl/pull/191),
+  `chore/deps/package-security-updates`; implementation commit tested:
+  `f42ae71771c25e07f9f4bbccef9351c54a0093f5`.
+- CI run [46950424981](https://github.com/sentzunhat/zacatl/actions/runs/46950424981)
+  passed the pending-release check, production CVE scan, and peer-install
+  check. Publish dry-run and integrated Docker checks were skipped by the
+  repository's PR workflow because no release version is pending and the PR
+  has no opt-in labels.
+- Manually dispatched Docker matrix
+  [46950334556](https://github.com/sentzunhat/zacatl/actions/runs/46950334556)
+  completed successfully: all eight configured example containers built,
+  became healthy, passed CRUD and SPA root smoke, and tore down.
+- PR remains open and unmerged. The dependency audit residuals are still
+  present; the next action is maintainer review and a separate compatibility
+  decision on the static dotfile behavior and SQLite tar-major path. No
+  release or publication is authorized by this checkpoint.

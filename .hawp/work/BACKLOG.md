@@ -26,7 +26,7 @@ Each row links to its plan file when one exists.
 
 | ID | Type | Title | Status | Detail | Updated | Next Action |
 | -- | ---- | ----- | ------ | ------ | ------- | ----------- |
-| `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-02 | Review PR for compatible advisory refresh and latest Node/npm pins; keep glob behavior and tar major override deferred pending compatibility evidence |
+| `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-02 | Review PR #191; decide separately whether to accept static dotfile behavior changes and test a tar 8 override against native SQLite installs |
 | `19965b11` | improvement | Design reusable modular ServiceConfig composition | in-progress | [plan](active/19965b11/plan.md) | 2026-10-22 | Keep the PR description aligned with the breaking DI path move; complete the three-config transitive Vitest smoke test |
 | `0ab7e9b2` | improvement | Document real-world Zacatl Service composition lessons | in-progress | [plan](active/0ab7e9b2/plan.md) | 2026-10-22 | Website local 0.0.66 symlink and dev/API/HTML+JSON 404 checks pass; Mongo URI example corrected; update website dependency/lock after publication |
 | `f1080c66` | bug | Define restart behavior and clean up partial database connections | in-progress | [plan](active/f1080c66/plan.md) | 2026-10-22 | Pending-connect shutdown race fixed with regression and docs; run full release checks, then keep restart contract as follow-up |
