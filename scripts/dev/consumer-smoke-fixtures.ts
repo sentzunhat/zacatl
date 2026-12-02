@@ -260,6 +260,7 @@ try {
         '@sentzunhat/zacatl': tarballPath,
         ...fixture.dependencies,
       },
+      allowScripts: fixture.dependencies.sqlite3 == null ? {} : { sqlite3: true },
       devDependencies: {
         '@types/node': '^26.1.1',
         typescript: '^6.0.3',
