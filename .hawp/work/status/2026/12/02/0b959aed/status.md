@@ -126,3 +126,38 @@ dependency work. No other repository was changed.
   clarity, and dead-link checks passed. Overall validation reports
   pre-existing completeness failures in unrelated closed work records; no
   closed record was changed for this task.
+
+## Continuation update — 2026-12-02
+
+### Verified after the previous checkpoint state
+
+- npm and GitHub release checks still report `0.0.66`; no package version
+  bump was made. Official Node 26 LTS is `26.14.0` and npm latest is `12.2.3`.
+  Before this update Zacatl declared npm `12.0.0` and CI/release jobs pinned
+  Node `26.3.0`; this branch now aligns those declarations and jobs to the
+  tested versions.
+- The full test suite passed on the retry with 85 files and 766 tests using
+  Node `26.14.0`, npm `12.2.3`, MongoDB `8.0.0`, and Vitest file parallelism
+  disabled. The initial attempt against the local 8.2.6 archive failed its
+  MD5 check and reported a shared-lock race; its cached files were not removed.
+- Root type-check, lint (0 errors, 45 warnings), build, optional-peer checks
+  (311 builds), and consumer smoke passed as previously recorded under this
+  same Node/npm pair. All nine examples installed and their available build
+  scripts completed; the Neutralino example uses no committed lock and only
+  reports that production build scaffolding is not present. npm 12 blocked
+  native SQLite install scripts under example-local allow-scripts policies;
+  the hosted Docker matrix is still needed to verify container installs and
+  CRUD behavior.
+- Rechecked audits: root full 3 (2 moderate `glob`/`minimatch`, 1 high `tar`),
+  root production-only 2 moderate, five examples clean, and four SQLite
+  examples each 1 high `tar`. The registry `@fastify/static@11` parent
+  candidate brings in patched glob/minimatch but changes the dotfile serving
+  default; tar 8 remains outside the current sqlite3/node-gyp declared ranges.
+  Neither compatibility change was forced in this patch set.
+
+### Current continuation state
+
+The review PR and hosted Docker/CI verification are the next steps. Keep this
+HAWP item in progress until remote check results have been read back and the
+remaining advisory and release decisions are recorded. No merge or release is
+authorized by this checkpoint.
