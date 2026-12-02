@@ -203,3 +203,36 @@ HAWP `work validate` now passes backlog consistency for the reactivated item,
 evidence integrity, verification clarity, and dead-link checks. Overall
 validation still reports pre-existing closed-record completeness and legacy
 filename issues; no unrelated closed work item was changed.
+
+## Follow-up: hosted validation on `0.0.67` — 2026-12-02
+
+The owner approved a reviewable `0.0.67` patch candidate; npm registry latest
+and GitHub latest release were rechecked as `0.0.66`. The existing open PR is
+[sentzunhat/zacatl#191](https://github.com/sentzunhat/zacatl/pull/191) on
+`chore/deps/package-security-updates`, final tested implementation head
+`f121efc6b24540b3d5ca62147758e401c3be30d3`.
+
+- Hosted PR CI [46972664027](https://github.com/sentzunhat/zacatl/actions/runs/46972664027)
+  passed pending-release, production CVE, and peer-install checks. Conditional
+  publish and Docker jobs were skipped; they were run manually below.
+- Hosted publish dry-run [46972648849](https://github.com/sentzunhat/zacatl/actions/runs/46972648849)
+  passed end to end: 766 tests, type checks, lint, build, package preparation,
+  311 optional-peer checks, consumer fixture audits/install/builds, and npm
+  publish dry-run. Nothing was published.
+- Docker smoke [46970309457](https://github.com/sentzunhat/zacatl/actions/runs/46970309457)
+  passed all eight example containers, health checks, CRUD, and SPA smoke.
+- Dry-run compatibility fixes: `publish:dry:ci` now runs Vitest without file
+  parallelism because parallel Mongo memory-server startup hit hosted
+  `ETXTBSY`; consumer fixtures parse both array and object `npm pack --json`
+  formats and explicitly permit sqlite3's native install script where used.
+  The local serial test run with Node 26.14.0 and MongoDB 8.0.0 passed all 85
+  files / 766 tests. System-default Node 18/npm 8 is not the repository pin.
+- Existing audit residuals remain unchanged: 2 moderate root
+  `glob`/`minimatch`, 1 high root `tar`, and a high `tar` finding in each of
+  four SQLite example audits. No major override was forced.
+
+PR is open and unmerged. `0.0.67` remains an unpublished candidate. npm OIDC
+work remains the separate active HAWP item
+`c875af4f-bf21-452e-a60d-cb1efa4c3d9f`; publisher settings and a successful
+trusted publish are unverified. The unrelated dirty
+`docs/guidelines/project-context.md` remains untouched.
