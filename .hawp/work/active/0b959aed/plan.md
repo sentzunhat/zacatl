@@ -541,6 +541,25 @@ Trial worktree verification on Node 26.14.0/npm 12.2.3:
   SQLite examples' own locks are clean; retain the smoke results as
   consumer-owned findings rather than attributing them to Zacatl's package.
 
-This trial is being transferred to PR #191 for hosted CI, publish dry-run,
-Docker smoke, and final full/example audits. Keep the work item active until
-those hosted checks complete and maintainer review resolves the open PR.
+#### Final branch verification — 2026-12-02
+
+The remediation is committed at `35f5386830942715d3f285c221030430570f9868`
+on `chore/deps/package-security-updates`. Repeated audits against the final
+branch lockfiles report 0 root findings, 0 root production findings, and 0
+findings in each of the nine example lockfiles.
+
+- Hosted PR CI
+  [46977658775](https://github.com/sentzunhat/zacatl/actions/runs/46977658775)
+  passed pending-release, production CVE scan, and peer-install checks.
+- Hosted publish dry-run
+  [46977674712](https://github.com/sentzunhat/zacatl/actions/runs/46977674712)
+  passed end to end: all 766 tests, type-check, lint, build, package prep,
+  optional-peer checks, consumer smoke, and npm publish dry-run. No package
+  was published.
+- Hosted Docker smoke
+  [46977673688](https://github.com/sentzunhat/zacatl/actions/runs/46977673688)
+  passed all eight example containers, health checks, CRUD, and SPA smoke.
+
+The PR remains open for review; no merge, tag, or release occurred. Keep the
+HAWP item active until the review outcome is recorded. The npm OIDC migration
+remains a separate active work item.
