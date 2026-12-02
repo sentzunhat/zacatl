@@ -4,7 +4,7 @@
 **UUID:** `0b959aed-8edc-4173-a3da-cd23e61e5c3a`
 **Type:** infrastructure
 **Reported:** 2026-10-15
-**Status:** plan-ready · **Priority:** P2
+**Status:** in-progress · **Priority:** P2
 
 ---
 
