@@ -176,3 +176,166 @@ in those paths changed in this dependency slice. The full example build and
 Docker matrix were not rerun. Keep this item active until compatible handling
 of the remaining development findings and the broader compatibility matrix
 are decided and verified.
+
+### Targeted Dependabot review — 2026-11-28
+
+Reviewed the Nov 28 GitHub Dependabot digest against every repository
+`package-lock.json` and current GitHub advisories. No manifests or lockfiles
+were changed. Detailed evidence and the test environment limitation are in
+`.hawp/work/status/2026/11/28/0b959aed/status.md`.
+
+#### Investigation findings
+
+- **Confirmed, critical/high, production dependency tree:** root
+  `package-lock.json` resolves `body-parser@2.3.0` and `undici@7.30.0`;
+  three example locks resolve `undici@6.29.0`. The advisories require
+  `body-parser@2.4.0` / `1.20.9` and `undici@6.29.1`, `7.30.1`, or `8.12.2`
+  respectively. Body-parser's compressed request path can terminate the
+  process on one crafted request when parsing is mounted; Undici's vulnerable
+  Fetch path can terminate a Node process on a malicious response.
+- **Confirmed, critical/high, production example dependency:**
+  `examples/express-mongodb-react/package-lock.json` resolves
+  `mongoose@9.7.4`; `examples/fastify-mongodb-react/package-lock.json` resolves
+  `mongoose@9.8.0`. Both predate the `9.9.2` critical fix for
+  `countDocuments()` filter sanitization and the `9.11.4` high fix for
+  connection-level `sanitizeFilter`. Root `mongoose@9.11.2` is dev-only and
+  clears the critical threshold but not the later high fix. Zacatl declares
+  Mongoose as an optional peer; exploitability depends on a consumer's Mongoose
+  query path and attacker-controlled filters.
+- **Confirmed, production transitive dependency:** root
+  `package-lock.json` resolves `fast-uri@4.2.1` and four nested
+  `fast-uri@3.1.8` copies. All are below the advisory fixes `4.2.3` and
+  `3.1.9`. Impact depends on using the affected URI parsing/normalization
+  behavior with attacker-controlled references or host-policy checks; source
+  inspection did not prove those specific options are invoked by Zacatl.
+- **Confirmed, critical but development-only:** root and all nine example
+  locks resolve `vite@8.3.5`. The digest's CVE-2026-112942 fix is already
+  included in 8.3.5, but the newer critical GHSA-p4f5-76q4-ffq7 affects
+  8.3.0–8.3.6 and is fixed in 8.3.7. Exploitation requires the Vite dev
+  server to be exposed to the network; recommend at least 8.3.7 after the
+  registry/release check at implementation time.
+- **Already patched in inspected locks:** root and
+  `examples/fastify-sqlite-react/package-lock.json` contain
+  `@vitest/mocker@4.1.12`, the fix for the digest's `4.1.11` alert. No change
+  is indicated for this package based on that alert.
+
+#### Reviewable fix slices
+
+1. **Runtime/transitive security patch set (high):** update body-parser,
+   Undici, and all `fast-uri` copies within compatible majors in the root and
+   affected example lockfiles. Verify root production audit, all affected
+   example audits, Express compressed-body handling, and Fastify/example
+   smokes.
+2. **Mongoose security patch set (high):** align the root dev dependency and
+   both MongoDB example dependencies/locks to at least `9.11.4` (re-check
+   current advisory and registry state first). Keep the public optional-peer
+   range semver-compatible; verify Mongoose adapter tests and both Mongo
+   example builds/smokes. Do not change the peer's major line without review.
+3. **Vite dev-tooling security patch set (critical advisory, dev-only):**
+   update root and all nine example lockfiles to at least `8.3.7`, then run
+   the Vite-backed example build/smoke matrix. Keep the advisory's network
+   exposure precondition explicit.
+4. **No-op confirmation:** retain `@vitest/mocker@4.1.12`; confirm its alert
+   stays resolved against the current default branch before any further
+   Vitest update.
+
+These were candidate slices under this existing dependency-audit work item.
+The owner authorized implementation on 2026-12-02; the implementation and
+current verification state are recorded below.
+
+### Compatible security update implementation — 2026-12-02
+
+#### Evidence checked
+
+- Repository root was `sentzunhat/zacatl`; starting branch `main` and HEAD
+  `ba5607aceae79e0e71d2e246ce5c3befac0e9fec`, with no upstream changes after
+  `git fetch origin main`. Node was `v26.3.0`, npm `11.17.0`, matching the
+  repository's declared Node `>=26.0.0` and npm `>=11.0.0` engines.
+- The root manifest, nine example lockfiles, example manifests, CI workflows,
+  and npm audit trees were inspected. The checked package is `0.0.66`; npm
+  registry latest and the GitHub latest release both still report `0.0.66`
+  (GitHub release `v0.0.66`, published 2026-10-22). No version bump was made.
+- The initial root audit reported 18 findings (1 critical, 7 high,
+  10 moderate); `npm audit --omit=dev` reported 7 production-path findings
+  (3 high, 4 moderate). The nine example audits exposed Mongoose critical
+  findings in both Mongo examples and high findings in the four SQLite
+  examples. This is current lockfile evidence, not proof that every vulnerable
+  code path is reachable in every consumer deployment.
+- Current npm registry versions checked included body-parser `2.4.0`, Undici
+  `8.14.0`, fast-uri `4.2.4`, Mongoose `9.13.1`, Vite `8.4.1`,
+  `@typescript-eslint/eslint-plugin` `8.74.0`, cross-spawn `8.0.0`, ws
+  `8.23.1`, tar `8.0.5`, and http-proxy-middleware `4.2.2`. For compatibility,
+  updates below stay in existing major lines; the Vite fix uses the minimal
+  patched Vite 8.3 line at `8.3.8` rather than moving to 8.4.
+
+#### Updates applied
+
+- Root `package-lock.json`: body-parser `2.4.0`; Undici `7.30.3` and nested
+  `6.29.1`; fast-uri `4.2.4` and nested `3.1.9`; cross-spawn `7.1.2`;
+  follow-redirects `1.16.3`; glob `13.0.7`; http-proxy-middleware `4.2.2`;
+  Mongoose `9.13.1`; qs `6.17.1`; tar `7.5.24`; ws `8.23.1`; and the
+  TypeScript-ESLint packages `8.74.0`. Vite is `8.3.8`.
+- Both MongoDB example locks now resolve Mongoose `9.13.1`. The four SQLite
+  example locks now resolve Undici `6.29.1`; their tar resolution remains on
+  `7.5.22` because the parent ranges are `^7.5.4` / `^7.5.10` and current tar
+  advisories require `8.0.2` or later.
+- Root Vite and the eight frontend manifests/locks now set a minimum of
+  `8.3.8`, which is in their existing Vite 8 major range. The ninth example,
+  `examples/node-sqlite-store/`, has no Vite resolution. `@vitest/mocker`
+  remains at the already-patched `4.1.12`.
+- No runtime source, optional-peer range, unrelated dependency, or Zacatl
+  package version was changed.
+
+#### Current audit findings and deferred decisions
+
+- Root full audit is reduced from 18 to 3 findings: moderate `glob` and
+  `minimatch`, plus high `tar`. Root production-only audit reports the two
+  moderate `glob`/`minimatch` paths. `glob` is resolved under
+  `@fastify/static@10.1.6` with `glob@^13.0.0`; the current glob fix is newer
+  than the lockfile's compatible line. `minimatch` is shared by the glob and
+  TypeScript-ESLint trees; npm's patched line is 11.x while parent ranges
+  resolve 10.x. Assess parent-major compatibility or a narrowly scoped
+  override before changing either path.
+- Each Mongo/Postgres/no-database example audit is clean. Each of the four
+  SQLite example audits retains one high `tar` finding. Fixing it requires
+  moving beyond the locked tar 7.x ranges in `sqlite3@6.0.1` / `node-gyp`; do
+  not force tar 8 into those parents without install/build compatibility
+  evidence.
+- Vite's upstream critical advisory GHSA-p4f5-76q4-ffq7 affects versions
+  through 8.3.6 and lists 8.3.7 as patched; Vite `8.3.8` is selected. The
+  advisory requires the development server to be exposed to the network.
+  npm's audit report did not include this Vite advisory at the time checked;
+  the upstream Vite advisory was separately inspected.
+- The consumer smoke fixture passed; its SQL fixtures still report the known
+  Sequelize-owned `uuid` advisory, and the SQLite fixture reports the tar
+  advisory. These are not newly attributed to Zacatl's own direct runtime
+  source.
+
+#### Verification and next sequence
+
+- **Passed:** `npm ci`; `npm test` (85 files, 766 tests); `npm run type:check`;
+  `npm run lint:silent` (0 errors, 45 warnings); `npm run build`;
+  `npm run check:optional-peers` (311 entrypoint builds);
+  `npm run smoke:consumers`; and `git diff --check`.
+- **Audit result:** root full `npm audit` exits nonzero for the remaining
+  three findings; root `npm audit --omit=dev` has two moderate findings. All
+  nine example lockfiles were audited: five are clean; the four SQLite
+  examples each retain one high tar finding. The audit exit failures are
+  documented residuals, not passing checks.
+- **Not run:** local Docker CRUD matrix and remote CI. The branch has not been
+  merged or published. The publish dry-run guard cannot be used for the
+  already-published `0.0.66` baseline without a version bump.
+- Next: review the `glob`/`minimatch` parent-major choices and a compatible
+  tar 8 path; then run lockfile install, example build/Docker smoke, audits,
+  and hosted CI on a review PR. Keep this item active until residual audits
+  and the applicable CI/release gates are resolved.
+
+Sources: `.hawp/work/status/2026/11/28/0b959aed/status.md`, current root and
+example `package-lock.json` files, `.github/workflows/ci.yml`,
+`.github/workflows/docker-smoke.yml`, and upstream advisories:
+[body-parser](https://github.com/advisories/GHSA-27r3-jxmh-p828),
+[Undici](https://github.com/advisories/GHSA-xjj6-f33q-929c),
+[cross-spawn](https://github.com/advisories/GHSA-ghv9-86vm-4v8m),
+[Vite](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7),
+[tar](https://github.com/advisories/GHSA-7c32-79xj-j3jp), and
+[Mongoose](https://github.com/advisories/GHSA-gg4r-jv3p-qx3c).
