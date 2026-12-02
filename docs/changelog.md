@@ -2,9 +2,21 @@
 
 ---
 
-## [0.0.66] - 2026-10-22
+## [0.0.67] - 2026-12-02
 
 **Status**: Prepared for review; not published
+
+### 🔒 Dependency updates
+
+- Updated compatible root and example dependency versions and lockfiles to
+  include available security fixes.
+- Pinned the supported CI and release verification toolchain to Node.js
+  `26.14.0` and npm `12.2.3`.
+- No Zacatl public API changes are included in this update.
+
+## [0.0.66] - 2026-10-22
+
+**Status**: Published on npm and as GitHub release `v0.0.66` on 2026-10-22
 
 ### ⚠️ Breaking package subpaths
 

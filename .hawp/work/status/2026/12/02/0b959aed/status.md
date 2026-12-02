@@ -179,3 +179,27 @@ dependency work. No other repository was changed.
   both passed at head `4b5d2e86b743ac019bfc33786485ff9915f48cba`. The earlier
   Docker matrix passed on `f42ae717`; that later commit changed HAWP records
   only, leaving implementation and workflows identical.
+
+## Release candidate update — 2026-12-02
+
+The owner authorized changing the prepared dependency PR to the next patch
+release. Registry and GitHub latest are still `0.0.66`, so the PR now prepares
+`0.0.67`; package/changelog alignment and npm's unpublished-version check pass
+through `npm run prepublish:guard`. A root clean install passed, and all nine
+example installs plus available builds passed under Node `26.14.0` / npm
+`12.2.3`. No tag, merge, or publish has occurred.
+The previous CI and Docker results apply to the dependency/toolchain changes
+before the version-only update; full dry-publish and Docker verification are
+pending on the updated PR head.
+
+The npm publishing-path request maps to existing P0 HAWP item `NPM-OIDC-001`
+(`c875af4f-bf21-452e-a60d-cb1efa4c3d9f`). It has been moved from parked to
+active `plan-ready` state. The npm policy
+states January 2027 with no exact day; Trusted Publisher account settings,
+secret token type, and first successful OIDC publish remain unverified and
+need a separate reviewed implementation before that cutoff.
+
+HAWP `work validate` now passes backlog consistency for the reactivated item,
+evidence integrity, verification clarity, and dead-link checks. Overall
+validation still reports pre-existing closed-record completeness and legacy
+filename issues; no unrelated closed work item was changed.
