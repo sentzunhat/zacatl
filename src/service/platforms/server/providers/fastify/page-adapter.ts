@@ -12,6 +12,7 @@ export const createPageAdapter = (server: FastifyInstance): PageServerPort => ({
   registerStaticFiles: (config: StaticConfig): void => {
     server.register(fastifyStatic, {
       root: config.root,
+      dotfiles: 'ignore',
       ...(config.prefix != null ? { prefix: config.prefix } : {}),
       ...(config.cache?.maxAge != null ? { maxAge: config.cache.maxAge } : {}),
       ...(config.cache?.immutable != null ? { immutable: config.cache.immutable } : {}),

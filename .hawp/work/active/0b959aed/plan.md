@@ -499,3 +499,48 @@ head `f121efc6b24540b3d5ca62147758e401c3be30d3`. The root full audit still has
 2 moderate `glob`/`minimatch` and 1 high `tar`; four SQLite example audits
 retain high `tar`. These compatibility risks remain outside this patch set.
 The prior pending-verification statements above are superseded by this result.
+
+#### Remaining audit remediation — 2026-12-02
+
+Rechecked current registry versions and npm audit data after the hosted 0.0.67
+dry-run. Current root tree was `@fastify/static@10.1.6` → `glob@13.0.7` →
+`minimatch@10.2.6`, and `sqlite3@6.0.1` / `node-gyp@12.4.0` → `tar@7.5.24`.
+Current npm advisories affect glob through `14.0.5`, minimatch through
+`11.0.7`, and tar through `8.0.1`. Registry fixes are available in
+`glob@14.0.6+`, `minimatch@11.0.8+`, and `tar@8.0.2+` (rechecked latest
+resolutions: glob 14.0.7, minimatch 11.0.10, tar 8.1.0).
+
+Applied the compatible remediation in the review branch:
+
+- Updated `@fastify/static` to `^11.0.0`; this parent selects patched glob 14
+  and minimatch 11. To make hidden-file behavior explicit and stable,
+  Fastify static registration sets `dotfiles: 'ignore'`. This is an intentional
+  security hardening from the prior allow-by-default behavior. The adapter
+  unit test asserts the option, and a real Fastify HTTP smoke returned 200 for
+  a public file and 404 for a dotfile.
+- Scoped root overrides force `tar@^8.1.0` only under `sqlite3` and
+  `node-gyp`. The four SQLite examples use the same scoped overrides. The
+  example manifests explicitly permit the `sqlite3@6.0.1` native lifecycle
+  script under npm 12's `allowScripts` policy.
+
+Trial worktree verification on Node 26.14.0/npm 12.2.3:
+
+- `npm audit` and `npm audit --omit=dev`: 0 findings in root.
+- `npm audit`: 0 findings in all nine example lockfiles.
+- `npm ls tar glob minimatch --all`: static resolves glob 14.0.7 → minimatch
+  11.0.10; `sqlite3` and `node-gyp` resolve tar 8.1.0; remaining minimatch
+  3.1.5 copies are within their unaffected v3 advisory scope.
+- Unit suite: 85 files / 766 tests passed with MongoDB 8.0.0 and serial file
+  execution. Type checks, lint (0 errors; existing warnings), build, 311
+  optional-peer checks, packed consumer smokes, and all nine example clean
+  installs/builds passed. SQLite install scripts were allowed; only optional
+  `fsevents` scripts remained skipped on macOS.
+- The synthetic SQL consumer smoke can still report tar/uuid findings when
+  that independent consumer installs its own sqlite3/Sequelize peers. Zacatl
+  cannot impose its npm overrides on a consuming root project. The shipped
+  SQLite examples' own locks are clean; retain the smoke results as
+  consumer-owned findings rather than attributing them to Zacatl's package.
+
+This trial is being transferred to PR #191 for hosted CI, publish dry-run,
+Docker smoke, and final full/example audits. Keep the work item active until
+those hosted checks complete and maintainer review resolves the open PR.
