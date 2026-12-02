@@ -78,19 +78,26 @@ and install/build evidence.
 
 ## 5. Continuation state
 
-Current source of truth: `.hawp/work/active/0b959aed/plan.md` and the branch
-above. The item remains in progress. Next actions:
+Current source of truth: `.hawp/work/active/0b959aed/plan.md`, this status
+report, and review PR [#191](https://github.com/sentzunhat/zacatl/pull/191).
+The item remains in progress while the PR awaits maintainer review. Its code
+candidate is `0.0.67`; npm latest and the latest GitHub release remain
+`0.0.66` as checked on 2026-12-02. Do not treat the candidate as published.
 
-1. Review compatible parent-major or scoped-override options for `glob` and
-   `minimatch`.
-2. Identify a supported route from SQLite's `tar@7` ranges to a patched
-   release without breaking native installation.
-3. After that compatibility review, run fresh installs and the eight-example
-   Docker CRUD matrix, then re-run root/example audits and hosted CI on a
-   review pull request.
+Next actions:
 
-No owner input blocks the completed patch set. The remaining choices are open
-because they cross dependency major lines.
+1. Complete human review of PR #191 and record the decision in the existing
+   dependency plan. Keep merge, tag, and publication as separate decisions.
+2. Reconcile open Dependabot PRs that overlap the consolidated dependency
+   branch after the review decision.
+3. Continue the separate npm Trusted Publishing item
+   `c875af4f-bf21-452e-a60d-cb1efa4c3d9f` before the January 2027 policy
+   deadline; verify live trust settings and arrange a safe first publish.
+
+The root and all nine Zacatl example lockfile audits are currently clean.
+Historical SQL consumer-fixture advisories remain consumer-owned. The
+separate Zacatl social-card item and PR #183 remain gated on review/approval;
+they do not block dependency PR #191.
 
 ## 6. Cross-project references
 
@@ -292,3 +299,93 @@ The audit remediation was pushed to
 
 PR #191 remains open for maintainer review; no merge or publication occurred.
 The separate npm OIDC work item remains active for the January 2027 cutoff.
+
+## Project readiness and archival update — 2026-12-02
+
+### Before → During → After
+
+- **Before:** the dependency audit item and its PR were active; PR #191 was at
+  `91741c6418a8ffb829efdf51a110e4d4749e4d81`. Its plan header still read
+  `plan-ready`, although the backlog and implementation state read
+  `in-progress`.
+- **During:** reviewed the PR against `main`, re-ran lockfile-only npm audits
+  for the root and all nine examples, refreshed GitHub PR state, and ran the
+  HAWP work validator. Corrected the stale plan header in the existing HAWP
+  plan.
+- **After:** commit `c64436014c99fb4e30e87ce6d2e48ae400cc62c0` is pushed to
+  `chore/deps/package-security-updates`. PR #191 remains open and
+  `REVIEW_REQUIRED`; no merge, tag, or package publication occurred.
+
+### Verified current state
+
+- All ten fresh `npm audit --package-lock-only --json` checks (root plus nine
+  examples) reported zero findings. `git diff --check` passed.
+- CI run
+  [46980892184](https://github.com/sentzunhat/zacatl/actions/runs/46980892184)
+  on `c6443601` passed pending-release, CVE scan, and peer-install checks.
+  Its Docker and publish-dry-run jobs were skipped because this commit only
+  changed HAWP status text. On implementation commit `35f53868`, the recorded
+  hosted Docker matrix and publish dry-run both passed.
+- The PR still requires maintainer review. A push notification reported 85
+  open vulnerability alerts on the default branch; this differs from the
+  clean candidate lockfile audits and should be rechecked after the PR is
+  integrated. It is not evidence that the PR candidate audits are failing.
+- The backlog records 12 active, 4 parked, and 10 recently closed items.
+  HAWP validation passes backlog consistency, evidence integrity, verification
+  clarity, and dead links. Overall validation still fails on historical
+  closed-item completeness/legacy identifiers across 77 records.
+- The social-card work remains a separate review-gated item:
+  [PR #183](https://github.com/sentzunhat/zacatl/pull/183) is open and
+  `REVIEW_REQUIRED`. Repository records require founder approval before public
+  asset use. No LinkedIn account-side publication was verified.
+
+### Team readiness and next sequence
+
+Zacatl is partially ready for team contribution. Repository onboarding,
+architecture descriptions, CI, example applications, and HAWP records provide
+a useful base. The main friction is that several architecture/documentation
+plans refer to older integration points and overlap source-layout work; refresh
+those dependencies before parallelizing them. The immediate sequence is:
+
+1. Complete human review of PR #191 and reconcile its overlapping Dependabot
+   PRs.
+2. Progress the existing npm OIDC plan before January 2027, after checking
+   current npm/GitHub trust configuration and safe first-publish timing.
+3. Keep PR #183 private-use/publication gated until its artwork approval is
+   recorded; verify platform requirements before any account update.
+4. Refresh the composition, source-layout, path-generation, lifecycle, and
+   documentation plans against current `main` before splitting work among
+   contributors.
+
+The HAWP validator findings in old closed items are historical record debt;
+this review made no edits to those records. The checkout still has an unrelated
+modified `docs/guidelines/project-context.md`; it was left untouched.
+
+### Execution record update
+
+- **Mode:** EXECUTE for the checkpoint update; project review remained
+  read-only.
+- **Canonical destination:** this existing file,
+  `.hawp/work/status/2026/12/02/0b959aed/status.md`.
+- **Files changed for this update:** this checkpoint only. The prior PR review
+  fix to `.hawp/work/active/0b959aed/plan.md` was committed separately in
+  `c64436014c99fb4e30e87ce6d2e48ae400cc62c0`.
+- **Branch/PR:** `chore/deps/package-security-updates`, PR #191. Checkpoint
+  commit and push result are reported after the archival commit; no merge or
+  release is authorized by this record.
+- **Privacy:** this public checkpoint contains project technical state only;
+  it omits private account details, credentials, personal contact information,
+  and machine-local paths.
+- **Memory:** no memory update was performed. Existing memory was consulted
+  for the social-card approval boundary; the repository HAWP item and PR are
+  the project source of truth.
+- **Verification limits:** npm registry/release status was checked on
+  2026-12-02; PR #191's latest required checks passed, while Docker and
+  publish-dry-run were skipped on the HAWP-only head. LinkedIn account state
+  was not inspected.
+
+**Resume from:** PR #191 at `c64436014c99fb4e30e87ce6d2e48ae400cc62c0`,
+open and awaiting maintainer review.
+
+**Next objective:** review PR #191 and record the human decision; then reconcile
+overlapping dependency PRs and advance the separate npm OIDC work item.
