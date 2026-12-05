@@ -1,8 +1,8 @@
 {
   "name": "@sentzunhat/zacatl",
   "type": "module",
-  "version": "0.0.66",
-  "packageManager": "npm@12.0.0",
+  "version": "0.0.67",
+  "packageManager": "npm@12.2.3",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sentzunhat/zacatl.git"
@@ -106,7 +106,7 @@
     "publish:latest": "npm run prepublish:only && npm run prepare-publish && npm run check:optional-peers && npm run smoke:consumers && npm publish ./publish --access public --tag latest",
     "publish:otp": "npm run prepublish:only && npm run prepare-publish && npm run check:optional-peers && npm run smoke:consumers && npm publish ./publish --access public --tag latest --otp",
     "publish:dry": "npm run prepublish:only && npm run prepare-publish && npm run check:optional-peers && npm run smoke:consumers && npm publish ./publish --dry-run",
-    "publish:dry:ci": "npm run prepublish:guard && npm run clean:src && npm run test && npm run type:check && npm run lint:silent && npm run build && npm run prepare-publish && npm run check:optional-peers && npm run smoke:consumers && npm publish ./publish --dry-run",
+    "publish:dry:ci": "npm run prepublish:guard && npm run clean:src && npm run test -- --fileParallelism=false && npm run type:check && npm run lint:silent && npm run build && npm run prepare-publish && npm run check:optional-peers && npm run smoke:consumers && npm publish ./publish --dry-run",
     "publish:ci:verify": "npm run prepublish:guard && npm run clean:src && npm run test && npm run type:check && npm run lint:silent && npm run build && npm run prepare-publish && npm run check:optional-peers && npm run smoke:consumers",
     "publish:ci": "npm run publish:ci:verify && npm publish ./publish --access public --tag latest --provenance",
     "update:readme-coverage": "npx tsx scripts/dev/update-coverage-readme.ts",
@@ -161,13 +161,13 @@
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.71.2",
-    "vite": "^8.3.4",
+    "vite": "^8.3.8",
     "vitest": "^4.1.12"
   },
   "license": "Apache-2.0",
   "dependencies": {
     "@fastify/http-proxy": "^11.6.4",
-    "@fastify/static": "^10.1.6",
+    "@fastify/static": "^11.0.0",
     "express": "^5.3.0",
     "fastify": "^5.12.7",
     "fastify-type-provider-zod": "^7.0.0",
@@ -999,6 +999,12 @@
     "postcss": "^8.5.19",
     "sequelize": {
       "uuid": "^11.1.1"
+    },
+    "sqlite3": {
+      "tar": "^8.1.0"
+    },
+    "node-gyp": {
+      "tar": "^8.1.0"
     }
   },
   "allowScripts": {
