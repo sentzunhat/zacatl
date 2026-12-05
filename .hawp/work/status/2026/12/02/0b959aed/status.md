@@ -4,7 +4,8 @@
 
 Project: public repository `sentzunhat/zacatl`; existing HAWP item
 `0b959aed-8edc-4173-a3da-cd23e61e5c3a`, “Audit and refresh Zacatl dependencies after 0.0.64.”
-Event window: 2026-10-15 through 2026-12-02. Checkpoint date: 2026-12-02.
+Event window: 2026-10-15 through 2026-12-02. Checkpoint created 2026-12-02
+and refreshed 2026-12-05.
 
 Sources checked: the task instructions; `.hawp/work/active/0b959aed/plan.md`;
 `.hawp/work/BACKLOG.md`; the Nov 28 companion status; `package.json`; all nine
@@ -82,7 +83,7 @@ Current source of truth: `.hawp/work/active/0b959aed/plan.md`, this status
 report, and review PR [#191](https://github.com/sentzunhat/zacatl/pull/191).
 The item remains in progress while the PR awaits maintainer review. Its code
 candidate is `0.0.67`; npm latest and the latest GitHub release remain
-`0.0.66` as checked on 2026-12-02. Do not treat the candidate as published.
+`0.0.66` as checked on 2026-12-05. The candidate awaits review.
 
 Next actions:
 
@@ -94,10 +95,11 @@ Next actions:
    `c875af4f-bf21-452e-a60d-cb1efa4c3d9f` before the January 2027 policy
    deadline; verify live trust settings and arrange a safe first publish.
 
-The root and all nine Zacatl example lockfile audits are currently clean.
-Historical SQL consumer-fixture advisories remain consumer-owned. The
-separate Zacatl social-card item and PR #183 remain gated on review/approval;
-they do not block dependency PR #191.
+The December 2 root and nine example lockfile audits reported zero findings.
+Historical SQL consumer-fixture advisories remain consumer-owned.
+[PR #183](https://github.com/sentzunhat/zacatl/pull/183) is the separate
+README banner change and still requires maintainer review. Its HAWP plan
+records owner approval for README and LinkedIn Featured use on October 23.
 
 ## 6. Cross-project references
 
@@ -323,9 +325,8 @@ The separate npm OIDC work item remains active for the January 2027 cutoff.
 - CI run
   [46980892184](https://github.com/sentzunhat/zacatl/actions/runs/46980892184)
   on `c6443601` passed pending-release, CVE scan, and peer-install checks.
-  Its Docker and publish-dry-run jobs were skipped because this commit only
-  changed HAWP status text. On implementation commit `35f53868`, the recorded
-  hosted Docker matrix and publish dry-run both passed.
+  Its opt-in Docker and publish-dry-run jobs were skipped. On implementation
+  commit `35f53868`, the hosted Docker matrix and publish dry-run both passed.
 - The PR still requires maintainer review. A push notification reported 85
   open vulnerability alerts on the default branch; this differs from the
   clean candidate lockfile audits and should be rechecked after the PR is
@@ -334,10 +335,9 @@ The separate npm OIDC work item remains active for the January 2027 cutoff.
   HAWP validation passes backlog consistency, evidence integrity, verification
   clarity, and dead links. Overall validation still fails on historical
   closed-item completeness/legacy identifiers across 77 records.
-- The social-card work remains a separate review-gated item:
-  [PR #183](https://github.com/sentzunhat/zacatl/pull/183) is open and
-  `REVIEW_REQUIRED`. Repository records require founder approval before public
-  asset use. No LinkedIn account-side publication was verified.
+- The social-card work remains a separate PR. The December 2 review used
+  the older approval language from the dependency branch. The December 5
+  evidence below corrects that reading.
 
 ### Team readiness and next sequence
 
@@ -351,8 +351,8 @@ those dependencies before parallelizing them. The immediate sequence is:
    PRs.
 2. Progress the existing npm OIDC plan before January 2027, after checking
    current npm/GitHub trust configuration and safe first-publish timing.
-3. Keep PR #183 private-use/publication gated until its artwork approval is
-   recorded; verify platform requirements before any account update.
+3. Review PR #183 separately for README integration. Check the live LinkedIn
+   Featured item if its present display matters.
 4. Refresh the composition, source-layout, path-generation, lifecycle, and
    documentation plans against current `main` before splitting work among
    contributors.
@@ -384,8 +384,34 @@ modified `docs/guidelines/project-context.md`; it was left untouched.
   publish-dry-run were skipped on the HAWP-only head. LinkedIn account state
   was not inspected.
 
-**Resume from:** PR #191 at `c64436014c99fb4e30e87ce6d2e48ae400cc62c0`,
-open and awaiting maintainer review.
+## Verification refresh — 2026-12-05
+
+- **Verified complete:** GitHub Actions run
+  [46982173999](https://github.com/sentzunhat/zacatl/actions/runs/46982173999)
+  finished successfully on December 2 at
+  `cdfa63be367b2cd9665d57e82c1b39bfa12506d5`. Pending-release, CVE scan,
+  and peer-install checks passed. The opt-in Docker and publish dry-run
+  jobs skipped. Their successful implementation runs are linked above.
+- **In progress:** At 17:30 UTC on December 5, GitHub still showed PR #191
+  as open and `REVIEW_REQUIRED`. The npm registry's latest version and the
+  [latest GitHub release](https://github.com/sentzunhat/zacatl/releases/tag/v0.0.66)
+  both remained at 0.0.66. The 0.0.67 candidate awaits a maintainer decision.
+  The preceding audit and implementation results were retained as dated
+  evidence.
+- **Decided and recorded:** The [social-card plan on the PR branch](https://github.com/sentzunhat/zacatl/blob/17bd6e67b1e5dc7bddd9cdaf5211f7f618b7b22c/.hawp/work/active/a7728e13-5fd4-42bb-ab62-28693f428172/plan.md)
+  records owner approval and a signed-in LinkedIn display check on October 23.
+  Those records supersede the earlier draft-only approval language. PR #183
+  was open and review-required on December 5. Current LinkedIn display
+  remains unverified in this refresh.
+- **Execution record:** EXECUTE mode updated this existing status report
+  only on `chore/deps/package-security-updates` for PR #191. Sources were
+  GitHub PR and Actions metadata, npm registry metadata, the HAWP backlog,
+  and the social-card plan at the revision linked above. The public diff
+  uses repository-relative paths and public source links. The archive commit
+  and push verification are recorded in the execution response.
+
+**Resume from:** Open PR #191 at its current head and confirm check results.
+The last verified implementation commit is `35f53868`.
 
 **Next objective:** review PR #191 and record the human decision; then reconcile
 overlapping dependency PRs and advance the separate npm OIDC work item.
