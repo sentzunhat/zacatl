@@ -84,7 +84,6 @@ Comprehensive reference for the zacatl repository structure, conventions, tech s
 - src/service/layers/types.ts
 - src/service/layers/application/application.ts
 - src/service/layers/application/types.ts
-- src/service/layers/application/entry-points/rest/index.ts
 - src/service/layers/application/entry-points/rest/common/handler.ts
 - src/service/layers/application/entry-points/rest/common/http-methods.ts
 - src/service/layers/application/entry-points/rest/common/request.ts
