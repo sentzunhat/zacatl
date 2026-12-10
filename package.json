@@ -8,7 +8,7 @@
     "url": "git+https://github.com/sentzunhat/zacatl.git"
   },
   "homepage": "https://github.com/sentzunhat/zacatl#readme",
-  "description": "A modular, high-performance TypeScript microservice framework for Node.js, featuring layered architecture, dependency injection, and robust validation for building scalable APIs and distributed systems.",
+  "description": "A TypeScript framework for modular Node.js services, with layered Application, Domain, and Infrastructure boundaries, dependency injection, and Fastify or Express server adapters.",
   "engines": {
     "node": ">=26.0.0",
     "npm": ">=11.0.0"

@@ -30,3 +30,7 @@ These are separate light and dark proposals for review. The repository's existin
 - Description: `Compose TypeScript services with clear Application, Domain, and Infrastructure boundaries.`
 - Image: choose the matching light or dark 1200 × 630 export for the selected surface.
 - Canonical image URL and Open Graph/Twitter tags remain unverified because this repository has no website source. Do not copy a guessed URL into site metadata.
+
+## Package discovery description
+
+The reconciled `package.json` description is: “A TypeScript framework for modular Node.js services, with layered Application, Domain, and Infrastructure boundaries, dependency injection, and Fastify or Express server adapters.” It matches the public README and removes unverified performance/scalability claims. JSON parsing and `npm pkg get description` were checked with Node 26.14.0. This branch does not change package version, dependencies, or lockfiles, and no package was published.
