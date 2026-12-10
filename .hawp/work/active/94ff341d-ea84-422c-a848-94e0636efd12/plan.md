@@ -38,7 +38,7 @@ Create an isolated Zacatl marketing branch from a verified baseline. Include pub
 ## Constraints and blockers
 
 - The existing social-card PR #183 remains open and review-required; do not close, merge, or rewrite it.
-- The older hand-drawn Zacatl Featured concept remains pending owner approval and crop review; do not promote it to README/default assets.
+- PR #183 records owner approval on 2026-10-23 for the hand-drawn banner on the README and LinkedIn, plus historical crop and LinkedIn verification. It remains review-required. Preserve the current README/default under the present task constraints.
 - Zacatl has no website source or Open Graph/Twitter metadata in this repository. Website metadata changes are held for the correct website repository and explicit surface selection.
 - HAWP's local alt-text fix depends on the broader React static website migration and is held with that dependency.
 - Keep all deployment settings unchanged. `main` must not be pushed. The approved marketing branch may be pushed; do not open a PR, deploy, or delete branches without a separately approved exact deletion list.
@@ -60,4 +60,4 @@ Card proposals and the supported package discovery description are on public `fe
 
 ## Next action
 
-Keep `feature/marketing` available without a PR. The local development-candidate worktree is cleanly removed, and its changes are represented on this branch. The verification branch still contains rights-unknown drafts and an open PR. Request approval for the exact local candidate branch deletion; recheck its tip after approval before deleting.
+Keep `feature/marketing` available without a PR. The user approved deleting the local development-candidate branch, which was deleted after tip and recovery verification. The verification branch still contains rights-unknown drafts and an open PR. No further branch is eligible for deletion while worktrees and unresolved work remain.

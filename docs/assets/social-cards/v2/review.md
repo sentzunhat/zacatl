@@ -17,7 +17,7 @@ These are separate light and dark proposals for review. The repository's existin
 
 - Owner approval is still needed before either design is used on a public surface.
 - This repository does not contain the Zacatl website source or its Open Graph/Twitter tags. The Sentzunhat site's Zacatl Quick start entry is maintained in a different repository. Select the target surface and verify its canonical URL and image metadata there before changing it.
-- The older hand-drawn Featured-card concept and open PR #183 are separate review items; neither is changed by these proposals.
+- The hand-drawn Featured card and open PR #183 are separate review items. PR #183's work record says the owner approved that banner for README and LinkedIn use on 2026-10-23 and records a historical LinkedIn verification; the PR still requires review. These proposals do not change either surface.
 
 ## Suggested accessible descriptions
 

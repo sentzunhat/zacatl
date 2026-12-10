@@ -62,3 +62,11 @@ Approve or reject deletion of exactly `refs/heads/agent/zacatl-dev-candidate-202
 ## Suggested Next Step
 
 After reviewing the exact cleanup list, approve or reject it. Design selection and canonical website URL remain separate owner decisions.
+
+## Follow-up — remaining card drafts and cleanup
+
+The user approved deletion of `refs/heads/agent/zacatl-dev-candidate-20261210` at `e1fcba6032d3e7b53ed8a02fcbd487b7bfb9aba8`; it was deleted after the local tip, absence of a worktree, and recovery point `origin/development` at that exact SHA were verified. The previous proposed-deletion text above is historical.
+
+PR #183 remains open at `17bd6e67b1e5dc7bddd9cdaf5211f7f618b7b22c` with review required and no submitted reviews. Its work record explicitly records owner approval on 2026-10-23 for the hand-drawn banner on the README and LinkedIn, and historical LinkedIn verification. The earlier claim that this concept awaited owner approval was incorrect. The current task still preserves the current README and public cards; the PR is not merged or closed.
+
+Local `zacatl-social-card-verification` at `ead70df485153c1b803ead1529bf82959bb1f120` adds a separate light/dark set whose README marks image-rights records unknown. Keep these drafts out of the public marketing branch pending rights review. Local `agent/zacatl-cards-20261210` at `2413bd1a0621a7b42cffe1192767b91f193cca14` has the same v2 proposal files and package description already on marketing, but also contains the PR #183 base changes. Both local branches have active worktrees. No source branch currently meets the requested deletion criteria; deletion list is empty.
