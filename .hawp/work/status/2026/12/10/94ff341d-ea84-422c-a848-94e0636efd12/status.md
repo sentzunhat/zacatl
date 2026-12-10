@@ -6,7 +6,7 @@ Prepare an isolated, reviewable marketing branch while keeping current public ca
 
 ## Current State
 
-`feature/marketing` is a local branch in an isolated worktree, based on `origin/main` at `ba5607aceae79e0e71d2e246ce5c3befac0e9fec`. Proposal assets and public-safe review notes are prepared. No push, deployment, publication, or source-branch deletion occurred.
+`feature/marketing` is pushed at `7d48008794fe7fde50b69cd113fcbb96f9a625de`, based on `origin/main` at `ba5607aceae79e0e71d2e246ce5c3befac0e9fec`. The remote tip was verified. Draft PR #197 was opened as a review carrier, then closed at the user's direction; the branch remains without an open PR. No merge, deployment, publication, or source-branch deletion occurred.
 
 ## What Was Inspected
 
@@ -22,6 +22,7 @@ Prepare an isolated, reviewable marketing branch while keeping current public ca
 - Added `docs/assets/social-cards/v2/review.md` with direct evidence and suggested accessible descriptions.
 - Added a HAWP active plan and this status report.
 - Did not change `README.md`, existing public/default card assets, `package.json`, deployment configuration, or source branches.
+- Pushed the approved SHA to `origin/feature/marketing`; after the user directed that no PR remain open, closed draft PR #197 without deleting the branch.
 
 ## What Was Directly Verified
 
@@ -34,6 +35,8 @@ Prepare an isolated, reviewable marketing branch while keeping current public ca
 - Zacatl CI runs on pushes to `main` and PRs targeting `dev` or `main`; release workflows use version tags, a successful `main` workflow, or manual dispatch. No website deployment workflow was found in the inspected `.github/workflows/` files. The Pages API returned 404 (no Pages site information was available); no repository setting was changed.
 - The open worktree inventory includes other active work and one prunable detached worktree. None was pruned or modified.
 - The Zacatl v2 proposal payload is duplicated byte-for-byte under the v2 asset paths in source commits `e8b8fbb40e8b70509d72aafbab53067bc84e4f29` and `302ab74845bebf24c8d7891f89bf9f2945b3c795`; the latter is on `origin/development`. Other changes on those branches differ and remain unresolved.
+- Draft PR #197's `Check pending release` and peer-install checks passed. The CVE scan failed at the production dependency audit because it found high-severity vulnerabilities; package and lock files are unchanged on this marketing branch. Docker smoke and publish dry-run were skipped.
+- Cleanup candidate list: empty. `origin/development` (`e1fcba6032d3e7b53ed8a02fcbd487b7bfb9aba8`) is explicitly excluded and has unrelated package work; `agent/zacatl-cards-20261210` (`2413bd1a0621a7b42cffe1192767b91f193cca14`) and `agent/zacatl-dev-candidate-20261210` (`e1fcba6032d3e7b53ed8a02fcbd487b7bfb9aba8`) have active worktrees; local `zacatl-social-card-verification` (`ead70df485153c1b803ead1529bf82959bb1f120`) has active work and PR #183; its remote ref is `17bd6e67b1e5dc7bddd9cdaf5211f7f618b7b22c`. No branch met deletion criteria.
 
 ## What Remains Unproven
 
@@ -44,12 +47,12 @@ Prepare an isolated, reviewable marketing branch while keeping current public ca
 
 ## Constraints
 
-No push, deploy, publication, change to current card/default placement, deployment setting change, merge, worktree cleanup, or branch deletion. Do not include ZIP contents, personal screenshots, private notes, credentials, or unclear-rights assets.
+Do not push `main`, open a PR, deploy, publish, change current card/default placement or deployment settings, merge, clean worktrees, or delete branches. Keep ZIP contents, personal screenshots, private notes, credentials, and unclear-rights assets out of the branch.
 
 ## Help Wanted
 
-Review the local commit and decide whether to approve pushing `feature/marketing` to the public remote. No branch deletion is requested in this checkpoint.
+Review the public feature branch when useful. No source branch qualifies for deletion at this checkpoint; do not delete branches or worktrees.
 
 ## Suggested Next Step
 
-Review the exact diff and commit SHA. If approved, push only `feature/marketing`, verify the remote tip equals the approved SHA, then prepare a deletion-candidate list without deleting anything.
+Choose whether either design is approved for a public surface. If website metadata is desired, identify the website repo/surface and canonical URL. Reassess source branches only if their worktree/PR/unrelated-work status changes.

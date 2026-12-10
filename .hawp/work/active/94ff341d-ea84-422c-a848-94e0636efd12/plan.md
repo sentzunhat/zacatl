@@ -29,7 +29,7 @@ Create an isolated, locally committed Zacatl marketing proposal from a verified 
 2. Create `feature/marketing` from the verified `origin/main` baseline in an isolated worktree. Preserve existing worktrees and working-tree changes.
 3. Add editable light/dark Tlahcuiloa projects, their embedded SVG artwork and PNG exports under `docs/assets/social-cards/v2/`. Keep these proposals out of README placement and all active defaults.
 4. Record public-safe review evidence and the website metadata dependency. Do not include ZIP contents, personal screenshots, credentials, or assets with unclear rights.
-5. Verify project import/render, image dimensions, local URLs/references, metadata scope, working-tree diff, and exact commit. Do not push or deploy.
+5. Verify project import/render, image dimensions, local URLs/references, metadata scope, working-tree diff, and exact commit. After approval, push only `feature/marketing` and verify the remote SHA. Do not deploy.
 6. After push approval and target-SHA verification, identify only fully accounted source branches. Recheck tips and wait for approval of the exact deletion list before any deletion.
 
 ## Constraints and blockers
@@ -38,7 +38,7 @@ Create an isolated, locally committed Zacatl marketing proposal from a verified 
 - The older hand-drawn Zacatl Featured concept remains pending owner approval and crop review; do not promote it to README/default assets.
 - Zacatl has no website source or Open Graph/Twitter metadata in this repository. Website metadata changes are held for the correct website repository and explicit surface selection.
 - HAWP's local alt-text fix depends on the broader React static website migration and is held with that dependency.
-- Keep all deployment settings unchanged. Do not push, publish, deploy, or delete branches during this phase.
+- Keep all deployment settings unchanged. `main` must not be pushed. The approved marketing branch may be pushed; do not open a PR, deploy, or delete branches without a separately approved exact deletion list.
 - The `feature/marketing` branch remains open until the user reviews the diff and approves the next action.
 
 ## Acceptance
@@ -47,13 +47,13 @@ Create an isolated, locally committed Zacatl marketing proposal from a verified 
 - [x] Editable light/dark proposal projects and matching 1200 × 630 exports remain separate from current defaults.
 - [x] Tlahcuiloa import/render reproduces both PNG exports byte-for-byte.
 - [x] Source state and blockers are recorded with exact refs and SHAs.
-- [ ] User reviews exact diff and SHA before any public push.
+- [x] User reviewed and approved the exact initial diff and SHA before the public feature-branch push.
 - [ ] After approved push, user reviews the exact cleanup list before source-branch deletion.
 
 ## Current state
 
-Assets are prepared locally in `feature/marketing`. Review evidence is in `docs/assets/social-cards/v2/review.md`. No website metadata or existing public card has changed. No push or deployment occurred.
+Assets are on public `feature/marketing` at `7d48008794fe7fde50b69cd113fcbb96f9a625de`. The remote tip was verified. Draft PR #197 was closed at the user's direction; the branch remains available without an open PR. CI peer-install passed; the CVE scan failed on production dependency vulnerabilities while package files were unchanged. No website metadata or existing public card has changed. No deployment occurred.
 
 ## Next action
 
-Present the complete diff and local commit SHA for review. Continue only after the user chooses whether to approve the public push; do not perform branch cleanup without separate approval of exact refs.
+Keep `feature/marketing` available for review without a PR. The source-branch deletion list is empty because all marketing-adjacent source refs are explicitly excluded, active in worktrees, or contain unrelated/unresolved changes. Revisit metadata only after the user selects the public surface and canonical URL in the separate website repository.
