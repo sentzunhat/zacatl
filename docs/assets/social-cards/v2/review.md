@@ -34,3 +34,9 @@ These are separate light and dark proposals for review. The repository's existin
 ## Package discovery description
 
 The reconciled `package.json` description is: “A TypeScript framework for modular Node.js services, with layered Application, Domain, and Infrastructure boundaries, dependency injection, and Fastify or Express server adapters.” It matches the public README and removes unverified performance/scalability claims. JSON parsing and `npm pkg get description` were checked with Node 26.14.0. This branch does not change package version, dependencies, or lockfiles, and no package was published.
+
+## Other card provenance
+
+The local verification branch's older light/dark projects mark the artwork rights as unknown, while their records describe it as original project-local SVG geometry with no third-party images. On review, rasterizing each paired background SVG with Tlahcuiloa's Resvg dependency reproduced the PNG embedded in its project byte-for-byte. This establishes the embedded image's source within the branch, but does not independently establish authorship of the paths. Those drafts remain held for owner rights review.
+
+PR #183's hand-drawn banner is a distinct composition. Its generator includes the unDraw Handcrafts Code illustration, as recorded in the PR's work plan. The [Handcrafts license](https://handcrafts.undraw.co/license) permits commercial and personal project use and modification, subject to its restrictions on asset packs, competing services, and training automated systems. A script that embeds a third-party path does not remove that license. If project-owned artwork without third-party content is desired, author original geometry and retain its source and provenance; do not copy or trace the Handcrafts element.
