@@ -6,7 +6,7 @@ Prepare an isolated, reviewable marketing branch while keeping current public ca
 
 ## Current State
 
-`feature/marketing` is pushed at `7d48008794fe7fde50b69cd113fcbb96f9a625de`, based on `origin/main` at `ba5607aceae79e0e71d2e246ce5c3befac0e9fec`. The remote tip was verified. Draft PR #197 was opened as a review carrier, then closed at the user's direction; the branch remains without an open PR. No merge, deployment, publication, or source-branch deletion occurred.
+`feature/marketing` is pushed from the verified `origin/main` baseline at `ba5607aceae79e0e71d2e246ce5c3befac0e9fec`; the approved proposal commit and a checkpoint-only follow-up were each verified against the remote tip. Draft PR #197 was opened as a review carrier, then closed at the user's direction; the branch remains without an open PR. No merge, deployment, publication, or source-branch deletion occurred.
 
 ## What Was Inspected
 
@@ -22,7 +22,7 @@ Prepare an isolated, reviewable marketing branch while keeping current public ca
 - Added `docs/assets/social-cards/v2/review.md` with direct evidence and suggested accessible descriptions.
 - Added a HAWP active plan and this status report.
 - Did not change `README.md`, existing public/default card assets, `package.json`, deployment configuration, or source branches.
-- Pushed the approved SHA to `origin/feature/marketing`; after the user directed that no PR remain open, closed draft PR #197 without deleting the branch.
+- Pushed the approved SHA and a checkpoint-only update to `origin/feature/marketing`; after the user directed that no PR remain open, closed draft PR #197 without deleting the branch.
 
 ## What Was Directly Verified
 

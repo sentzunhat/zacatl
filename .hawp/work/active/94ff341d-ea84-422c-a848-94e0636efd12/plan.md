@@ -52,7 +52,7 @@ Create an isolated, locally committed Zacatl marketing proposal from a verified 
 
 ## Current state
 
-Assets are on public `feature/marketing` at `7d48008794fe7fde50b69cd113fcbb96f9a625de`. The remote tip was verified. Draft PR #197 was closed at the user's direction; the branch remains available without an open PR. CI peer-install passed; the CVE scan failed on production dependency vulnerabilities while package files were unchanged. No website metadata or existing public card has changed. No deployment occurred.
+Assets are on public `feature/marketing`; the approved proposal commit and a checkpoint-only follow-up were pushed and each remote SHA was verified. Draft PR #197 was closed at the user's direction; the branch remains available without an open PR. CI peer-install passed; the CVE scan failed on production dependency vulnerabilities while package files were unchanged. No website metadata or existing public card has changed. No deployment occurred.
 
 ## Next action
 
