@@ -146,7 +146,7 @@
     "get-tsconfig": "^4.14.3",
     "http-proxy-middleware": "^4.2.0",
     "mongodb": "^7.2.0",
-    "mongodb-memory-server": "^11.3.0",
+    "mongodb-memory-server": "^12.0.0",
     "mongoose": "^9.11.2",
     "pg": "^8.23.1",
     "pg-mem": "^3.0.14",
