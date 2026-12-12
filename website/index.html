@@ -4,19 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Zacatl helps TypeScript teams compose modular services while keeping application, domain, infrastructure, and platform boundaries clear.">
+  <meta name="description" content="Zacatl is a TypeScript framework for modular Node.js services, using Application, Domain, and Infrastructure layers with Fastify or Express adapters.">
   <meta name="theme-color" content="#f6f1e8">
-  <title>Zacatl — Compose modular services</title>
+  <title>Zacatl — TypeScript Framework for Modular Node.js Services</title>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Zacatl — Compose modular services">
-  <meta property="og:description" content="A TypeScript framework for modular services, with clear Application, Domain, and Infrastructure boundaries.">
-  <meta property="og:image" content="./zacatl-card.svg">
-  <meta property="og:image:alt" content="Zacatl — Compose modular services. Keep boundaries clear.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Zacatl — Compose modular services">
-  <meta name="twitter:description" content="A TypeScript framework for modular services, with clear Application, Domain, and Infrastructure boundaries.">
-  <meta name="twitter:image" content="./zacatl-card.svg">
+  <meta property="og:site_name" content="Zacatl">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="Zacatl — TypeScript Framework for Modular Node.js Services">
+  <meta property="og:description" content="Zacatl is a TypeScript framework for modular Node.js services, using Application, Domain, and Infrastructure layers with Fastify or Express adapters.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Zacatl — TypeScript Framework for Modular Node.js Services">
+  <meta name="twitter:description" content="Zacatl is a TypeScript framework for modular Node.js services, using Application, Domain, and Infrastructure layers with Fastify or Express adapters.">
   <link rel="icon" href="./zacatl-mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      const key = "zacatl-theme";
+      let preference = "auto";
+      try {
+        const saved = window.localStorage.getItem(key);
+        if (saved === "light" || saved === "dark" || saved === "auto") preference = saved;
+      } catch {}
+      const followsDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.preference = preference;
+      document.documentElement.dataset.theme = preference === "dark" || (preference === "auto" && followsDark) ? "dark" : "light";
+    })();
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Zacatl",
+      "description": "A TypeScript framework for modular Node.js services, with layered Application, Domain, and Infrastructure boundaries, dependency injection, and Fastify or Express server adapters.",
+      "url": "https://github.com/sentzunhat/zacatl",
+      "codeRepository": "https://github.com/sentzunhat/zacatl",
+      "programmingLanguage": "TypeScript",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  </script>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -33,6 +57,11 @@
         <a href="#questions">FAQ</a>
       </nav>
       <a class="nav-cta" href="https://github.com/sentzunhat/zacatl" target="_blank" rel="noreferrer">Explore the project <span aria-hidden="true">↗</span></a>
+      <div class="theme-control" role="group" aria-label="Color theme">
+        <button class="theme-button" type="button" data-theme-choice="light" aria-label="Use Light theme" aria-pressed="false"><span aria-hidden="true">☼</span><span>Light</span></button>
+        <button class="theme-button" type="button" data-theme-choice="dark" aria-label="Use Dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span>Dark</span></button>
+        <button class="theme-button" type="button" data-theme-choice="auto" aria-label="Use Auto theme" aria-pressed="true"><span aria-hidden="true">▣</span><span>Auto</span></button>
+      </div>
     </div>
   </header>
 
@@ -56,7 +85,7 @@
         <div class="art-note note-bottom">Application · Domain · Infrastructure</div>
         <svg class="orbit-sketch" viewBox="0 0 520 420" aria-hidden="true"><path d="M20 352c112 18 318 16 477-4M24 360c136 14 319 13 472-4"/></svg>
       </div>
-      <div class="hero-index" aria-hidden="true"><span>PROJECT NOTE</span><b>01</b></div>
+      <div class="hero-index" aria-hidden="true"><span>OVERVIEW</span><b>00</b></div>
     </section>
 
     <section class="intro page-grid" id="architecture" aria-labelledby="architecture-title">
@@ -100,5 +129,27 @@
     <section class="closing"><p class="eyebrow">Build with room to change</p><h2>Start with clear boundaries.</h2><a class="button button-primary" href="https://github.com/sentzunhat/zacatl" target="_blank" rel="noreferrer">Explore the project <span aria-hidden="true">↗</span></a><p class="closing-mark">A Sentzunhat project</p></section>
   </main>
   <footer><a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 43 19 35.7 41H12.3L5 19Z"/><path d="M12 24h24M15 30h18M18 36h12"/></svg><span>Zacatl</span></a><span>Project preview · Not a release page</span><a href="https://github.com/sentzunhat/zacatl/blob/main/LICENSE" target="_blank" rel="noreferrer">Apache-2.0</a></footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const buttons = [...document.querySelectorAll("[data-theme-choice]")];
+      const query = window.matchMedia("(prefers-color-scheme: dark)");
+      let preference = root.dataset.preference || "auto";
+
+      const apply = (next, persist = true) => {
+        preference = next;
+        root.dataset.preference = next;
+        root.dataset.theme = next === "dark" || (next === "auto" && query.matches) ? "dark" : "light";
+        buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === next)));
+        if (persist) {
+          try { window.localStorage.setItem("zacatl-theme", next); } catch {}
+        }
+      };
+
+      buttons.forEach((button) => button.addEventListener("click", () => apply(button.dataset.themeChoice)));
+      query.addEventListener("change", () => { if (preference === "auto") apply("auto", false); });
+      apply(preference, false);
+    })();
+  </script>
 </body>
 </html>

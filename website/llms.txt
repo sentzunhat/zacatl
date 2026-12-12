@@ -1,0 +1,21 @@
+# Zacatl
+
+> A TypeScript framework for modular Node.js services, with layered Application, Domain, and Infrastructure boundaries, dependency injection, and Fastify or Express server adapters.
+
+## Project facts
+
+- Package: `@sentzunhat/zacatl`.
+- Runtime requirement: Node.js 26 or newer.
+- Main composition model: a Service coordinates Application, Domain, and Infrastructure layers, with Server, CLI, and Desktop platforms.
+- License: Apache-2.0.
+- The public repository and its documentation are the source of truth for current features and release details.
+
+## Primary sources
+
+- [GitHub repository](https://github.com/sentzunhat/zacatl)
+- [README](https://github.com/sentzunhat/zacatl/blob/main/README.md)
+- [Documentation](https://github.com/sentzunhat/zacatl/tree/main/docs)
+- [Package manifest](https://github.com/sentzunhat/zacatl/blob/main/package.json)
+- [License](https://github.com/sentzunhat/zacatl/blob/main/LICENSE)
+
+Public marketing URL: Not configured for the local preview.
