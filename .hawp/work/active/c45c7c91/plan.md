@@ -7,17 +7,17 @@
 
 ## Input
 
-Continue a reversible Zacatl design review in the feature/marketing worktree.
-Use Diego's own public Zacatl LinkedIn reference card if it can be verified,
-distinct Zacatl branding, and the Sentzunhat React booklet layout only as
-inspiration where useful. Existing Studio card projects may be fallback
-references only. Do not change or deploy the live Website product page.
+Continue a reversible Zacatl marketing review in the feature/marketing
+worktree. Use Diego's owner-verified LinkedIn Featured GitHub link card as
+visual reference, keep artwork selection and public host undecided, and use the
+Sentzunhat React booklet layout only as inspiration where useful. Do not change
+or deploy the separate live Website product page.
 
 ## Goal
 
-Locate and verify the exact owner-shared public card before attempting a
-visual redesign. If inaccessible, record the limitation and hold promotion.
-Keep existing light/dark artwork proposals and any earlier scratch intact.
+Record the owner-supplied public card reference and prepare the next host and
+artwork decisions without selecting either. Keep existing light/dark artwork
+proposals and earlier scratch intact.
 
 ## Investigation
 
@@ -51,14 +51,21 @@ Keep existing light/dark artwork proposals and any earlier scratch intact.
 - Existing untracked scratch under docs/marketing-preview/ predates this
   checkpoint and is intentionally preserved, unreviewed, and not included.
 
+**Owner reference update — 2026-12-12:** Diego later supplied a screenshot and
+verified it is his public LinkedIn Featured GitHub link card. The visible
+reference uses a parchment and navy treatment. This is user-reported visual
+reference evidence, not approval of a Zacatl palette, a specific Zacatl card,
+or a public destination. The earlier public-search limitation below is
+historical and superseded for identifying the reference.
+
 ## Design direction — review only
 
-- Wait for Diego's exact public reference URL or accessible image. Do not
-  approximate its typography, composition, or palette from unrelated profiles.
-- For an internal first pass after reference verification, keep Zacatl visually
-  distinct and architecture-led: use its own product name and service-layer
-  motif; compare against the candidate palette above, but treat color choices
-  as provisional until confirmed. Avoid implying the colors are approved.
+- Use the owner-supplied Featured GitHub link card only as the identified visual
+  reference. Its parchment and navy are observed in the supplied screenshot;
+  they are not confirmed official Zacatl brand colors.
+- Keep Zacatl visually distinct and architecture-led. Existing standalone SVG
+  art and v2 light/dark Studio cards are separate review candidates, not
+  approved defaults. Do not infer which artwork or palette Diego prefers.
 - If a card needs information hierarchy, borrow only the booklet rhythm (clear
   label, section number, short headline, one explanatory line). Do not turn the
   card into a copy of the Sentzunhat site layout.
@@ -68,19 +75,21 @@ Keep existing light/dark artwork proposals and any earlier scratch intact.
 
 ## Plan
 
-1. Confirm the exact LinkedIn post/card, or keep this item blocked on reference
-   unavailability.
-2. Reconcile the visual direction against the project's existing proposal
-   files and source-backed color values.
-3. If the owner reference becomes available, create an editable, reversible
-   Studio proof; otherwise leave the existing proposals unchanged.
-4. Record review artifacts and remaining choices. No publication, deployment,
-   push, canonical-host decision, or live-route edit is in scope.
+1. Keep the owner-supplied Featured card as a visual reference; do not search
+   again unless its source or identity becomes materially uncertain.
+2. Ask the owner to choose the intended public host and canonical URL. No host
+   or hosting workflow is established by this Zacatl repository.
+3. Ask the owner to choose the artwork and the surface it is for: the standalone
+   page's SVG card or one of the existing light/dark Studio proposals. Preserve
+   current public defaults until that choice and an exact target are approved.
+4. Only after those decisions, prepare a scoped implementation plan. No
+   publication, deployment, push, package change, or Sentzunhat live-route edit
+   is in scope here.
 
 ## Acceptance
 
-- Exact owner-shared reference is directly identifiable, or unavailability is
-  clearly recorded without substituting a third party.
+- The owner-supplied reference is recorded as user-reported evidence, without
+  substituting a third party or treating its colors as brand approval.
 - Any next proof is editable, proposal-labeled, and source-backed; existing
   assets and untracked scratch remain unchanged.
 - Colors and layout inspiration are correctly described as provisional, not
@@ -90,10 +99,9 @@ Keep existing light/dark artwork proposals and any earlier scratch intact.
 
 ## Review gates
 
-Owner input needed before using a particular LinkedIn card if it remains
-inaccessible, confirming official brand colors, and selecting any proposal
-for a public surface. Current outcome: reference not found; no new design is
-approved.
+Owner input is needed to select the public host and canonical URL, confirm
+whether the reference colors should inform Zacatl artwork, and select the
+artwork for a named public surface. No new design is approved.
 
 ## Current checkpoint (2026-12-12)
 
@@ -106,3 +114,24 @@ session or network content was used. The PNG is at
 /tmp/zacatl-card-review/zacatl-card-reference-review.png. No project asset,
 editable Studio source, README default, LinkedIn post, Website route, or
 package behavior was changed for this checkpoint.
+
+## Continuation handoff — 2026-12-12
+
+Diego subsequently supplied and identified the public Featured GitHub link
+card screenshot. It shows a parchment/navy visual treatment; the screenshot
+does not establish an official Zacatl palette or choose any Zacatl artwork.
+The local review page remains a noindex review artifact. The Zacatl repository
+has no hosting workflow or canonical public URL identified in the inspected
+files. The separate Sentzunhat Website route is out of scope for this worktree.
+
+The standalone page's FAQ was corrected to avoid an unsupported implication
+about the name's origin, and its terminal caption was moved clear of the
+decorative leaf overlap seen in the local render. Existing page art and both v2
+light/dark Studio cards remain review options. Keep the untracked
+`docs/marketing-preview/` draft untouched.
+
+**Next owner decisions:** (1) choose whether and where this landing page should
+be hosted, including its canonical URL; (2) choose the artwork and its target
+surface (page/social metadata, LinkedIn, README, or another named surface).
+Do not select a default, edit another repository, or publish until these are
+resolved. No hosting/publication verification has been performed.

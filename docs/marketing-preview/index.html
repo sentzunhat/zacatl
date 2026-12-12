@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zacatl — TypeScript Service Framework | Sentzunhat</title>
+  <meta name="description" content="Zacatl is an open-source TypeScript framework for modular APIs and replaceable adapters.">
+  <!-- Local-review metadata only. The loopback URLs must not be published as production metadata. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sentzunhat">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="Zacatl — TypeScript Service Framework | Sentzunhat">
+  <meta property="og:description" content="Zacatl is an open-source TypeScript framework for modular APIs and replaceable adapters.">
+  <meta property="og:url" content="http://127.0.0.1:4173/docs/marketing-preview/">
+  <meta property="og:image" content="http://127.0.0.1:4173/docs/marketing-preview/assets/sentzunhat-social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sentzunhat Corp. — apps and open-source engineering tools.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zacatl — TypeScript Service Framework | Sentzunhat">
+  <meta name="twitter:description" content="Zacatl is an open-source TypeScript framework for modular APIs and replaceable adapters.">
+  <meta name="twitter:image" content="http://127.0.0.1:4173/docs/marketing-preview/assets/sentzunhat-social-card.png">
+  <meta name="twitter:image:alt" content="Sentzunhat Corp. — apps and open-source engineering tools.">
+  <style>
+    :root{color-scheme:light;--canvas:#fdfdfd;--ink:#10152a;--copy:#394052;--muted:#6b7280;--line:#d8e5e7;--surface:#f5fbfc;--elevated:#eafbfc;--primary:#1706fa;--focus:#006b70;--shadow:0 18px 48px #10152a0b}
+    :root[data-theme="dark"]{color-scheme:dark;--canvas:#080c18;--ink:#f7ffff;--copy:#d4e4e7;--muted:#9aaab0;--line:#26394a;--surface:#10152a;--elevated:#172036;--primary:#8ce7f5;--focus:#8cf5e9;--shadow:0 18px 48px #0005}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;transition:background .2s,color .2s}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+    .site-header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center}.bar{display:flex;align-items:center;justify-content:space-between;gap:22px}.wordmark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:16px;font-weight:700;letter-spacing:-.03em}.wordmark img{width:34px;height:34px;object-fit:contain}.nav{display:flex;align-items:center;gap:23px}.nav a,.theme-toggle{font:inherit;font-size:13px;color:var(--copy);text-decoration:none}.theme-toggle{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 10px;cursor:pointer}
+    .cover{padding:76px 0 55px}.back{font-size:13px;color:var(--muted);text-decoration:none}.back:hover,.nav a:hover{text-decoration:underline;text-underline-offset:4px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--primary);font-weight:750}.meta{display:flex;gap:10px;align-items:center;margin-top:27px}.pill{border:1px solid var(--line);border-radius:100px;padding:4px 10px;color:var(--muted);font-size:11px}.pill.published{color:var(--focus);border-color:color-mix(in srgb,var(--focus) 30%,var(--line));background:var(--surface)}h1{font-size:clamp(54px,8vw,86px);letter-spacing:-.075em;line-height:.96;margin:14px 0 13px}.lede{font-size:22px;line-height:1.35;color:var(--copy);margin:0 0 15px;max-width:720px}.intro{font-size:16px;color:var(--muted);max-width:760px;margin:0}.source-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.source-links a,.action{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:13px;font-weight:650;text-decoration:none}.source-links a:first-child{color:white;border-color:var(--primary);background:var(--primary)}:root[data-theme="dark"] .source-links a:first-child{color:#080c18}
+    .onpage{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--canvas) 92%,transparent);backdrop-filter:blur(12px);border-block:1px solid var(--line)}.onpage-inner{min-height:54px;display:flex;align-items:center;gap:17px}.onpage-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);white-space:nowrap}.onpage nav{display:flex;flex-wrap:wrap;gap:8px 18px}.onpage a{font-size:12px;color:var(--copy);text-decoration:none}
+    .sections{padding:11px 0 53px}.section-row{display:grid;grid-template-columns:56px 1fr;gap:22px;padding:40px 0 37px;border-bottom:1px solid var(--line);scroll-margin-top:82px}.index{font-family:ui-monospace,SFMono-Regular,monospace;color:var(--primary);font-size:13px;padding-top:9px}.section-row h2,.faq h2,.related h2,.cards h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.05em;line-height:1.15;margin:0 0 13px}.section-row p{color:var(--copy);max-width:760px;margin:0}.section-row ul{padding:0;list-style:none;display:grid;gap:10px;margin:17px 0 0}.section-row li{position:relative;padding-left:25px;color:var(--copy)}.section-row li:before{content:"✓";color:var(--focus);font-weight:800;position:absolute;left:0}
+    .faq,.cards,.related{padding:56px 0;border-bottom:1px solid var(--line);scroll-margin-top:64px}.section-intro{color:var(--muted);font-size:14px;max-width:700px;margin:-3px 0 24px}.faq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.faq article{padding:21px;border:1px solid var(--line);background:var(--surface);border-radius:8px}.faq h3{font-size:15px;line-height:1.4;margin:0 0 8px}.faq article p{font-size:13px;color:var(--muted);margin:0}
+    .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.proposal{border:1px solid var(--line);background:var(--surface);border-radius:8px;overflow:hidden}.proposal img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:#eee}.proposal-info{padding:16px 17px}.proposal-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.proposal h3{font-size:14px;margin:0}.review-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#864426;background:#fff1e9;border:1px solid #e4b49b;border-radius:100px;padding:4px 8px;white-space:nowrap}.proposal p{font-size:12px;color:var(--muted);margin:8px 0 12px}.project-links{display:flex;gap:8px;flex-wrap:wrap}.project-links a{font-size:12px;text-underline-offset:3px}.asset-note{font-size:12px;color:var(--muted);margin:16px 0 0;max-width:790px}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.related-card{padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;display:flex;flex-direction:column;gap:6px}.related-card strong{font-size:14px}.related-card span{font-size:11px;color:var(--muted)}.related-card:hover{border-color:var(--primary)}
+    .footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:16px;align-items:center}.footer nav{display:flex;gap:16px}.footer a{text-underline-offset:3px}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,600px)}.site-header{height:66px}.nav{gap:12px}.nav a{font-size:11px}.cover{padding:47px 0 38px}.lede{font-size:19px}.onpage-inner{align-items:flex-start;flex-direction:column;padding:10px 0;gap:5px}.onpage nav{gap:5px 14px}.section-row{grid-template-columns:34px 1fr;gap:12px;padding:30px 0}.faq-grid,.related-grid{grid-template-columns:1fr}.card-grid{grid-template-columns:1fr}.faq,.cards,.related{padding:40px 0}.footer-row{align-items:flex-start;flex-direction:column}}
+    @media(max-width:440px){.wordmark{font-size:14px;gap:7px}.wordmark img{width:28px;height:28px}.nav{gap:9px}.nav a{font-size:10px}.theme-toggle{font-size:11px;padding:7px}.source-links a{font-size:11px}.source-links{gap:7px}.meta{margin-top:20px}.section-row{grid-template-columns:27px 1fr}.related-card{padding:15px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
+  </style>
+</head>
+<body>
+<header class="site-header"><div class="wrap bar">
+  <a class="wordmark" href="https://sentzunhat.com/" aria-label="Sentzunhat home, currently live"><img src="assets/sentzunhat-mark.svg" width="34" height="34" alt=""><span>Sentzunhat</span></a>
+  <nav class="nav" aria-label="Main navigation"><a href="#project-sections">Overview</a><a href="#project-questions">Questions</a><a href="#card-proposals">Card proposals</a><button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button></nav>
+</div></header>
+<main class="wrap">
+  <article>
+    <section class="cover" aria-labelledby="page-title">
+      <a class="back" href="https://sentzunhat.com/">← Sentzunhat</a>
+      <div class="meta"><span class="pill">Open-source foundation</span><span class="pill published">Published</span></div>
+      <h1 id="page-title">Zacatl</h1>
+      <p class="lede">A TypeScript framework for modular APIs and backend services.</p>
+      <p class="intro">Zacatl is an open-source TypeScript framework for modular APIs. It keeps application and domain code separate from server and database integrations, with dependency injection, validation, and replaceable adapters.</p>
+      <nav class="source-links" aria-label="Zacatl sources">
+        <a href="https://github.com/sentzunhat/zacatl" target="_blank" rel="noopener noreferrer">Zacatl on GitHub</a>
+        <a href="https://github.com/sentzunhat/zacatl#-quick-start" target="_blank" rel="noopener noreferrer">Quick start</a>
+        <a href="https://www.npmjs.com/package/@sentzunhat/zacatl" target="_blank" rel="noopener noreferrer">Zacatl on npm</a>
+        <a href="https://github.com/sentzunhat/zacatl/releases" target="_blank" rel="noopener noreferrer">Zacatl releases</a>
+      </nav>
+    </section>
+    <div class="onpage"><div class="onpage-inner"><span class="onpage-label">On this page</span><nav aria-label="Zacatl page sections"><a href="#project-section-1">What it provides</a><a href="#project-section-2">Verification</a><a href="#project-section-3">Adapters</a><a href="#project-questions">Questions</a><a href="#card-proposals">Card proposals</a></nav></div></div>
+    <div class="sections" id="project-sections">
+      <section class="section-row" id="project-section-1"><span class="index" aria-hidden="true">01</span><div><h2>What does Zacatl provide?</h2><p>Keep business rules outside HTTP and persistence code. The public repository documents available modules, examples, and current releases.</p><ul><li>Application, domain, infrastructure, and platform layers</li><li>Dependency injection and validation</li><li>Replaceable server and database adapters</li></ul></div></section>
+      <section class="section-row" id="project-section-2"><span class="index" aria-hidden="true">02</span><div><h2>How is Zacatl verified?</h2><p>The public repository documents tests, coverage, and CI checks. See the current README and releases for measurements and requirements that can change between versions.</p></div></section>
+      <section class="section-row" id="project-section-3"><span class="index" aria-hidden="true">03</span><div><h2>Why use adapters?</h2><p>Ports describe what an application needs; adapters connect them to a server or database. This keeps integration choices visible and easier to change.</p></div></section>
+    </div>
+    <section class="faq" id="project-questions" aria-labelledby="faq-title"><p class="eyebrow">Questions and answers</p><h2 id="faq-title">Questions about Zacatl</h2><div class="faq-grid">
+      <article><h3>Does Zacatl replace Fastify or Express?</h3><p>No. It can use either as a server adapter while keeping business rules outside the HTTP framework.</p></article>
+      <article><h3>Can it use different databases?</h3><p>Yes. The project documents MongoDB, Sequelize-backed databases, and Node SQLite paths.</p></article>
+      <article><h3>What Node.js version does it require?</h3><p>Check the current package and repository documentation for the supported Node.js versions; the requirement can change with a release.</p></article>
+    </div></section>
+    <section class="cards" id="card-proposals" aria-labelledby="cards-title"><p class="eyebrow">Visual identity · Unpublished</p><h2 id="cards-title">Social-card review proposals</h2><p class="section-intro">These optional designs are separate from the currently used Sentzunhat share image. Both are proposals only; neither is selected as a production default.</p><div class="card-grid">
+      <article class="proposal"><img src="../assets/social-cards/v2/zacatl-social-card-light.png" width="1200" height="630" alt="Review proposal: Zacatl's Application, Domain, and Infrastructure layers on a light background."><div class="proposal-info"><div class="proposal-title"><h3>Light design</h3><span class="review-label">Review proposal</span></div><p>Editable Tlahcuiloa Studio project · 1200 × 630 PNG</p><div class="project-links"><a href="../assets/social-cards/v2/zacatl-social-card-light.tlahcuiloa.json" download>Download editable project</a><a href="../assets/social-cards/v2/zacatl-social-card-light.png" download>Download PNG</a></div></div></article>
+      <article class="proposal"><img src="../assets/social-cards/v2/zacatl-social-card-dark.png" width="1200" height="630" alt="Review proposal: Zacatl's Application, Domain, and Infrastructure layers on a dark background."><div class="proposal-info"><div class="proposal-title"><h3>Dark design</h3><span class="review-label">Review proposal</span></div><p>Editable Tlahcuiloa Studio project · 1200 × 630 PNG</p><div class="project-links"><a href="../assets/social-cards/v2/zacatl-social-card-dark.tlahcuiloa.json" download>Download editable project</a><a href="../assets/social-cards/v2/zacatl-social-card-dark.png" download>Download PNG</a></div></div></article>
+    </div><p class="asset-note">The metadata preview uses the currently deployed Sentzunhat company card. These Zacatl-only card concepts remain review artwork and require owner selection before any public use.</p></section>
+    <section class="related" aria-labelledby="related-title"><p class="eyebrow">More from Sentzunhat</p><h2 id="related-title">Explore related projects</h2><div class="related-grid">
+      <a class="related-card" href="https://sentzunhat.com/projects/mochilada"><strong>Mochilada</strong><span>Preparing for release · Sentzunhat</span></a>
+      <a class="related-card" href="https://sentzunhat.com/projects/hawp"><strong>HAWP</strong><span>Published · Sentzunhat</span></a>
+      <a class="related-card" href="https://sentzunhat.com/projects/tekit"><strong>Tekit</strong><span>Active prototype · Sentzunhat</span></a>
+    </div></section>
+  </article>
+</main>
+<footer class="footer"><div class="wrap footer-row"><span>© 2026 Sentzunhat Corp. · Winnipeg, Manitoba</span><nav aria-label="Footer"><a href="https://sentzunhat.com/contact">Contact us</a><a href="https://sentzunhat.com/#founder">Meet the founder</a><a href="https://sentzunhat.com/projects/zacatl">Currently live on Sentzunhat</a></nav></div></footer>
+<script>
+  const toggle = document.getElementById('theme-toggle')
+  toggle.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark'
+    if (dark) document.documentElement.dataset.theme = 'dark'
+    else delete document.documentElement.dataset.theme
+    toggle.setAttribute('aria-pressed', String(dark))
+    toggle.textContent = dark ? 'Light mode' : 'Dark mode'
+  })
+</script>
+</body>
+</html>
