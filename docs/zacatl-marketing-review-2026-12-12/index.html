@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Zacatl helps TypeScript teams compose modular services while keeping application, domain, infrastructure, and platform boundaries clear.">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>Zacatl — Compose modular services</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zacatl — Compose modular services">
+  <meta property="og:description" content="A TypeScript framework for modular services, with clear Application, Domain, and Infrastructure boundaries.">
+  <meta property="og:image" content="./zacatl-card.svg">
+  <meta property="og:image:alt" content="Zacatl — Compose modular services. Keep boundaries clear.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zacatl — Compose modular services">
+  <meta name="twitter:description" content="A TypeScript framework for modular services, with clear Application, Domain, and Infrastructure boundaries.">
+  <meta name="twitter:image" content="./zacatl-card.svg">
+  <link rel="icon" href="./zacatl-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#top" aria-label="Zacatl home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 43 19 35.7 41H12.3L5 19Z"/><path d="M12 26h24M15 32h18"/></svg>
+        <span>Zacatl</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#example">Example</a>
+        <a href="#questions">FAQ</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/sentzunhat/zacatl" target="_blank" rel="noreferrer">Explore the project <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero page-grid" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> A TypeScript framework for modular services</p>
+        <h1 id="hero-title">Compose services.<br><em>Keep boundaries clear.</em></h1>
+        <p class="lede">Zacatl gives growing services a repeatable shape, while leaving room for the tools and adapters your team already uses.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/sentzunhat/zacatl" target="_blank" rel="noreferrer">Explore Zacatl <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#architecture">See how it fits <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="quiet">Open source · Apache-2.0 · TypeScript · Node.js 26+</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="A small terminal growing from layered soil, beside Application, Domain, and Infrastructure boundaries">
+        <div class="art-note note-top">A service, with room to grow</div>
+        <div class="terminal-window"><div class="terminal-bar"><span></span><span></span><span></span><i>~/zacatl</i></div><div class="terminal-body"><b>&gt;_</b><div class="code-mark">&lt;/&gt;</div><div class="terminal-caption">one service, clear boundaries</div></div></div>
+        <div class="sprout sprout-left"><i></i><b></b></div><div class="sprout sprout-right"><i></i><b></b></div>
+        <div class="soil"><span></span><span></span><span></span></div>
+        <div class="art-note note-bottom">Application · Domain · Infrastructure</div>
+        <svg class="orbit-sketch" viewBox="0 0 520 420" aria-hidden="true"><path d="M20 352c112 18 318 16 477-4M24 360c136 14 319 13 472-4"/></svg>
+      </div>
+      <div class="hero-index" aria-hidden="true"><span>PROJECT NOTE</span><b>01</b></div>
+    </section>
+
+    <section class="intro page-grid" id="architecture" aria-labelledby="architecture-title">
+      <div class="section-heading"><p class="eyebrow">01 / The shape</p><h2 id="architecture-title">Let each part<br>do its own work.</h2></div>
+      <div class="section-content"><p class="section-lede">A <strong>Service</strong> coordinates sibling layers and platform entry points. Business rules can stay focused while infrastructure and framework choices live at the edges.</p>
+        <div class="layer-stack" aria-label="Three service layers">
+          <article class="layer layer-app"><span class="layer-number">01</span><div><h3>Application</h3><p>Routes, handlers, validation, and the work a request asks for.</p></div><span class="layer-symbol" aria-hidden="true">↗</span></article>
+          <article class="layer layer-domain"><span class="layer-number">02</span><div><h3>Domain</h3><p>Services and rules, kept away from HTTP and persistence details.</p></div><span class="layer-symbol" aria-hidden="true">◇</span></article>
+          <article class="layer layer-infra"><span class="layer-number">03</span><div><h3>Infrastructure</h3><p>Repositories, database connections, and the adapters behind them.</p></div><span class="layer-symbol" aria-hidden="true">⌁</span></article>
+        </div>
+        <p class="caption">Service connects the layers. Platforms provide entry points such as a server, CLI, or desktop app.</p>
+      </div>
+    </section>
+
+    <section class="example-section" id="example" aria-labelledby="example-title">
+      <div class="example-wrap"><div class="example-title"><p class="eyebrow">02 / In a request</p><h2 id="example-title">One path through a service.</h2><p>Here’s the shape of the repository’s greeting example, from request to storage.</p></div>
+        <ol class="flow" aria-label="Greeting request flow">
+          <li><span>01</span><strong>Application</strong><small>Validate and map HTTP</small></li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li><span>02</span><strong>Domain</strong><small>Apply the service rules</small></li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li><span>03</span><strong>Infrastructure</strong><small>Persist through an adapter</small></li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-store"><span>04</span><strong>SQLite</strong><small>Example storage</small></li>
+        </ol>
+        <div class="example-foot"><span>Change the adapter, not the whole service.</span><a href="https://github.com/sentzunhat/zacatl/tree/main/examples" target="_blank" rel="noreferrer">Browse the examples <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="fit page-grid" aria-labelledby="fit-title"><div class="section-heading"><p class="eyebrow">03 / Keep your tools</p><h2 id="fit-title">A framework,<br>not a rewrite.</h2></div><div class="section-content"><p class="section-lede">Use familiar servers such as Fastify or Express, and choose the persistence adapters that suit your project. Zacatl gives the pieces a consistent place to connect.</p>
+      <div class="tool-list"><span>Fastify</span><span>Express</span><span>MongoDB</span><span>Sequelize</span><span>SQLite</span><span>Custom adapters</span></div>
+      <p class="caption">Supported integrations and optional packages can change by release. Check the project docs for the current details.</p>
+    </div></section>
+
+    <section class="questions" id="questions" aria-labelledby="questions-title"><div class="questions-head"><p class="eyebrow">04 / A few questions</p><h2 id="questions-title">Good to know.</h2></div><div class="qa-list">
+      <details><summary>Do I have to replace my server framework?</summary><p>No. Zacatl is designed to work with server choices such as Fastify or Express through adapters.</p></details>
+      <details><summary>What does the name mean?</summary><p>We use Zacatl for a framework that helps services grow with clear boundaries. This preview keeps the name story simple rather than guessing at an etymology.</p></details>
+      <details><summary>Where can I check the latest requirements?</summary><p>The public package and repository documentation are the source of truth for the current version, Node.js requirement, adapters, and setup.</p></details>
+    </div></section>
+
+    <section class="closing"><p class="eyebrow">Build with room to change</p><h2>Start with clear boundaries.</h2><a class="button button-primary" href="https://github.com/sentzunhat/zacatl" target="_blank" rel="noreferrer">Explore the project <span aria-hidden="true">↗</span></a><p class="closing-mark">A Sentzunhat project</p></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 43 19 35.7 41H12.3L5 19Z"/><path d="M12 26h24M15 32h18"/></svg><span>Zacatl</span></a><span>Project preview · Not a release page</span><a href="https://github.com/sentzunhat/zacatl/blob/main/LICENSE" target="_blank" rel="noreferrer">Apache-2.0</a></footer>
+</body>
+</html>
