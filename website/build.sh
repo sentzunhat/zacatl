@@ -6,7 +6,7 @@ out_dir=${ZACATL_OUTPUT_DIR:-"$site_dir/build"}
 site_url=${ZACATL_SITE_URL:-}
 
 mkdir -p "$out_dir"
-cp "$site_dir/styles.css" "$site_dir/zacatl-card.svg" "$site_dir/zacatl-card.png" "$site_dir/zacatl-mark.svg" "$site_dir/robots.txt" "$out_dir/"
+cp "$site_dir/styles.css" "$site_dir/zacatl-card.svg" "$site_dir/zacatl-card.png" "$site_dir/zacatl-mark.svg" "$site_dir/sentzunhat-mark.svg" "$site_dir/robots.txt" "$out_dir/"
 rm -f "$out_dir/sitemap.xml"
 
 if [ -z "$site_url" ]; then

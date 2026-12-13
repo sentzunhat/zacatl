@@ -250,10 +250,11 @@ summary:focus-visible {
   }
 
   .top-inner {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     height: auto;
     min-height: 66px;
     padding: 10px 0;
+    gap: 6px;
   }
 
   .nav {
@@ -262,20 +263,34 @@ summary:focus-visible {
 
   .theme-control {
     order: 3;
-    width: 100%;
-    justify-content: flex-end;
+    width: auto;
+    flex: 0 0 auto;
+    justify-content: center;
     margin-left: 0;
+    gap: 0;
+    padding: 2px;
   }
 
   .theme-button {
     min-height: 44px;
-    padding-inline: 10px;
+    width: 34px;
+    padding-inline: 4px;
+  }
+
+  .theme-label {
+    display: none;
+  }
+
+  .mobile-chapter-index {
+    flex: 0 0 auto;
   }
 }
 
 @media (max-width: 480px) {
   .top-inner {
     align-items: center;
+    flex-wrap: nowrap;
+    gap: 5px;
   }
 
   .hero .eyebrow {
@@ -417,6 +432,7 @@ summary:focus-visible {
 body {
   display: flex;
   min-height: 100vh;
+  min-height: 100svh;
   flex-direction: column;
 }
 
@@ -426,6 +442,32 @@ body {
 
 footer {
   margin-top: auto;
+  padding-bottom: max(17px, env(safe-area-inset-bottom, 0px));
+}
+
+.footer-credit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-credit img {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.footer-credit-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.4;
+}
+
+.footer-credit-lines span:first-child {
+  color: var(--body);
+  font-weight: 650;
 }
 
 .privacy-settings {
@@ -565,9 +607,18 @@ footer {
     min-height: 44px;
   }
 
+  footer {
+    padding-bottom: calc(17px + env(safe-area-inset-bottom, 0px));
+  }
+
   footer > span {
     order: 4;
     width: 100%;
+  }
+
+  footer .footer-credit {
+    order: 3;
+    width: auto;
   }
 }
 
