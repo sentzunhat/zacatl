@@ -138,17 +138,24 @@
 
     <section class="closing"><p class="eyebrow">Build with room to change</p><h2>Start with clear boundaries.</h2><a class="button button-primary" href="https://github.com/sentzunhat/zacatl" target="_blank" rel="noreferrer">Explore the project <span aria-hidden="true">↗</span></a><p class="closing-mark">A Sentzunhat project</p></section>
   </main>
-  <aside class="privacy-panel" id="privacy-panel" hidden aria-labelledby="privacy-title" aria-live="polite">
-    <div class="privacy-panel-heading"><p class="eyebrow">Privacy choices</p></div>
-    <h2 id="privacy-title" tabindex="-1">Your choice matters.</h2>
-    <button class="privacy-close" type="button" aria-label="Close privacy choices">×</button>
-    <p class="privacy-copy" id="privacy-copy">Optional analytics are not configured for this preview. Nothing is tracked or sent.</p>
-    <p class="privacy-preview-note" id="privacy-preview-note" hidden>Preview only: this sample records a choice in this browser session. Analytics never loads.</p>
+  <nav class="chapter-controls" id="chapter-controls" aria-label="Chapter navigation" hidden>
+    <a class="chapter-arrow" id="chapter-previous" aria-label="Previous chapter unavailable" aria-disabled="true" tabindex="-1"><span aria-hidden="true">←</span></a>
+    <p class="chapter-progress" aria-live="polite"><span class="chapter-progress-count" id="chapter-progress-count">00 / 04</span><span id="chapter-progress-title">Overview</span></p>
+    <a class="chapter-arrow" id="chapter-next" href="#architecture" aria-label="Next chapter: The shape"><span aria-hidden="true">→</span></a>
+  </nav>
+  <aside class="privacy-panel" id="privacy-panel" hidden aria-labelledby="privacy-title" aria-describedby="privacy-copy" aria-live="polite">
+    <div class="privacy-toast-copy">
+      <p class="eyebrow">Privacy choices</p>
+      <h2 id="privacy-title" tabindex="-1">Optional analytics</h2>
+      <p class="privacy-copy" id="privacy-copy">Optional analytics are not configured for this preview. Nothing is tracked or sent.</p>
+      <p class="privacy-preview-note" id="privacy-preview-note" hidden>Preview only: these choices are saved for this browser session. Analytics never loads.</p>
+      <p class="privacy-saved" id="privacy-saved" role="status" hidden></p>
+    </div>
     <div class="privacy-actions" id="privacy-actions" hidden>
-      <button class="privacy-decline" type="button" data-consent-choice="decline">Decline</button>
+      <button class="privacy-decline" type="button" data-consent-choice="decline">No thanks</button>
       <button class="privacy-allow" type="button" data-consent-choice="allow">Allow analytics</button>
     </div>
-    <p class="privacy-saved" id="privacy-saved" role="status" hidden></p>
+    <button class="privacy-close" type="button" aria-label="Close privacy choices">×</button>
   </aside>
   <footer>
     <a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 43 19 35.7 41H12.3L5 19Z"/><path d="M12 24h24M15 30h18M18 36h12"/></svg><span>Zacatl</span></a>
@@ -188,10 +195,12 @@
       const saved = document.querySelector("#privacy-saved");
       const copy = document.querySelector("#privacy-copy");
       const previewNote = document.querySelector("#privacy-preview-note");
-      const previewOnly = ["file:", "localhost", "127.0.0.1", "::1"].some((local) =>
+      const robots = document.querySelector('meta[name="robots"]')?.content || "";
+      const noindexPreview = /\bnoindex\b/i.test(robots);
+      const previewOnly = noindexPreview || ["file:", "localhost", "127.0.0.1", "::1"].some((local) =>
         location.protocol === local || location.hostname === local || location.hostname.endsWith(".local")
       );
-      const previewDemo = previewOnly && new URLSearchParams(location.search).get("consent-demo") === "1";
+      const previewDemo = previewOnly && (noindexPreview || new URLSearchParams(location.search).get("consent-demo") === "1");
       const previewKey = "zacatl-consent-preview";
       const consentKey = "zacatl-analytics-consent";
       let returnFocus = null;
@@ -267,7 +276,8 @@
           if (previewDemo) {
             writeChoice(previewKey, choice);
             saved.hidden = false;
-            saved.textContent = "Preview choice saved for this browser session.";
+            saved.textContent = "Preview choice saved for this browser session. Analytics remain off.";
+            actions.hidden = true;
           } else if (configured) {
             writeChoice(consentKey, choice);
             if (choice === "allow") adapter.enable();
@@ -277,6 +287,75 @@
           }
         });
       });
+    })();
+  </script>
+  <script>
+    (() => {
+      const controls = document.querySelector("#chapter-controls");
+      const previous = document.querySelector("#chapter-previous");
+      const next = document.querySelector("#chapter-next");
+      const count = document.querySelector("#chapter-progress-count");
+      const title = document.querySelector("#chapter-progress-title");
+      const chapters = [
+        { id: "architecture", title: "The shape" },
+        { id: "example", title: "In a request" },
+        { id: "fit", title: "Keep your tools" },
+        { id: "questions", title: "A few questions" },
+      ].map((chapter) => ({ ...chapter, element: document.getElementById(chapter.id) }));
+
+      if (chapters.some((chapter) => !chapter.element)) return;
+
+      const update = () => {
+        const activationLine = window.innerHeight * 0.38;
+        let activeIndex = -1;
+        chapters.forEach((chapter, index) => {
+          if (chapter.element.getBoundingClientRect().top <= activationLine) activeIndex = index;
+        });
+
+        count.textContent = `${String(activeIndex + 1).padStart(2, "0")} / 04`;
+        title.textContent = activeIndex < 0 ? "Overview" : chapters[activeIndex].title;
+        const previousTarget = activeIndex < 0 ? null : activeIndex === 0 ? "#top" : `#${chapters[activeIndex - 1].id}`;
+        const nextTarget = activeIndex >= chapters.length - 1 ? null : `#${chapters[activeIndex + 1].id}`;
+        if (previousTarget) {
+          previous.href = previousTarget;
+          previous.tabIndex = 0;
+        } else {
+          previous.removeAttribute("href");
+          previous.tabIndex = -1;
+        }
+        previous.setAttribute("aria-disabled", String(!previousTarget));
+        previous.setAttribute("aria-label", activeIndex < 0
+          ? "Previous chapter unavailable"
+          : `Previous chapter: ${activeIndex === 0 ? "Overview" : chapters[activeIndex - 1].title}`);
+        if (nextTarget) {
+          next.href = nextTarget;
+          next.tabIndex = 0;
+        } else {
+          next.removeAttribute("href");
+          next.tabIndex = -1;
+        }
+        next.setAttribute("aria-disabled", String(!nextTarget));
+        next.setAttribute("aria-label", !nextTarget
+          ? "Next chapter unavailable"
+          : `Next chapter: ${chapters[activeIndex + 1].title}`);
+      };
+
+      let scheduled = false;
+      const scheduleUpdate = () => {
+        if (scheduled) return;
+        scheduled = true;
+        window.requestAnimationFrame(() => {
+          scheduled = false;
+          update();
+        });
+      };
+
+      document.documentElement.dataset.chapterControls = "true";
+      controls.hidden = false;
+      update();
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("resize", scheduleUpdate);
+      window.addEventListener("hashchange", scheduleUpdate);
     })();
   </script>
 </body>

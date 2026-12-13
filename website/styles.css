@@ -630,3 +630,228 @@ footer {
     animation: none !important;
   }
 }
+
+/* Chapter controls borrow the reference booklet's bottom navigation in Zacatl's palette. */
+.chapter-controls[hidden] {
+  display: none;
+}
+
+.chapter-controls {
+  position: fixed;
+  z-index: 24;
+  right: max(16px, calc((100vw - 1160px) / 2));
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  left: max(16px, calc((100vw - 1160px) / 2));
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.chapter-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--sheet) 92%, transparent);
+  color: var(--terra-text);
+  box-shadow: 0 8px 24px var(--layer-shadow);
+  cursor: pointer;
+  font: 22px/1 ui-monospace, monospace;
+  pointer-events: auto;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease, opacity .15s ease, transform .15s ease;
+}
+
+.chapter-arrow:hover:not([aria-disabled="true"]) {
+  transform: translateY(-2px);
+  background: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+.chapter-arrow:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.chapter-arrow[aria-disabled="true"] {
+  opacity: .38;
+  cursor: default;
+  pointer-events: none;
+}
+
+.chapter-progress {
+  display: inline-flex;
+  justify-self: center;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100% - 16px);
+  margin: 0;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sheet) 94%, transparent);
+  color: var(--body);
+  box-shadow: 0 8px 24px var(--layer-shadow);
+  font-size: 11px;
+  line-height: 1.25;
+  pointer-events: none;
+}
+
+.chapter-progress-count {
+  flex: 0 0 auto;
+  color: var(--terra-text);
+  font: 10px ui-monospace, monospace;
+  letter-spacing: .04em;
+}
+
+.chapter-progress #chapter-progress-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The toast stays above the arrows; preview choices never start analytics. */
+.privacy-panel {
+  right: auto;
+  bottom: max(78px, calc(58px + env(safe-area-inset-bottom, 0px)));
+  left: 50%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100dvh - 9rem - env(safe-area-inset-top, 0px));
+  overflow-y: auto;
+  padding: 15px 19px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+}
+
+.privacy-toast-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  padding-right: 26px;
+}
+
+.privacy-panel .eyebrow {
+  margin: 0 0 1px;
+}
+
+.privacy-panel h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.privacy-panel p:not(.eyebrow) {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.privacy-panel .privacy-preview-note {
+  margin-top: 2px;
+  padding: 6px 8px;
+}
+
+.privacy-panel .privacy-saved {
+  margin-top: 2px !important;
+  color: var(--teal);
+}
+
+.privacy-close {
+  top: 6px;
+  right: 7px;
+  min-width: 34px;
+  min-height: 34px;
+  font-size: 21px;
+}
+
+.privacy-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+  padding-right: 18px;
+}
+
+.privacy-actions button {
+  min-height: 42px;
+  padding: 8px 11px;
+  font-size: 11px;
+}
+
+.privacy-actions .privacy-decline {
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.privacy-actions .privacy-allow {
+  background: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+html[data-chapter-controls="true"] footer {
+  padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 640px) {
+  .chapter-controls {
+    right: max(14px, env(safe-area-inset-right, 0px));
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    left: max(14px, env(safe-area-inset-left, 0px));
+  }
+
+  .privacy-panel {
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: calc(100vw - 28px);
+    max-height: calc(100dvh - 9rem - env(safe-area-inset-top, 0px));
+    padding: 14px 15px;
+  }
+
+  .privacy-toast-copy {
+    padding-right: 25px;
+  }
+
+  .privacy-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-right: 0;
+  }
+
+  .privacy-actions button {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding-inline: 7px;
+  }
+
+  html[data-chapter-controls="true"] footer {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 360px) {
+  .privacy-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .chapter-arrow {
+    transition: none;
+  }
+}
