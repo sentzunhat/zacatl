@@ -19,9 +19,9 @@ name: CI
 # to start anyway just to skip cve/peers, which added a second, mostly
 # skipped "(push)" check set to every dev -> main PR.
 #
-# `labeled` only matters for the opt-in labels (publish-dry-run,
-# docker-smoke). Any other label gets its own concurrency group so it can't
-# cancel an in-flight run, and every job skips.
+# `labeled` only matters for the opt-in labels (release-check,
+# publish-dry-run, docker-smoke). Any other label gets its own concurrency
+# group so it can't cancel an in-flight run, and every job skips.
 #
 # `should-release` answers "does package.json's version still need
 # publishing?" before anything expensive runs. A push to main with no
@@ -52,7 +52,7 @@ on:
 # A `labeled` event for a label other than the opt-in ones gets a unique
 # group (its run id), so it never cancels the PR's real run.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.head_ref || github.ref_name }}${{ github.event.action == 'labeled' && github.event.label.name != 'publish-dry-run' && github.event.label.name != 'docker-smoke' && format('-ignored-label-{0}', github.run_id) || '' }}
+  group: ci-${{ github.event.pull_request.number || github.head_ref || github.ref_name }}${{ github.event.action == 'labeled' && github.event.label.name != 'release-check' && github.event.label.name != 'publish-dry-run' && github.event.label.name != 'docker-smoke' && format('-ignored-label-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 permissions:
@@ -69,7 +69,7 @@ jobs:
     # without this gate, `dry` used to find that out the expensive way, deep
     # inside prepublish-guard.ts, after cve/peers/dry had already spent CI
     # minutes on a run that was always going to fail.
-    if: ${{ (github.event.action != 'labeled' || github.event.label.name == 'publish-dry-run' || github.event.label.name == 'docker-smoke') }}
+    if: ${{ (github.event.action != 'labeled' || github.event.label.name == 'release-check' || github.event.label.name == 'publish-dry-run' || github.event.label.name == 'docker-smoke') }}
     runs-on: ubuntu-latest
     outputs:
       pending: ${{ steps.check.outputs.pending }}
@@ -95,21 +95,22 @@ jobs:
     name: CVE scan
     # Runs on push to main (release gate), pull_request and schedule; skipped
     # only for labels other than the opt-in ones.
-    if: ${{ (github.event.action != 'labeled' || github.event.label.name == 'publish-dry-run' || github.event.label.name == 'docker-smoke') }}
+    if: ${{ (github.event.action != 'labeled' || github.event.label.name == 'release-check' || github.event.label.name == 'publish-dry-run' || github.event.label.name == 'docker-smoke') }}
     uses: ./.github/workflows/cve-scan.yml
 
   peers:
     name: Peer install check
-    if: ${{ (github.event.action != 'labeled' || github.event.label.name == 'publish-dry-run' || github.event.label.name == 'docker-smoke') }}
+    if: ${{ (github.event.action != 'labeled' || github.event.label.name == 'release-check' || github.event.label.name == 'publish-dry-run' || github.event.label.name == 'docker-smoke') }}
     uses: ./.github/workflows/peer-install-check.yml
 
   dry:
     name: Publish dry-run
     # Full verification (tests, type check, lint, build, consumer smokes).
     # Runs on a pending release push to main, or when a PR opts in with the
-    # publish-dry-run label. Adding that label starts a fresh labeled event.
+    # publish-dry-run or release-check label. Adding either starts a fresh
+    # labeled event; release-check also selects the Docker smoke job below.
     needs: [should-release]
-    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.should-release.outputs.pending == 'true') || (github.event_name == 'pull_request' && (github.event.action != 'labeled' || github.event.label.name == 'publish-dry-run' || github.event.label.name == 'docker-smoke') && contains(github.event.pull_request.labels.*.name, 'publish-dry-run')) }}
+    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.should-release.outputs.pending == 'true') || (github.event_name == 'pull_request' && (github.event.action != 'labeled' || github.event.label.name == 'release-check' || github.event.label.name == 'publish-dry-run' || github.event.label.name == 'docker-smoke') && (contains(github.event.pull_request.labels.*.name, 'publish-dry-run') || contains(github.event.pull_request.labels.*.name, 'release-check'))) }}
     uses: ./.github/workflows/publish-dry.yml
 
   docker:
@@ -118,9 +119,14 @@ jobs:
     # Runs on:
     #   - push to main with a pending release (release gate)
     #   - PRs with 'docker-smoke' label (opt-in testing)
+    #   - PRs with 'release-check' label, after publish-dry verification
     #   - Manual trigger from Actions tab (workflow_dispatch)
     # Skips on: dev pushes, schedule, PRs without label, main pushes with
     # no version bump (nothing to release, see `should-release`)
-    needs: [should-release]
-    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.should-release.outputs.pending == 'true') || (github.event_name == 'pull_request' && (github.event.action != 'labeled' || github.event.label.name == 'publish-dry-run' || github.event.label.name == 'docker-smoke') && contains(github.event.pull_request.labels.*.name, 'docker-smoke')) }}
+    needs: [should-release, dry]
+    if: >-
+      ${{ always() && needs.should-release.result == 'success' && (
+        (github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.should-release.outputs.pending == 'true' && needs.dry.result == 'success') ||
+        (github.event_name == 'pull_request' && (github.event.action != 'labeled' || github.event.label.name == 'release-check' || github.event.label.name == 'publish-dry-run' || github.event.label.name == 'docker-smoke') && ((contains(github.event.pull_request.labels.*.name, 'docker-smoke') && ((!contains(github.event.pull_request.labels.*.name, 'release-check') && !contains(github.event.pull_request.labels.*.name, 'publish-dry-run')) || needs.dry.result == 'success')) || (contains(github.event.pull_request.labels.*.name, 'release-check') && needs.dry.result == 'success')))
+      ) }}
     uses: ./.github/workflows/docker-smoke.yml
