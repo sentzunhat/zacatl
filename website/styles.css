@@ -293,3 +293,289 @@ summary:focus-visible {
     font-size: clamp(38px, 11vw, 52px);
   }
 }
+
+/* A compact native disclosure keeps every chapter reachable on phones. */
+.mobile-chapter-index {
+  display: none;
+}
+
+.next-chapter-cue {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .nav {
+    display: none;
+  }
+
+  .mobile-chapter-index {
+    display: block;
+    position: relative;
+    margin-left: auto;
+    z-index: 10;
+  }
+
+  .mobile-chapter-index summary {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--sheet);
+    color: var(--body);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 650;
+    list-style: none;
+  }
+
+  .mobile-chapter-index summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-chapter-index[open] summary > span {
+    transform: rotate(180deg);
+  }
+
+  .mobile-chapter-index summary > span {
+    color: var(--terra-text);
+    transition: transform .15s ease;
+  }
+
+  .mobile-chapter-index nav {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: min(250px, calc(100vw - 28px));
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--sheet);
+    box-shadow: var(--shadow);
+  }
+
+  .mobile-chapter-index nav a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 3px;
+    color: var(--body);
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  .mobile-chapter-index nav a:hover,
+  .mobile-chapter-index nav a:focus-visible {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .mobile-chapter-index nav a span {
+    color: var(--terra-text);
+    font: 10px ui-monospace, monospace;
+  }
+
+  .next-chapter-cue {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    color: var(--body);
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  .next-chapter-cue span:first-child {
+    color: var(--terra-text);
+    font: 10px ui-monospace, monospace;
+  }
+
+  .next-chapter-cue span:last-child {
+    margin-left: auto;
+    color: var(--terra-text);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-art {
+    height: clamp(250px, 66vw, 265px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-chapter-index summary > span {
+    transition: none;
+  }
+}
+
+/* Keep the footer in document flow and at the bottom on short pages. */
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+#main {
+  flex: 1 0 auto;
+}
+
+footer {
+  margin-top: auto;
+}
+
+.privacy-settings {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--body);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+
+.privacy-settings:hover {
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.privacy-panel[hidden],
+.privacy-panel [hidden] {
+  display: none !important;
+}
+
+.privacy-panel {
+  position: fixed;
+  z-index: 30;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(420px, calc(100vw - 32px));
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--terra-text);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.privacy-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.privacy-panel .eyebrow {
+  margin-bottom: 8px;
+}
+
+.privacy-panel h2 {
+  margin-bottom: 8px;
+  padding-right: 42px;
+  font-size: 25px;
+  line-height: 1.15;
+}
+
+.privacy-panel p:not(.eyebrow) {
+  margin-bottom: 12px;
+  color: var(--body);
+  font-size: 12px;
+}
+
+.privacy-panel .privacy-preview-note {
+  padding: 9px 10px;
+  border-left: 2px solid var(--terra-text);
+  background: var(--paper);
+  font-size: 11px;
+}
+
+.privacy-close {
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  min-width: 40px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--body);
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.privacy-close:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.privacy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.privacy-actions button {
+  min-height: 44px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.privacy-actions .privacy-allow {
+  border-color: var(--primary-bg);
+  background: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+.privacy-saved {
+  margin: 10px 0 0 !important;
+  font-size: 11px !important;
+}
+
+@media (max-width: 520px) {
+  .privacy-panel {
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: calc(100vw - 28px);
+    padding: 17px 17px 15px;
+  }
+
+  .privacy-actions button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  footer .privacy-settings {
+    min-height: 44px;
+  }
+
+  footer > span {
+    order: 4;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-panel,
+  .privacy-panel * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
