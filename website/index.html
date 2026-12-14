@@ -143,26 +143,31 @@
     <p class="chapter-progress" aria-live="polite"><span class="chapter-progress-count" id="chapter-progress-count">00 / 04</span><span id="chapter-progress-title">Overview</span></p>
     <a class="chapter-arrow" id="chapter-next" href="#architecture" aria-label="Next chapter: The shape"><span aria-hidden="true">→</span></a>
   </nav>
-  <aside class="privacy-panel" id="privacy-panel" hidden aria-labelledby="privacy-title" aria-describedby="privacy-copy" aria-live="polite">
-    <div class="privacy-toast-copy">
-      <p class="eyebrow">Privacy choices</p>
-      <h2 id="privacy-title" tabindex="-1">Optional analytics</h2>
-      <p class="privacy-copy" id="privacy-copy">Optional analytics are not configured for this preview. Nothing is tracked or sent.</p>
-      <p class="privacy-preview-note" id="privacy-preview-note" hidden>Preview only: these choices are saved for this browser session. Analytics never loads.</p>
-      <p class="privacy-saved" id="privacy-saved" role="status" hidden></p>
-    </div>
-    <div class="privacy-actions" id="privacy-actions" hidden>
-      <button class="privacy-decline" type="button" data-consent-choice="decline">No thanks</button>
-      <button class="privacy-allow" type="button" data-consent-choice="allow">Allow analytics</button>
-    </div>
-    <button class="privacy-close" type="button" aria-label="Close privacy choices">×</button>
-  </aside>
+  <div class="toast-stack" id="toast-stack" role="region" aria-label="Notifications">
+    <aside class="privacy-panel" id="privacy-panel" hidden aria-labelledby="privacy-title" aria-describedby="privacy-copy">
+      <div class="privacy-toast-copy">
+        <p class="eyebrow">Privacy choices</p>
+        <h2 id="privacy-title" tabindex="-1">Optional analytics</h2>
+        <p class="privacy-copy" id="privacy-copy">Optional analytics are not configured for this preview. Nothing is tracked or sent.</p>
+        <p class="privacy-preview-note" id="privacy-preview-note" hidden>Preview only: these choices are saved for this browser session. Analytics never loads.</p>
+        <p class="privacy-saved" id="privacy-saved" role="status" hidden></p>
+      </div>
+      <div class="privacy-actions" id="privacy-actions" hidden>
+        <button class="privacy-decline" type="button" data-consent-choice="decline">No thanks</button>
+        <button class="privacy-allow" type="button" data-consent-choice="allow">Allow analytics</button>
+      </div>
+      <button class="privacy-close" type="button" aria-label="Close privacy choices">×</button>
+    </aside>
+    <div class="toast-notices" id="toast-notices" aria-live="polite" aria-relevant="additions removals text"></div>
+  </div>
   <footer>
-    <a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 43 19 35.7 41H12.3L5 19Z"/><path d="M12 24h24M15 30h18M18 36h12"/></svg><span>Zacatl</span></a>
-    <span class="footer-credit"><img src="./sentzunhat-mark.svg" width="24" height="24" alt=""><span class="footer-credit-lines"><span>By Sentzunhat Corp.</span><span>© 2026 Zacatl Contributors</span></span></span>
-    <span>Project preview · Not a release page</span>
-    <button class="privacy-settings" type="button" aria-controls="privacy-panel" aria-expanded="false">Privacy settings</button>
-    <a href="https://github.com/sentzunhat/zacatl/blob/main/LICENSE" target="_blank" rel="noreferrer">Apache-2.0</a>
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 43 19 35.7 41H12.3L5 19Z"/><path d="M12 24h24M15 30h18M18 36h12"/></svg><span>Zacatl</span></a>
+      <span class="footer-credit"><img src="./sentzunhat-mark.svg" width="24" height="24" alt=""><span class="footer-credit-lines"><span>By Sentzunhat Corp.</span><span>© 2026 Zacatl Contributors</span></span></span>
+      <span>Project preview · Not a release page</span>
+      <button class="privacy-settings" type="button" aria-controls="privacy-panel" aria-expanded="false">Privacy settings</button>
+      <a href="https://github.com/sentzunhat/zacatl/blob/main/LICENSE" target="_blank" rel="noreferrer">Apache-2.0</a>
+    </div>
   </footer>
   <script>
     (() => {
@@ -204,6 +209,47 @@
       const previewKey = "zacatl-consent-preview";
       const consentKey = "zacatl-analytics-consent";
       let returnFocus = null;
+      const notices = document.querySelector("#toast-notices");
+
+      const showNotice = (message) => {
+        const card = document.createElement("section");
+        card.className = "toast-notice";
+        card.setAttribute("role", "status");
+        const text = document.createElement("p");
+        text.textContent = message;
+        const settingsButton = document.createElement("button");
+        settingsButton.type = "button";
+        settingsButton.textContent = "Settings";
+        settingsButton.setAttribute("aria-label", "Open privacy settings");
+        const dismissButton = document.createElement("button");
+        dismissButton.type = "button";
+        dismissButton.className = "toast-notice-dismiss";
+        dismissButton.textContent = "×";
+        dismissButton.setAttribute("aria-label", "Dismiss notification");
+        card.append(text, settingsButton, dismissButton);
+        notices.prepend(card);
+
+        let timer;
+        const remove = () => {
+          window.clearTimeout(timer);
+          if (card.contains(document.activeElement)) settings.focus();
+          card.remove();
+        };
+        const resume = () => {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(remove, 8000);
+        };
+        card.addEventListener("focusin", () => window.clearTimeout(timer));
+        card.addEventListener("focusout", () => {
+          if (!card.contains(document.activeElement)) resume();
+        });
+        settingsButton.addEventListener("click", () => {
+          remove();
+          settings.click();
+        });
+        dismissButton.addEventListener("click", remove);
+        resume();
+      };
 
       // Future providers may supply an adapter before this script. No provider or
       // loader is included here; only this explicit interface can enable tracking.
@@ -275,15 +321,14 @@
           const choice = button.dataset.consentChoice;
           if (previewDemo) {
             writeChoice(previewKey, choice);
-            saved.hidden = false;
-            saved.textContent = "Preview choice saved for this browser session. Analytics remain off.";
-            actions.hidden = true;
+            dismiss();
+            showNotice("Preview choice saved for this browser session. Analytics remain off.");
           } else if (configured) {
             writeChoice(consentKey, choice);
             if (choice === "allow") adapter.enable();
             else adapter.disable();
-            saved.hidden = false;
-            saved.textContent = choice === "allow" ? "Analytics allowed. You can change this in Privacy settings." : "Analytics declined. You can change this in Privacy settings.";
+            dismiss();
+            showNotice(choice === "allow" ? "Analytics allowed." : "Analytics declined.");
           }
         });
       });
@@ -356,6 +401,22 @@
       window.addEventListener("scroll", scheduleUpdate, { passive: true });
       window.addEventListener("resize", scheduleUpdate);
       window.addEventListener("hashchange", scheduleUpdate);
+    })();
+  </script>
+  <script>
+    (() => {
+      const header = document.querySelector(".topbar");
+      const footer = document.querySelector("footer");
+      if (!header || !footer || typeof ResizeObserver !== "function") return;
+      const syncShellSize = () => {
+        document.documentElement.style.setProperty("--topbar-height", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+        document.documentElement.style.setProperty("--footer-height", `${Math.ceil(footer.getBoundingClientRect().height)}px`);
+      };
+      syncShellSize();
+      const observer = new ResizeObserver(syncShellSize);
+      observer.observe(header);
+      observer.observe(footer);
+      window.addEventListener("resize", syncShellSize, { passive: true });
     })();
   </script>
 </body>
