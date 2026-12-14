@@ -466,8 +466,12 @@ footer {
 }
 
 .footer-credit-lines span:first-child {
-  color: var(--body);
+  color: var(--ink);
   font-weight: 650;
+}
+
+:root[data-theme="dark"] .footer-credit-lines span:first-child {
+  color: #e7eeea;
 }
 
 .privacy-settings {
