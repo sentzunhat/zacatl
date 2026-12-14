@@ -12,19 +12,40 @@
     <rect x="298" y="383" width="202" height="62" rx="15" fill="#fbf8f2" stroke="#8274a4" stroke-width="3"/><text x="399" y="422">Domain</text>
     <rect x="82" y="461" width="418" height="62" rx="15" fill="#fbf8f2" stroke="#3c8179" stroke-width="3"/><text x="291" y="500">Infrastructure</text>
   </g>
+  <ellipse cx="944" cy="432" rx="197" ry="13" fill="#d1bfa4" opacity=".36"/>
+  <path d="M756 428c94 7 286 8 375 0" fill="none" stroke="#d1bfa4" stroke-width="3" stroke-linecap="round"/>
+
   <g transform="translate(825 106) rotate(-1)">
-    <rect x="0" y="0" width="282" height="263" rx="24" fill="#18364d"/>
-    <path d="M0 52h282" stroke="#537083" stroke-width="2"/>
-    <circle cx="23" cy="26" r="6" fill="#c45f4d"/><circle cx="44" cy="26" r="6" fill="#d1aa68"/><circle cx="65" cy="26" r="6" fill="#69987d"/>
-    <text x="90" y="31" fill="#d0dce0" font-family="monospace" font-size="12">~/zacatl</text>
-    <text x="23" y="93" fill="#d99876" font-family="monospace" font-size="18">&gt;_</text>
-    <text x="141" y="186" fill="#f6f1e8" font-family="monospace" font-size="92" text-anchor="middle">&lt;/&gt;</text>
+    <rect width="282" height="263" rx="24" fill="#18364d"/>
+    <path d="M19 53h244" stroke="#537083" stroke-width="2" stroke-linecap="round"/>
+    <g>
+      <circle cx="24" cy="27" r="5.5" fill="#c45f4d"/>
+      <circle cx="44" cy="27" r="5.5" fill="#d1aa68"/>
+      <circle cx="64" cy="27" r="5.5" fill="#69987d"/>
+    </g>
+    <g font-family="monospace">
+      <text x="83" y="32" fill="#d0dce0" font-size="14">~/zacatl</text>
+      <text x="24" y="101" fill="#d99876" font-size="19">&gt;_</text>
+      <text x="141" y="179" fill="#f6f1e8" font-size="78" text-anchor="middle">&lt;/&gt;</text>
+    </g>
+    <path d="M94 209h94" stroke="#537083" stroke-width="2" stroke-linecap="round"/>
   </g>
-  <path d="M785 376c8-30 16-49 25-68m300 68c-7-28-16-47-25-64" fill="none" stroke="#3c8179" stroke-width="4" stroke-linecap="round"/>
-  <path d="M807 336c-25-21-42-20-52-7 18 19 34 20 52 7m279-11c21-18 39-19 51-5-16 18-32 20-51 5" fill="#8ba56b" stroke="#5c8168" stroke-width="2"/>
-  <path d="M734 381c115 13 301 14 419-3l-18 39c-133 17-264 17-384 1Z" fill="#936444"/>
-  <path d="M734 381c115 13 301 14 419-3" fill="none" stroke="#c28a5a" stroke-width="5"/>
-  <path d="M811 476c88 9 194 9 283 0" fill="none" stroke="#d1bfa4" stroke-width="3" stroke-linecap="round"/>
+
+  <path d="M735 380c74-13 133-14 205-10 76-5 136-3 211 8l-17 41c-108 14-275 14-382 0Z" fill="#936444"/>
+  <path d="M735 380c74-13 133-14 205-10 76-5 136-3 211 8-119 18-292 20-416 2Z" fill="#c28a5a"/>
+  <path d="M746 379c78-10 133-10 194-6 71-5 132-4 200 5-111 14-281 15-394 1Z" fill="#8ba56b"/>
+  <path d="M757 400c101 10 262 11 371 0" fill="none" stroke="#c28a5a" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+
+  <g fill="none" stroke="#3c8179" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M778 377q2-30-17-51m17 45q9-23 24-33m-24 34q-13-12-25-13"/>
+    <path d="M1115 377q1-28 19-52m-19 47q-8-21-19-32m19 31q11-12 25-14"/>
+  </g>
+  <g fill="#8ba56b" stroke="#5c8168" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M772 349q-23-8-24-25 18 2 24 25Z"/>
+    <path d="M784 359q4-20 21-24-3 15-21 24Z"/>
+    <path d="M1121 349q4-22 21-26-2 18-21 26Z"/>
+    <path d="M1108 360q-17-8-17-22 15 6 17 22Z"/>
+  </g>
   <text x="953" y="510" fill="#74828a" font-family="Arial,sans-serif" font-size="16" text-anchor="middle">A framework for modular services</text>
   <text x="82" y="580" fill="#74828a" font-family="monospace" font-size="14">A SENTZUNHAT PROJECT · APACHE-2.0</text>
 </svg>
