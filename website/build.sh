@@ -40,10 +40,11 @@ esac
 case "$hostname" in
   ''|*[!A-Za-z0-9.-]*) printf 'ZACATL_SITE_URL must contain a valid DNS hostname.\n' >&2; exit 1 ;;
 esac
-host_lc=$(printf '%s' "$hostname" | tr '[:upper:]' '[:lower:]')
+# DNS treats a trailing dot as equivalent to the same unqualified spelling.
+host_lc=$(printf '%s' "${hostname%.}" | tr '[:upper:]' '[:lower:]')
 case "$host_lc" in
-  localhost|localhost.*|127.*|0.0.0.0|ondigitalocean.app|*.ondigitalocean.app)
-    printf 'ZACATL_SITE_URL cannot point to localhost or a DigitalOcean preview host.\n' >&2
+  localhost|localhost.*|127.*|0.0.0.0|development.zacatl.online|ondigitalocean.app|*.ondigitalocean.app)
+    printf 'ZACATL_SITE_URL cannot point to localhost or a development/preview host.\n' >&2
     exit 1
     ;;
 esac

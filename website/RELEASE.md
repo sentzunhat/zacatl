@@ -2,9 +2,9 @@
 
 The current website source is a local review preview. No public Zacatl marketing host has been approved in this repository.
 
-Run `./website/build.sh` for the local preview. It retains `noindex, nofollow`, lets crawlers fetch the page so they can see that directive, and emits no canonical URL, sitemap, or social image URL.
+Run `./website/build.sh` for the local preview. Run `sh website/test-build.sh` to check preview and release safeguards. It retains `noindex, nofollow`, lets crawlers fetch the page so they can see that directive, and emits no canonical URL, sitemap, or social image URL.
 
-For a release candidate, set `ZACATL_SITE_URL` to the specifically approved HTTPS site root. The build rejects localhost, loopback IPv4, and `*.ondigitalocean.app` preview hosts. It then generates an absolute canonical URL, absolute Open Graph and Twitter PNG URLs, an indexable robots file, and a one-page sitemap. `ZACATL_OUTPUT_DIR` may point the candidate to a separate review directory.
+For a release candidate, set `ZACATL_SITE_URL` to the specifically approved HTTPS site root. The build rejects localhost, loopback IPv4, `development.zacatl.online`, and DigitalOcean preview hosts. It then generates an absolute canonical URL, absolute Open Graph and Twitter PNG URLs, an indexable robots file, and a one-page sitemap. `ZACATL_OUTPUT_DIR` may point the candidate to a separate review directory.
 
 Example for a local configuration test only:
 
