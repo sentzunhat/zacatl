@@ -146,9 +146,9 @@
   <div class="toast-stack" id="toast-stack" role="region" aria-label="Notifications">
     <aside class="privacy-panel" id="privacy-panel" hidden aria-labelledby="privacy-title" aria-describedby="privacy-copy">
       <div class="privacy-toast-copy">
-        <p class="eyebrow">Privacy choices</p>
-        <h2 id="privacy-title" tabindex="-1">Optional analytics</h2>
-        <p class="privacy-copy" id="privacy-copy">Optional analytics are not configured for this preview. Nothing is tracked or sent.</p>
+        <p class="eyebrow">Site information</p>
+        <h2 id="privacy-title" tabindex="-1">About this site</h2>
+        <p class="privacy-copy" id="privacy-copy">Zacatl is a TypeScript framework for modular Node.js services. This preview does not load analytics.</p>
         <p class="privacy-preview-note" id="privacy-preview-note" hidden>Preview only: these choices are saved for this browser session. Analytics never loads.</p>
         <p class="privacy-saved" id="privacy-saved" role="status" hidden></p>
       </div>
@@ -165,7 +165,7 @@
       <a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 43 19 35.7 41H12.3L5 19Z"/><path d="M12 24h24M15 30h18M18 36h12"/></svg><span>Zacatl</span></a>
       <span class="footer-credit"><img src="./sentzunhat-mark.svg" width="24" height="24" alt=""><span class="footer-credit-lines"><span>By Sentzunhat Corp.</span><span>© 2026 Zacatl Contributors</span></span></span>
       <span>Project preview · Not a release page</span>
-      <button class="privacy-settings" type="button" aria-controls="privacy-panel" aria-expanded="false">Privacy settings</button>
+      <button class="privacy-settings" type="button" aria-controls="privacy-panel" aria-expanded="false">Site info</button>
       <a href="https://github.com/sentzunhat/zacatl/blob/main/LICENSE" target="_blank" rel="noreferrer">Apache-2.0</a>
     </div>
   </footer>
@@ -205,7 +205,7 @@
       const previewOnly = noindexPreview || ["file:", "localhost", "127.0.0.1", "::1"].some((local) =>
         location.protocol === local || location.hostname === local || location.hostname.endsWith(".local")
       );
-      const previewDemo = previewOnly && (noindexPreview || new URLSearchParams(location.search).get("consent-demo") === "1");
+      const previewDemo = previewOnly && new URLSearchParams(location.search).get("consent-demo") === "1";
       const previewKey = "zacatl-consent-preview";
       const consentKey = "zacatl-analytics-consent";
       let returnFocus = null;
@@ -283,11 +283,13 @@
       };
 
       if (previewDemo) {
+        settings.textContent = "Synthetic consent demo";
         copy.textContent = "This is a synthetic consent preview. No analytics provider is connected.";
         previewNote.hidden = false;
         actions.hidden = false;
         if (!readChoice(previewKey)) open(false);
       } else if (configured) {
+        settings.textContent = "Privacy settings";
         actions.hidden = false;
         copy.textContent = "Optional analytics help us understand site usage. Choose whether to allow them; you can change this later.";
         const choice = readChoice(consentKey);
@@ -299,7 +301,7 @@
       settings.addEventListener("click", () => {
         returnFocus = settings;
         if (!previewDemo && !configured) {
-          copy.textContent = "Optional analytics are not configured for this preview. Nothing is tracked or sent.";
+          copy.textContent = "Zacatl is a TypeScript framework for modular Node.js services. This preview does not load analytics.";
           actions.hidden = true;
         } else if (previewDemo) {
           copy.textContent = "This is a synthetic consent preview. No analytics provider is connected.";
