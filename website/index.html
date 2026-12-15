@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Zacatl is a TypeScript framework for modular Node.js services, using Application, Domain, and Infrastructure layers with Fastify or Express adapters.">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>Zacatl — TypeScript Framework for Modular Node.js Services</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zacatl">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="Zacatl — TypeScript Framework for Modular Node.js Services">
+  <meta property="og:description" content="Zacatl is a TypeScript framework for modular Node.js services, using Application, Domain, and Infrastructure layers with Fastify or Express adapters.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Zacatl — TypeScript Framework for Modular Node.js Services">
+  <meta name="twitter:description" content="Zacatl is a TypeScript framework for modular Node.js services, using Application, Domain, and Infrastructure layers with Fastify or Express adapters.">
+  <link rel="icon" href="./zacatl-mark.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      const key = "zacatl-theme";
+      let preference = "auto";
+      try {
+        const saved = window.localStorage.getItem(key);
+        if (saved === "light" || saved === "dark" || saved === "auto") preference = saved;
+      } catch {}
+      const followsDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.preference = preference;
+      document.documentElement.dataset.theme = preference === "dark" || (preference === "auto" && followsDark) ? "dark" : "light";
+    })();
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Zacatl",
+      "description": "A TypeScript framework for modular Node.js services, with layered Application, Domain, and Infrastructure boundaries, dependency injection, and Fastify or Express server adapters.",
+      "url": "https://github.com/sentzunhat/zacatl",
+      "codeRepository": "https://github.com/sentzunhat/zacatl",
+      "programmingLanguage": "TypeScript",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#top" aria-label="Zacatl home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 43 19 35.7 41H12.3L5 19Z"/><path d="M12 24h24M15 30h18M18 36h12"/></svg>
+        <span>Zacatl</span>
+      </a>
+      <details class="mobile-chapter-index">
+        <summary aria-label="Page chapters">Menu <span aria-hidden="true">⌄</span></summary>
+        <nav aria-label="Page chapters">
+          <a href="#architecture"><span>01</span> The shape</a>
+          <a href="#example"><span>02</span> In a request</a>
+          <a href="#fit"><span>03</span> Keep your tools</a>
+          <a href="#questions"><span>04</span> A few questions</a>
+        </nav>
+      </details>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#example">Example</a>
+        <a href="#questions">FAQ</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/sentzunhat/zacatl" target="_blank" rel="noreferrer">Explore the project <span aria-hidden="true">↗</span></a>
+      <div class="theme-control" role="group" aria-label="Color theme">
+        <button class="theme-button" type="button" data-theme-choice="light" aria-label="Use Light theme" aria-pressed="false"><span aria-hidden="true">☼</span><span class="theme-label">Light</span></button>
+        <button class="theme-button" type="button" data-theme-choice="dark" aria-label="Use Dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Dark</span></button>
+        <button class="theme-button" type="button" data-theme-choice="auto" aria-label="Use Auto theme" aria-pressed="true"><span aria-hidden="true">▣</span><span class="theme-label">Auto</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero page-grid" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> A TypeScript framework for modular services</p>
+        <h1 id="hero-title">Compose services.<br><em>Keep boundaries clear.</em></h1>
+        <p class="lede">Zacatl gives growing services a repeatable shape, while leaving room for the tools and adapters your team already uses.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/sentzunhat/zacatl" target="_blank" rel="noreferrer">Explore Zacatl <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#architecture">See how it fits <span aria-hidden="true">↓</span></a>
+        </div>
+        <a class="next-chapter-cue" href="#architecture"><span>01 / 04</span><span>Continue to The shape</span><span aria-hidden="true">↓</span></a>
+        <p class="quiet">Open source · Apache-2.0 · TypeScript · Node.js 26+</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="A small terminal growing from layered soil, beside Application, Domain, and Infrastructure boundaries">
+        <div class="art-note note-top">A service, with room to grow</div>
+        <div class="terminal-window"><div class="terminal-bar"><span></span><span></span><span></span><i>~/zacatl</i></div><div class="terminal-body"><b>&gt;_</b><div class="code-mark">&lt;/&gt;</div><div class="terminal-caption">one service, clear boundaries</div></div></div>
+        <div class="sprout sprout-left"><i></i><b></b></div><div class="sprout sprout-right"><i></i><b></b></div>
+        <div class="soil"><span></span><span></span><span></span></div>
+        <div class="art-note note-bottom">Application · Domain · Infrastructure</div>
+        <svg class="orbit-sketch" viewBox="0 0 520 420" aria-hidden="true"><path d="M20 352c112 18 318 16 477-4M24 360c136 14 319 13 472-4"/></svg>
+      </div>
+      <div class="hero-index" aria-hidden="true"><span>OVERVIEW</span><b>00</b></div>
+    </section>
+
+    <section class="intro page-grid" id="architecture" aria-labelledby="architecture-title">
+      <div class="section-heading"><p class="eyebrow">01 / The shape</p><h2 id="architecture-title">Let each part<br>do its own work.</h2></div>
+      <div class="section-content"><p class="section-lede">A <strong>Service</strong> coordinates sibling layers and platform entry points. Business rules can stay focused while infrastructure and framework choices live at the edges.</p>
+        <div class="layer-stack" aria-label="Three service layers">
+          <article class="layer layer-app"><span class="layer-number">01</span><div><h3>Application</h3><p>Routes, handlers, validation, and the work a request asks for.</p></div><span class="layer-symbol" aria-hidden="true">↗</span></article>
+          <article class="layer layer-domain"><span class="layer-number">02</span><div><h3>Domain</h3><p>Services and rules, kept away from HTTP and persistence details.</p></div><span class="layer-symbol" aria-hidden="true">◇</span></article>
+          <article class="layer layer-infra"><span class="layer-number">03</span><div><h3>Infrastructure</h3><p>Repositories, database connections, and the adapters behind them.</p></div><span class="layer-symbol" aria-hidden="true">⌁</span></article>
+        </div>
+        <p class="caption">Service connects the layers. Platforms provide entry points such as a server, CLI, or desktop app.</p>
+      </div>
+    </section>
+
+    <section class="example-section" id="example" aria-labelledby="example-title">
+      <div class="example-wrap"><div class="example-title"><p class="eyebrow">02 / In a request</p><h2 id="example-title">One path through a service.</h2><p>Here’s the shape of the repository’s greeting example, from request to storage.</p></div>
+        <ol class="flow" aria-label="Greeting request flow">
+          <li><span>01</span><strong>Application</strong><small>Validate and map HTTP</small></li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li><span>02</span><strong>Domain</strong><small>Apply the service rules</small></li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li><span>03</span><strong>Infrastructure</strong><small>Persist through an adapter</small></li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-store"><span>04</span><strong>SQLite</strong><small>Example storage</small></li>
+        </ol>
+        <div class="example-foot"><span>Change the adapter, not the whole service.</span><a href="https://github.com/sentzunhat/zacatl/tree/main/examples" target="_blank" rel="noreferrer">Browse the examples <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="fit page-grid" id="fit" aria-labelledby="fit-title"><div class="section-heading"><p class="eyebrow">03 / Keep your tools</p><h2 id="fit-title">A framework,<br>not a rewrite.</h2></div><div class="section-content"><p class="section-lede">Use familiar servers such as Fastify or Express, and choose the persistence adapters that suit your project. Zacatl gives the pieces a consistent place to connect.</p>
+      <div class="tool-list"><span>Fastify</span><span>Express</span><span>MongoDB</span><span>Sequelize</span><span>SQLite</span><span>Custom adapters</span></div>
+      <p class="caption">Supported integrations and optional packages can change by release. Check the project docs for the current details.</p>
+    </div></section>
+
+    <section class="questions" id="questions" aria-labelledby="questions-title"><div class="questions-head"><p class="eyebrow">04 / A few questions</p><h2 id="questions-title">Good to know.</h2></div><div class="qa-list">
+      <details><summary>Do I have to replace my server framework?</summary><p>No. Zacatl is designed to work with server choices such as Fastify or Express through adapters.</p></details>
+      <details><summary>Is the name's origin explained here?</summary><p>No. This preview makes no claim about the name's origin. See the public README and documentation for what the framework provides.</p></details>
+      <details><summary>Where can I check the latest requirements?</summary><p>The public package and repository documentation are the source of truth for the current version, Node.js requirement, adapters, and setup.</p></details>
+    </div></section>
+
+    <section class="closing"><p class="eyebrow">Build with room to change</p><h2>Start with clear boundaries.</h2><a class="button button-primary" href="https://github.com/sentzunhat/zacatl" target="_blank" rel="noreferrer">Explore the project <span aria-hidden="true">↗</span></a><p class="closing-mark">A Sentzunhat project</p></section>
+  </main>
+  <nav class="chapter-controls" id="chapter-controls" aria-label="Chapter navigation" hidden>
+    <a class="chapter-arrow" id="chapter-previous" aria-label="Previous chapter unavailable" aria-disabled="true" tabindex="-1"><span aria-hidden="true">←</span></a>
+    <p class="chapter-progress" aria-live="polite"><span class="chapter-progress-count" id="chapter-progress-count">00 / 04</span><span id="chapter-progress-title">Overview</span></p>
+    <a class="chapter-arrow" id="chapter-next" href="#architecture" aria-label="Next chapter: The shape"><span aria-hidden="true">→</span></a>
+  </nav>
+  <div class="toast-stack" id="toast-stack" role="region" aria-label="Notifications">
+    <aside class="privacy-panel" id="privacy-panel" hidden aria-labelledby="privacy-title" aria-describedby="privacy-copy">
+      <div class="privacy-toast-copy">
+        <p class="eyebrow">Site information</p>
+        <h2 id="privacy-title" tabindex="-1">About this site</h2>
+        <p class="privacy-copy" id="privacy-copy">Zacatl is a TypeScript framework for modular Node.js services. This preview does not load analytics.</p>
+        <p class="privacy-preview-note" id="privacy-preview-note" hidden>Preview only: these choices are saved for this browser session. Analytics never loads.</p>
+        <p class="privacy-saved" id="privacy-saved" role="status" hidden></p>
+      </div>
+      <div class="privacy-actions" id="privacy-actions" hidden>
+        <button class="privacy-decline" type="button" data-consent-choice="decline">No thanks</button>
+        <button class="privacy-allow" type="button" data-consent-choice="allow">Allow analytics</button>
+      </div>
+      <button class="privacy-close" type="button" aria-label="Close privacy choices">×</button>
+    </aside>
+    <div class="toast-notices" id="toast-notices" aria-live="polite" aria-relevant="additions removals text"></div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 43 19 35.7 41H12.3L5 19Z"/><path d="M12 24h24M15 30h18M18 36h12"/></svg><span>Zacatl</span></a>
+      <span class="footer-credit"><img src="./sentzunhat-mark.svg" width="24" height="24" alt=""><span class="footer-credit-lines"><span>By Sentzunhat Corp.</span><span>© 2026 Zacatl Contributors</span></span></span>
+      <button class="privacy-settings" type="button" aria-controls="privacy-panel" aria-expanded="false">Site info</button>
+      <a href="https://github.com/sentzunhat/zacatl/blob/main/LICENSE" target="_blank" rel="noreferrer">Apache-2.0</a>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const buttons = [...document.querySelectorAll("[data-theme-choice]")];
+      const query = window.matchMedia("(prefers-color-scheme: dark)");
+      let preference = root.dataset.preference || "auto";
+
+      const apply = (next, persist = true) => {
+        preference = next;
+        root.dataset.preference = next;
+        root.dataset.theme = next === "dark" || (next === "auto" && query.matches) ? "dark" : "light";
+        buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === next)));
+        if (persist) {
+          try { window.localStorage.setItem("zacatl-theme", next); } catch {}
+        }
+      };
+
+      buttons.forEach((button) => button.addEventListener("click", () => apply(button.dataset.themeChoice)));
+      query.addEventListener("change", () => { if (preference === "auto") apply("auto", false); });
+      apply(preference, false);
+    })();
+  </script>
+  <script>
+    (() => {
+      const panel = document.querySelector("#privacy-panel");
+      const settings = document.querySelector(".privacy-settings");
+      const close = document.querySelector(".privacy-close");
+      const actions = document.querySelector("#privacy-actions");
+      const saved = document.querySelector("#privacy-saved");
+      const copy = document.querySelector("#privacy-copy");
+      const previewNote = document.querySelector("#privacy-preview-note");
+      const robots = document.querySelector('meta[name="robots"]')?.content || "";
+      const noindexPreview = /\bnoindex\b/i.test(robots);
+      const previewOnly = noindexPreview || ["file:", "localhost", "127.0.0.1", "::1"].some((local) =>
+        location.protocol === local || location.hostname === local || location.hostname.endsWith(".local")
+      );
+      const previewDemo = previewOnly && new URLSearchParams(location.search).get("consent-demo") === "1";
+      const previewKey = "zacatl-consent-preview";
+      const consentKey = "zacatl-analytics-consent";
+      let returnFocus = null;
+      const notices = document.querySelector("#toast-notices");
+
+      const showNotice = (message) => {
+        const card = document.createElement("section");
+        card.className = "toast-notice";
+        card.setAttribute("role", "status");
+        const text = document.createElement("p");
+        text.textContent = message;
+        const settingsButton = document.createElement("button");
+        settingsButton.type = "button";
+        settingsButton.textContent = "Settings";
+        settingsButton.setAttribute("aria-label", "Open privacy settings");
+        const dismissButton = document.createElement("button");
+        dismissButton.type = "button";
+        dismissButton.className = "toast-notice-dismiss";
+        dismissButton.textContent = "×";
+        dismissButton.setAttribute("aria-label", "Dismiss notification");
+        card.append(text, settingsButton, dismissButton);
+        notices.prepend(card);
+
+        let timer;
+        const remove = () => {
+          window.clearTimeout(timer);
+          if (card.contains(document.activeElement)) settings.focus();
+          card.remove();
+        };
+        const resume = () => {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(remove, 8000);
+        };
+        card.addEventListener("focusin", () => window.clearTimeout(timer));
+        card.addEventListener("focusout", () => {
+          if (!card.contains(document.activeElement)) resume();
+        });
+        settingsButton.addEventListener("click", () => {
+          remove();
+          settings.click();
+        });
+        dismissButton.addEventListener("click", remove);
+        resume();
+      };
+
+      // Future providers may supply an adapter before this script. No provider or
+      // loader is included here; only this explicit interface can enable tracking.
+      const adapter = window.ZACATL_ANALYTICS_ADAPTER;
+      const configured = Boolean(adapter && adapter.configured === true &&
+        typeof adapter.enable === "function" && typeof adapter.disable === "function");
+
+      const readChoice = (key) => {
+        try {
+          const storage = key === previewKey ? sessionStorage : localStorage;
+          const value = storage.getItem(key);
+          return value === "allow" || value === "decline" ? value : null;
+        } catch { return null; }
+      };
+      const writeChoice = (key, value) => {
+        try {
+          const storage = key === previewKey ? sessionStorage : localStorage;
+          storage.setItem(key, value);
+        } catch {}
+      };
+      const open = (focusHeading = false, focusOrigin = document.activeElement) => {
+        returnFocus = focusOrigin;
+        panel.hidden = false;
+        settings.setAttribute("aria-expanded", "true");
+        if (focusHeading) panel.querySelector("#privacy-title").focus();
+      };
+      const dismiss = () => {
+        panel.hidden = true;
+        settings.setAttribute("aria-expanded", "false");
+        if (returnFocus && typeof returnFocus.focus === "function") returnFocus.focus();
+      };
+
+      if (previewDemo) {
+        settings.textContent = "Synthetic consent demo";
+        copy.textContent = "This is a synthetic consent preview. No analytics provider is connected.";
+        previewNote.hidden = false;
+        actions.hidden = false;
+        if (!readChoice(previewKey)) open(false);
+      } else if (configured) {
+        settings.textContent = "Privacy settings";
+        actions.hidden = false;
+        copy.textContent = "Optional analytics help us understand site usage. Choose whether to allow them; you can change this later.";
+        const choice = readChoice(consentKey);
+        if (choice === "allow") adapter.enable();
+        else if (choice === "decline") adapter.disable();
+        else open(false);
+      }
+
+      settings.addEventListener("click", () => {
+        returnFocus = settings;
+        if (!previewDemo && !configured) {
+          copy.textContent = "Zacatl is a TypeScript framework for modular Node.js services. This preview does not load analytics.";
+          actions.hidden = true;
+        } else if (previewDemo) {
+          copy.textContent = "This is a synthetic consent preview. No analytics provider is connected.";
+          previewNote.hidden = false;
+          actions.hidden = false;
+          saved.hidden = false;
+          saved.textContent = readChoice(previewKey) ? "Preview choice saved for this browser." : "";
+        } else {
+          copy.textContent = "Optional analytics help us understand site usage. Choose whether to allow them; you can change this later.";
+          previewNote.hidden = true;
+          actions.hidden = false;
+          saved.hidden = true;
+        }
+        open(true, settings);
+      });
+      close.addEventListener("click", dismiss);
+      panel.querySelectorAll("[data-consent-choice]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const choice = button.dataset.consentChoice;
+          if (previewDemo) {
+            writeChoice(previewKey, choice);
+            dismiss();
+            showNotice("Preview choice saved for this browser session. Analytics remain off.");
+          } else if (configured) {
+            writeChoice(consentKey, choice);
+            if (choice === "allow") adapter.enable();
+            else adapter.disable();
+            dismiss();
+            showNotice(choice === "allow" ? "Analytics allowed." : "Analytics declined.");
+          }
+        });
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const controls = document.querySelector("#chapter-controls");
+      const previous = document.querySelector("#chapter-previous");
+      const next = document.querySelector("#chapter-next");
+      const count = document.querySelector("#chapter-progress-count");
+      const title = document.querySelector("#chapter-progress-title");
+      const scrollContainer = document.querySelector("#main");
+      const chapters = [
+        { id: "architecture", title: "The shape" },
+        { id: "example", title: "In a request" },
+        { id: "fit", title: "Keep your tools" },
+        { id: "questions", title: "A few questions" },
+      ].map((chapter) => ({ ...chapter, element: document.getElementById(chapter.id) }));
+
+      if (chapters.some((chapter) => !chapter.element)) return;
+
+      const update = () => {
+        const activationLine = window.innerHeight * 0.38;
+        let activeIndex = -1;
+        chapters.forEach((chapter, index) => {
+          if (chapter.element.getBoundingClientRect().top <= activationLine) activeIndex = index;
+        });
+
+        count.textContent = `${String(activeIndex + 1).padStart(2, "0")} / 04`;
+        title.textContent = activeIndex < 0 ? "Overview" : chapters[activeIndex].title;
+        const previousTarget = activeIndex < 0 ? null : activeIndex === 0 ? "#top" : `#${chapters[activeIndex - 1].id}`;
+        const nextTarget = activeIndex >= chapters.length - 1 ? null : `#${chapters[activeIndex + 1].id}`;
+        if (previousTarget) {
+          previous.href = previousTarget;
+          previous.tabIndex = 0;
+        } else {
+          previous.removeAttribute("href");
+          previous.tabIndex = -1;
+        }
+        previous.setAttribute("aria-disabled", String(!previousTarget));
+        previous.setAttribute("aria-label", activeIndex < 0
+          ? "Previous chapter unavailable"
+          : `Previous chapter: ${activeIndex === 0 ? "Overview" : chapters[activeIndex - 1].title}`);
+        if (nextTarget) {
+          next.href = nextTarget;
+          next.tabIndex = 0;
+        } else {
+          next.removeAttribute("href");
+          next.tabIndex = -1;
+        }
+        next.setAttribute("aria-disabled", String(!nextTarget));
+        next.setAttribute("aria-label", !nextTarget
+          ? "Next chapter unavailable"
+          : `Next chapter: ${chapters[activeIndex + 1].title}`);
+      };
+
+      let scheduled = false;
+      const scheduleUpdate = () => {
+        if (scheduled) return;
+        scheduled = true;
+        window.requestAnimationFrame(() => {
+          scheduled = false;
+          update();
+        });
+      };
+
+      document.documentElement.dataset.chapterControls = "true";
+      controls.hidden = false;
+      update();
+      scrollContainer?.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("resize", scheduleUpdate);
+      window.addEventListener("hashchange", scheduleUpdate);
+    })();
+  </script>
+  <script>
+    (() => {
+      const header = document.querySelector(".topbar");
+      const footer = document.querySelector("footer");
+      if (!header || !footer || typeof ResizeObserver !== "function") return;
+      const syncShellSize = () => {
+        document.documentElement.style.setProperty("--topbar-height", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+        document.documentElement.style.setProperty("--footer-height", `${Math.ceil(footer.getBoundingClientRect().height)}px`);
+      };
+      syncShellSize();
+      const observer = new ResizeObserver(syncShellSize);
+      observer.observe(header);
+      observer.observe(footer);
+      window.addEventListener("resize", syncShellSize, { passive: true });
+    })();
+  </script>
+</body>
+</html>
