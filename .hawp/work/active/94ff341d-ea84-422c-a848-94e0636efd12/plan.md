@@ -6,6 +6,12 @@
 **Risk:** low for isolated proposal assets; medium for public default or website changes
 **Status:** in-progress
 
+## Reconciliation update — 2026-12-14
+
+This update supersedes earlier branch, PR, website, and approval-gate statements below, which are retained as historical evidence. `feature/marketing` now contains `website/`, the approved README banner, discovery research, and package description. PR #205 targets `main`; current user direction authorizes its update and branch push, while excluding branch deletion, merge, and deployment. PR #183 is no longer open. The README banner embeds the unDraw Handcrafts Code illustration; its source, license and owner approval for README and LinkedIn use are recorded in `.hawp/work/active/a7728e13-5fd4-42bb-ab62-28693f428172/plan.md`. The v2 card variants remain proposals. The website has its own approved editable card and no approved public canonical host.
+
+Preview and release-configuration builds pass. Chromium review at 1440×900, 390×844, and 320×720 found no horizontal overflow, missing images, broken fragment links, or page errors; theme and site-info controls opened. The project, examples and license links returned HTTP 200. Desktop and mobile captures are in `docs/marketing-preview/screenshots/`. Physical-device and deployed-host verification remain outstanding. The previous PR CI run failed its production CVE scan with 7 findings (4 moderate, 3 high); dependency remediation is tracked separately. No publish or deployment was performed.
+
 ## Input
 
 Investigate website and social-card work across Zacatl and HAWP, then prepare a reviewable `feature/marketing` branch without changing `main`, `development`, the current public cards, or deployment settings. Do not publish or deploy. After review, request approval of the exact push and later deletion list.

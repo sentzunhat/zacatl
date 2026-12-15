@@ -1,6 +1,6 @@
 # Zacatl GitHub discoverability research (draft)
 
-**Checked:** 2026-12-12. **Scope:** `sentzunhat/zacatl` on GitHub, not its product website.
+**Checked:** 2026-12-12. **Scope:** `sentzunhat/zacatl` on GitHub, not its product website. Observations are a dated baseline, not a current inventory. Reconciled 2026-12-14: this research is now committed on `feature/marketing`, which also contains a README banner, package description and website; PR #205 is open against `main`.
 
 ## Verified state
 
@@ -8,7 +8,7 @@ The public repository API reports `main` as the default branch, description `bla
 
 The public `main` README already has a substantial description of Zacatl as a TypeScript framework for modular Node.js services, a quick start, package/license/CI badges, API and architecture material, several linked examples, documentation links, contributing guidance, and an Apache-2.0 license. `docs/start-here.md` is a contributor-oriented entry point; `examples/README.md` catalogs the reference applications and links to further setup. The repository has extensive docs and examples. `CONTRIBUTING.md` directs people to open an issue before making a branch. This makes first-run clarity and project metadata a more immediate gap than adding broad prose or unrelated keyword variants to the README.
 
-The marketing feature branch's root README is byte-identical to `origin/main:README.md`; the feature branch's unique additions include marketing preview/site files, not a new GitHub README entry point. Its package description was changed from the description currently on npm/main to a clearer modular Node.js services description; that edit is not on default `main` yet. The website files are outside this investigation and were not changed.
+At the time of the original review, the marketing feature branch's root README was byte-identical to `origin/main:README.md`. The current branch adds an approved social banner. Its package description was changed from the description currently on npm/main to a clearer modular Node.js services description; that edit is not on default `main` yet. The website files are outside this investigation and were not changed.
 
 Search-provider spot checks for `"Zacatl" TypeScript framework modular services`, `"Zacatl Framework" Fastify Express`, and `"@sentzunhat/zacatl"` returned package/CDN pages and the owner profile among results, but not the repository page in the returned sample. This is a limited, time- and engine-dependent observation, not a claim that the repository is unindexed. The name also collides with unrelated Zacatl/Zacatlan place, music, and cultural results, so pairing the name with precise framework terms is useful.
 
@@ -36,10 +36,10 @@ Review GitHub's topic autocomplete before saving: retain only canonical, relevan
 
 ## What can be prepared in a local branch vs settings/default branch
 
-- This draft is the only change made on `research/github-visibility-zacatl`; it is uncommitted and local. The branch starts at committed `feature/marketing` tip `a7d3683d287b49610ce5be7226004e081a6e86d4`.
+- The original research was drafted locally from `feature/marketing` at `a7d3683d287b49610ce5be7226004e081a6e86d4`; it is now preserved on the marketing branch.
 - README/docs changes can be proposed in a branch, but GitHub surfaces the README from the default branch. The research branch is based on marketing work, so reconcile narrowly against `main` before preparing a mergeable change; do not switch branches or merge wholesale.
 - About description, topics, homepage, Discussions, and default-branch selection are GitHub repository settings. They cannot be changed by this draft and require later authorized repository-admin action. No such setting was changed.
-- No commit, push, PR, issue, contact, deployment, default-branch change, or website edit was made.
+- The original research did not itself change repository settings or deploy the website.
 
 ## Evidence and references
 
