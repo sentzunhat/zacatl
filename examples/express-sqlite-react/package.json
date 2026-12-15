@@ -37,6 +37,15 @@
   "overrides": {
     "sequelize": {
       "uuid": "^11.1.1"
+    },
+    "sqlite3": {
+      "tar": "^8.1.0"
+    },
+    "node-gyp": {
+      "tar": "^8.1.0"
     }
+  },
+  "allowScripts": {
+    "sqlite3@6.0.1": true
   }
 }

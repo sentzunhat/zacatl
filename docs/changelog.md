@@ -2,9 +2,26 @@
 
 ---
 
-## [0.0.66] - 2026-10-22
+## [0.0.67] - 2026-12-02
 
 **Status**: Prepared for review; not published
+
+### 🔒 Dependency updates
+
+- Updated compatible root and example dependency versions and lockfiles to
+  include available security fixes.
+- Resolved the remaining root and example npm audit findings by updating the
+  Fastify static plugin and forcing patched `tar` for SQLite install trees.
+- Fastify static serving now explicitly ignores dotfiles, avoiding the
+  version-dependent default while preventing hidden-file exposure.
+- Pinned the supported CI and release verification toolchain to Node.js
+  `26.14.0` and npm `12.2.3`.
+- No Zacatl exported API changes are included; hidden files are now excluded
+  from Fastify static serving.
+
+## [0.0.66] - 2026-10-22
+
+**Status**: Published on npm and as GitHub release `v0.0.66` on 2026-10-22
 
 ### ⚠️ Breaking package subpaths
 

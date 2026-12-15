@@ -8,8 +8,8 @@ Zacatl uses a centralized CI orchestrator to gate development, testing, and rele
 
 - `cve-scan.yml` — Production dependency CVE audit (`npm audit --omit=dev --audit-level=high`)
 - `peer-install-check.yml` — Verify peerDependencies can be installed and imported
-- `publish-dry.yml` — Full verification chain: tests, type check, lint, build, the optional-peer entry point check (`npm run check:optional-peers`), consumer smoke tests, and `npm publish --dry-run`; opt in on a PR with the `publish-dry-run` label
-- `docker-smoke.yml` — Build and smoke-test eight example jobs covering SQLite, PostgreSQL, and MongoDB
+- `publish-dry.yml` — Full verification chain: tests, type check, lint, build, the optional-peer entry point check (`npm run check:optional-peers`), consumer smoke tests, and `npm publish --dry-run`; opt in on a PR with `publish-dry-run` or the combined `release-check` label
+- `docker-smoke.yml` — Build and smoke-test eight example jobs covering SQLite, PostgreSQL, and MongoDB; `release-check` runs these after publish verification, with up to six matrix jobs at once
 
 All component workflows are **`workflow_call`-only** with no direct `push`/`pull_request` triggers, eliminating duplicate runs on those events.
 
@@ -21,28 +21,24 @@ All component workflows are **`workflow_call`-only** with no direct `push`/`pull
 
 **Default:** CVE scan, peer install check (fast, ~5–10 min)  
 **Blocks merge:** cve or peers failure  
-**Optional:** Add `docker-smoke` to run Docker smoke before merge, or
-`publish-dry-run` to run the full package verification and npm dry-run.
+**Optional:** Add `docker-smoke` to run only Docker smoke before merge,
+`publish-dry-run` to run only package verification and npm dry-run, or
+`release-check` to run both, with Docker smoke starting after package verification passes.
 
 ```
   pull_request -> dev/main
-      ↓
-    [cve-scan]
-      ↓
-  [peer-install-check]
-      ↓
-  [docker-smoke] ← only if labeled 'docker-smoke'
-      ↓
-  [publish-dry-run] ← only if labeled 'publish-dry-run'
-      ↓
-   Merge enabled
+      ├─ [cve-scan]
+      ├─ [peer-install-check]
+      ├─ [publish-dry-run] ← 'publish-dry-run' or 'release-check'
+      ├─ [docker-smoke] ← 'docker-smoke' (standalone)
+      └─ [docker-smoke] ← also 'release-check', after publish-dry-run passes
 ```
 
-**Why not docker on all PRs?** Docker builds eight example jobs and boots Postgres/Mongo containers (~15 min). Too expensive for routine PRs.
+**Why not docker on all PRs?** Docker builds eight example jobs, up to six at once, and boots Postgres/Mongo containers (~15 min). Too expensive for routine PRs.
 
 **When to add the docker-smoke label:**
 - Before merging to main if you changed dockerfile, examples, or deployment config
-- To verify docker works before release
+- To run only Docker smoke before release
 - Anytime you want manual confidence — just add the label, wait ~20 min, then remove it
 
 **When to add the publish-dry-run label:**
@@ -51,7 +47,12 @@ All component workflows are **`workflow_call`-only** with no direct `push`/`pull
 - After changing package metadata, exports, dependencies, or publish scripts
 - To verify the packed consumer fixtures and `npm publish --dry-run`
 
-Adding either label emits a new `pull_request:labeled` event and starts a new
+**When to add the release-check label:**
+- To run both full package verification and Docker smoke on a PR
+- Docker smoke starts only after full package verification passes
+- The two legacy labels together also select both checks in that order
+
+Adding any of these opt-in labels emits a new `pull_request:labeled` event and starts a new
 orchestrator run, which supersedes the PR's in-flight run. Removing a label does
 not cancel an already-running job; it only prevents that label from selecting
 the next run. Any other label is ignored: its run gets a separate concurrency
