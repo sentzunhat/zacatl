@@ -563,3 +563,19 @@ findings in each of the nine example lockfiles.
 The PR remains open for review; no merge, tag, or release occurred. Keep the
 HAWP item active until the review outcome is recorded. The npm OIDC migration
 remains a separate active work item.
+
+#### Follow-up on 0.0.67 — 2026-12-16
+
+PR #191 merged at `42654a1e`. The next audit found MongoDB 7.5.0 nested
+under the memory-server test fixture and affected semver versions in the
+root and six example locks. On `chore/refresh-dependencies`, memory-server
+12 uses the existing MongoDB 7.9.1 driver. The semver patches are 6.3.2
+and 7.8.6. This refresh also supersedes Dependabot PRs #214–217.
+
+Local verification on Node 26.14.0 / npm 12.2.3: zero root, production and
+example audit findings; 766 tests passed with MongoDB 8.0.0. Type checks,
+lint, build, peer imports, all 311 optional-peer checks, nine example builds
+and five packed consumer smokes passed. The dry pack matched the published
+0.0.67 SHA-512. Separate installs against published 0.0.67 reproduced the
+SQL fixture findings: Sequelize/uuid for both and tar for SQLite. These
+remain consumer-owned. After merge, recheck the default-branch alerts.
