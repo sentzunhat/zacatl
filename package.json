@@ -1,7 +1,7 @@
 {
   "name": "@sentzunhat/zacatl",
   "type": "module",
-  "version": "0.0.67",
+  "version": "0.0.68",
   "packageManager": "npm@12.2.3",
   "repository": {
     "type": "git",
@@ -146,7 +146,7 @@
     "get-tsconfig": "^4.14.3",
     "http-proxy-middleware": "^4.2.0",
     "mongodb": "^7.2.0",
-    "mongodb-memory-server": "^11.3.0",
+    "mongodb-memory-server": "^12.0.0",
     "mongoose": "^9.11.2",
     "pg": "^8.23.1",
     "pg-mem": "^3.0.14",
@@ -1010,7 +1010,6 @@
   "allowScripts": {
     "esbuild@0.28.1": true,
     "fsevents@2.3.3": true,
-    "mongodb-memory-server@11.2.0": true,
     "sqlite3@6.0.1": true,
     "unrs-resolver@1.12.2": true
   },

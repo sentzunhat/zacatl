@@ -2,9 +2,19 @@
 
 ---
 
+## [0.0.68] - 2026-12-17
+
+**Status**: Release candidate; not published
+
+### 🔒 Dependency updates
+
+- Updated the MongoDB test fixture so it shares the patched MongoDB driver.
+- Updated semver in the package and affected example lockfiles.
+- Refreshed Mongoose, Playwright, the Vite React plugin, and TypeScript ESLint lockfile versions. No Zacatl public API changes.
+
 ## [0.0.67] - 2026-12-02
 
-**Status**: Prepared for review; not published
+**Status**: Published on npm
 
 ### 🔒 Dependency updates
 
