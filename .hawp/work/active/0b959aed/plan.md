@@ -579,3 +579,13 @@ and five packed consumer smokes passed. The dry pack matched the published
 0.0.67 SHA-512. Separate installs against published 0.0.67 reproduced the
 SQL fixture findings: Sequelize/uuid for both and tar for SQLite. These
 remain consumer-owned. After merge, recheck the default-branch alerts.
+
+#### Prepare 0.0.68 on PR #218 — 2026-12-17
+
+The opt-in [hosted dry-run](https://github.com/sentzunhat/zacatl/actions/runs/49882348008)
+stopped at the duplicate-version guard because 0.0.67 is already on npm.
+The pending-release, peer-install, and CVE jobs passed before the dry-run;
+Docker did not run. Follow [the version-update guide](../../../../docs/skills/version-updates.md)
+for the patch candidate. Align the root manifest, changelog, and the linked
+package metadata in the root and nine example lockfiles. Verify the new PR
+head with CI; do not merge, tag, or publish as part of this preparation.
