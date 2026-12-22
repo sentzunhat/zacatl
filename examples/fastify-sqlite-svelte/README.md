@@ -1,111 +1,59 @@
-# Fastify + SQLite + Svelte Example
+# Save your first greeting with Zacatl
 
-Production-grade Zacatl example with zero-config SQLite database and Svelte 5 frontend.
+Build a Svelte 5 page that talks to a Fastify API and stores greetings in a local SQLite file through Sequelize. Zacatl wires the request handlers, domain service and repository together. No account, Docker or separate database server is needed for the local walkthrough.
 
-## Quick Start
+## From a fresh checkout
 
-```bash
+You need Git, **Node.js 26.3.0 or newer** and **npm 11 or newer** for this example. Check with `node -v` and `npm -v`. Keep the **full repository**, not just this folder: the example links to Zacatl at `file:../../` and uses its compiled modules and build scripts.
+
+From a parent directory in a macOS or Linux shell:
+
+```sh
+git clone https://github.com/sentzunhat/zacatl.git
+cd zacatl
+git switch -c world-clock
+
+# Repository root: install the framework and compile its local package.
+npm ci
+npm run build
+
+# Example root: install the two workspaces and launch both servers.
 cd examples/fastify-sqlite-svelte
-npm install
+npm ci
 npm run dev
 ```
 
-**Ports**: Backend: 8081, Frontend: 5001
+**Already have the checkout?** Keep your current work; do not clone, reset or recreate an existing branch. Start at the repo root for the first install and after framework changes. If root dependencies and build output are already current, resume at the example step. If the example dependencies are installed and current too, just run `npm run dev` there. On Windows, run `npm run backend:dev` and `npm run frontend:dev` in separate terminals in the example folder rather than relying on the combined shell command.
 
-## Database Setup
+Open the **Local** address printed by Vite (normally <http://127.0.0.1:5001>). The API listens on <http://127.0.0.1:8081/api/greetings>; Vite proxies the page's `/api` requests there. The default local database is `apps/backend/database.sqlite`, relative to this example. Keep it between runs. Stop the development command with Ctrl+C.
 
-- **Storage**: SQLite file at `data/database.sqlite` (mounted volume)
-- **Auto-init**: Schema is created on app start
-- **Connection**: `backend/src/infrastructure/database/connection.ts`
+### First check: is the greeting really saved?
 
-## What's Included
+1. Under **Create greeting**, enter **Hello Winnipeg** as the message and **EN** as the language. Click **Add greeting**.
+2. Reload the browser page. The greeting should still show **Hello Winnipeg**, with language **en**. In the browser's Network panel you can see a POST and then a GET to `/api/greetings`.
+3. To inspect the stored values without the UI, open the API address above and look for the same greeting ID, message and lowercase language.
 
-✅ **Zod validation** - Type-safe request schemas
-✅ **DTO pattern** - Clean domain/API separation
-✅ **Repository pattern** - Swappable data layer
-✅ **Dependency injection** - Auto-wired with tsyringe
-✅ **Error handling** - Centralized handler
-✅ **SQLite + Sequelize** - File-based, zero setup
-✅ **Svelte 5** - Modern reactive frontend with runes
+A world clock is a possible **next exercise**, not a feature of this example. Keep greetings working before you add anything new.
 
-## Project Structure
+## Follow one request
 
-```
-backend/              # Fastify API
-└── src/
-  ├── application/    # Handlers, schemas
-  ├── domain/         # Services, models, ports
-  └── infrastructure/ # Repositories, DB models
-frontend/             # Svelte 5 + Vite
-```
+| Step | What happens | Source, relative to this example |
+| --- | --- | --- |
+| Page | The create form sends JSON. On page load, Svelte fetches the list again. | [App.svelte](apps/frontend/src/App.svelte) |
+| HTTP boundary | Fastify checks the body against the Zod schema. The handler passes the message and language to the domain service. | [schema](apps/backend/src/application/route-handlers/greetings/greeting.schema.ts) · [create handler](apps/backend/src/application/route-handlers/greetings/create/handler.ts) |
+| Domain | The service rejects blank values and lowercases the language, so `EN` becomes `en`. | [service](apps/backend/src/domain/greetings/service/adapter.ts) |
+| Storage | The repository uses Zacatl's Sequelize base repository and the greeting model to write SQLite. Nothing is sent to a cloud database. | [repository](apps/backend/src/infrastructure/greetings/repositories/greeting/adapter.ts) · [model](apps/backend/src/infrastructure/greetings/models/greeting.model.ts) |
+| Wiring | The entry point starts Fastify and initializes the model. The config registers the routes, domain service and repository under Zacatl's Service; schema sync creates missing tables. | [entry point](apps/backend/src/index.ts) · [config](apps/backend/src/config.ts) |
 
-## API Endpoints
+Other operations: list (`GET /api/greetings`, optionally `?language=en`), fetch one (`GET /api/greetings/:id`), random (`GET /api/greetings/random/:language`), update (`PUT /api/greetings/:id`) and delete (`DELETE /api/greetings/:id`).
 
-- `GET /api/greetings` - All greetings (optional `?language=en`)
-- `GET /api/greetings/:id` - Single greeting
-- `GET /api/greetings/random/:language` - Random greeting
-- `POST /api/greetings` - Create: `{"message": "...", "language": "..."}`
-- `DELETE /api/greetings/:id` - Delete greeting
+## If it doesn't start
 
-## Test It
+- **`tsx: command not found`**: use the example's `npm ci` with development dependencies enabled. If your shell omits dev dependencies, use `npm ci --include=dev` from both roots. Do not install `tsx` globally.
+- **Cannot resolve a Zacatl import or compiled module**: from the repository root run `npm ci` and `npm run build` successfully, then run the example commands again. Copying only the example directory won't work.
+- **UI loads but no greetings appear**: visit the API address directly. If you see a connection error, read the first backend error. If port 8081 is busy, stop *your own* previous example before retrying; don't stop an unknown service. Vite may choose another UI port if 5001 is busy.
+- **SQLite won't open**: the backend needs a writable working directory. Avoid deleting `database.sqlite` as a troubleshooting step. To test with separate data, set `DATABASE_URL=sqlite:/absolute/path/to/test.sqlite` to a writable location before starting the backend.
 
-```bash
-curl -X POST http://localhost:8081/api/greetings \
-  -H "Content-Type: application/json" \
-  -d '{"message": "Hello World", "language": "en"}'
+## Docker alternative
 
-curl http://localhost:8081/api/greetings
-```
-
-## 🐳 Docker Deployment
-
-**Single image** includes both backend + frontend (not separate containers).
-
-### Build & Run
-
-```bash
-# From repository root
-docker build --build-arg EXAMPLE=fastify-sqlite-svelte \
-  -f examples/Dockerfile -t zacatl-fastify-sqlite-svelte .
-
-# Or use docker-compose
-cd examples/fastify-sqlite-svelte
-docker compose up -d
-```
-
-### Access
-
-- **Backend API**: http://localhost:8081/api/greetings
-- **Frontend**: Served by backend (static files)
-
-### Architecture Notes
-
-- ✅ One image = backend + compiled frontend
-- ✅ Native module support (sqlite3 rebuilt in container)
-- ✅ Distroless base image (production-ready)
-- ✅ Health checks included
-- ⚠️ `fix-esm.mjs dist` required in build script (see package.json)
-
-## Documentation
-
-- **Examples Catalog**: [../README.md](../README.md)
-- **Start Here**: [../../docs/start-here.md](../../docs/start-here.md)
-- **Framework Overview**: [../../docs/guidelines/framework-overview.md](../../docs/guidelines/framework-overview.md)
-- **Framework Database Guide**: [../../docs/third-party/orm/database-setup.md](../../docs/third-party/orm/database-setup.md)
-- **Service Module**: [../../docs/service/README.md](../../docs/service/README.md)
-
-## Why SQLite?
-
-✅ Zero infrastructure - no database server
-✅ < 1s startup time
-✅ Perfect for learning, prototyping, edge deployments
-
-⚠️ Single connection limit - not ideal for high concurrency
-
-Compare with the [React version](../fastify-sqlite-react/) or [MongoDB example](../fastify-mongodb-react/) for alternatives.
-
-## Next Steps
-
-- Start from [Fastify + SQLite + React](../fastify-sqlite-react/) as the minimal baseline
-- Review the [framework database guide](../../docs/third-party/orm/database-setup.md) for shared ORM patterns
-- Use the [service module docs](../../docs/service/README.md) when extending platform wiring
+From this example directory, run `docker compose up --build -d`. The compiled UI and API now share **one** address: <http://127.0.0.1:8086/> and <http://127.0.0.1:8086/api/greetings>. There is no separate Vite server. Unlike local development, Compose persists the DB in `./data/database.sqlite`, mounted at `/app/data` inside the container. Run `docker compose down` when finished. See the [Compose file](docker-compose.yml) for the exact port and mount and the [examples catalog](../README.md) for other stacks.

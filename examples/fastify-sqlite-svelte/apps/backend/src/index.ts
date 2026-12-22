@@ -4,10 +4,9 @@
  */
 
 import '@sentzunhat/zacatl/third-party/dependency-injection/reflect-metadata';
-import { Fastify } from '@sentzunhat/zacatl/third-party/fastify';
+import { Fastify, serializerCompiler, validatorCompiler } from '@sentzunhat/zacatl/third-party/fastify';
 import { createLogger, PinoLoggerAdapter, toFastifyLogger } from '@sentzunhat/zacatl/logs';
 import { Sequelize } from '@sentzunhat/zacatl/third-party/databases/sequelize';
-import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 import { Service } from '@sentzunhat/zacatl/service';
 import { API_PREFIX, config, createServiceConfig } from './config';
 import { initGreetingModel } from './infrastructure/greetings/models/greeting.model';
@@ -65,7 +64,9 @@ async function main() {
     const service = new Service(serviceConfig);
     activeService = service;
 
-    await service.start({ port: config.port });
+    // Development data stays on this machine; the production container listens on its network.
+    const host = process.env['HOST'] || (process.env['NODE_ENV'] === 'production' ? '0.0.0.0' : '127.0.0.1');
+    await service.start({ host, port: config.port });
 
     console.log(`✓ Server running on http://localhost:${config.port}`);
     console.log('\n📚 Available endpoints:');

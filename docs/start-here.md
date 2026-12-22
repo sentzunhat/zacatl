@@ -1,6 +1,8 @@
 # Start Here
 
-A minimal guide for working on this repository.
+Want to **run an app** before working on the framework? Start with the
+[full-stack Svelte greetings walkthrough](../examples/fastify-sqlite-svelte/README.md).
+The steps below are for framework contributors.
 
 ## 1) Prerequisites
 

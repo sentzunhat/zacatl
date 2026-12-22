@@ -26,7 +26,7 @@ Each row links to its plan file when one exists.
 
 | ID | Type | Title | Status | Detail | Updated | Next Action |
 | -- | ---- | ----- | ------ | ------ | ------- | ----------- |
-| `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-18 | Review the consolidated Dec. 18 root lockfile update and its CI; keep example/audit and release follow-ups separate |
+| `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-18 | Review 0.0.70 branch verification; keep major migrations and consumer-owned SQL advisories separate |
 | `c875af4f-bf21-452e-a60d-cb1efa4c3d9f` | security | Replace npm publish token with GitHub Actions OIDC | plan-ready | [plan](active/c875af4f-bf21-452e-a60d-cb1efa4c3d9f/plan.md) | 2026-12-02 | Review and approve the trusted-publisher migration plan; implement and verify before npm's January 2027 cutoff |
 | `19965b11` | improvement | Design reusable modular ServiceConfig composition | in-progress | [plan](active/19965b11/plan.md) | 2026-10-22 | Keep the PR description aligned with the breaking DI path move; complete the three-config transitive Vitest smoke test |
 | `0ab7e9b2` | improvement | Document real-world Zacatl Service composition lessons | in-progress | [plan](active/0ab7e9b2/plan.md) | 2026-10-22 | Website local 0.0.66 symlink and dev/API/HTML+JSON 404 checks pass; Mongo URI example corrected; update website dependency/lock after publication |
@@ -62,6 +62,7 @@ moved to [closed/BACKLOG-ARCHIVE.md](closed/BACKLOG-ARCHIVE.md#archived-2026-07-
 
 | ID                              | Type          | Title                                                                                                                                          | Closed     | Plan                                                                                                                               |
 | ------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `d5a3da63` | improvement | Verify fresh local setup and the Svelte greetings walkthrough | 2026-12-22 | [plan](closed/2026/12/22/d5a3da63/plan.md) |
 | `4c570879-190f-44f3-92f4-d86cd89ed86f` | `improvement` | Tighten npm package discovery summary — accurate layered-services description validated; no publish | 2026-12-10 | [plan](closed/2026/12/10/4c570879-190f-44f3-92f4-d86cd89ed86f/plan.md) |
 | `6ec737fa` | `bug` | Preserve direct Server entry-point resolution — direct and Service-scoped resolution verified on PR #180 head `a71bdc30` | 2026-10-21 | [plan](closed/2026/10/21/6ec737fa/plan.md) |
 | `fa61f33c` | `bug` | Scope ORM registrations and index policy to each Service — same-name vendor isolation verified on PR #180 head `a71bdc30` | 2026-10-21 | [plan](closed/2026/10/21/fa61f33c/plan.md) |
