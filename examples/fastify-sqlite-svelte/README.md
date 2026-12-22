@@ -4,7 +4,7 @@ Build a Svelte 5 page that talks to a Fastify API and stores greetings in a loca
 
 ## From a fresh checkout
 
-You need Git, **Node.js 26.3.0 or newer** and **npm 11 or newer** for this example. Check with `node -v` and `npm -v`. Keep the **full repository**, not just this folder: the example links to Zacatl at `file:../../` and uses its compiled modules and build scripts.
+You need Git, **Node.js 26.3.0 or newer** and **npm 11 or newer** for this example. Check with `node -v` and `npm -v`. If you need to select a compatible version, see the [optional Node version manager setup](../../docs/start-here.md#optional-use-a-node-version-manager) for macOS, Linux or Windows. Keep the **full repository**, not just this folder: the example links to Zacatl at `file:../../` and uses its compiled modules and build scripts.
 
 From a parent directory in a macOS or Linux shell:
 
