@@ -26,7 +26,7 @@ Each row links to its plan file when one exists.
 
 | ID | Type | Title | Status | Detail | Updated | Next Action |
 | -- | ---- | ----- | ------ | ------ | ------- | ----------- |
-| `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-18 | Review 0.0.70 branch verification; keep major migrations and consumer-owned SQL advisories separate |
+| `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-22 | After the starter changes land, refresh out-of-date example locks in range; keep runtime versions and the TypeScript 7 investigation separate |
 | `c875af4f-bf21-452e-a60d-cb1efa4c3d9f` | security | Replace npm publish token with GitHub Actions OIDC | plan-ready | [plan](active/c875af4f-bf21-452e-a60d-cb1efa4c3d9f/plan.md) | 2026-12-02 | Review and approve the trusted-publisher migration plan; implement and verify before npm's January 2027 cutoff |
 | `19965b11` | improvement | Design reusable modular ServiceConfig composition | in-progress | [plan](active/19965b11/plan.md) | 2026-10-22 | Keep the PR description aligned with the breaking DI path move; complete the three-config transitive Vitest smoke test |
 | `0ab7e9b2` | improvement | Document real-world Zacatl Service composition lessons | in-progress | [plan](active/0ab7e9b2/plan.md) | 2026-10-22 | Website local 0.0.66 symlink and dev/API/HTML+JSON 404 checks pass; Mongo URI example corrected; update website dependency/lock after publication |
@@ -50,6 +50,7 @@ Each row links to its plan file when one exists.
 | `FEAT-001` | feature | RequestContextHook with per-request AsyncLocalStorage | Parked; optional feature, not a v0.1.0 blocker. | [plan](parked/FEAT-001-REQUEST-CONTEXT-HOOK.md) | 2026-10-15 |
 | `ESLINT-010` | tooling | Upgrade ESLint from 9 to 10 | Parked pending compatible `eslint-plugin-import` support; re-check before resuming. | [plan](parked/ESLINT-010.md) | 2026-10-15 |
 | `e7a20d15` | milestone | v0.1.0 — bring CLI, desktop and server platforms to minimum support | Parked per owner direction; resume when the owner reprioritizes the v0.1.0 platform roadmap. | [plan](parked/e7a20d15-v0.1.0-milestone.md) | 2026-10-15 |
+| `5af38a2c` | tooling | Investigate TypeScript 7 compatibility | Parked; the current lint toolchain excludes TypeScript 7 and the example configs need a compatibility pass. | [plan](parked/5af38a2c-typescript-7.md) | 2026-12-22 |
 
 ---
 
