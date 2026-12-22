@@ -2,9 +2,18 @@
 
 ---
 
-## [0.0.68] - 2026-12-17
+## [0.0.69] - 2026-12-19
 
 **Status**: Release candidate; not published
+
+### 🔧 Dependency maintenance
+
+- Updated the root YAML parser lock to js-yaml 5.6.0 and its nested argparse dependency to the version selected by that release.
+- Refreshed the root Node.js type definitions, Prettier, and tsx lockfile resolutions. Declared ranges, optional peers, and the Zacatl public API are unchanged.
+
+## [0.0.68] - 2026-12-17
+
+**Status**: Published on npm
 
 ### 🔒 Dependency updates
 

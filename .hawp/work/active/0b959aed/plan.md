@@ -589,3 +589,17 @@ Docker did not run. Follow [the version-update guide](../../../../docs/skills/ve
 for the patch candidate. Align the root manifest, changelog, and the linked
 package metadata in the root and nine example lockfiles. Verify the new PR
 head with CI; do not merge, tag, or publish as part of this preparation.
+
+### Root lockfile follow-up — 2026-12-18 (historical checkpoint)
+
+- **Base:** `main` at `3d5b3d6e1a4f3a85f6e8ac2cd96e59527e3468d4`. PR #218 merged; npm `0.0.68` is already published. Neither `dev` nor `development` exists remotely at this checkpoint.
+- **Scope:** consolidate the exact root lockfile changes proposed in Dependabot #222–#225. Retain the declared version ranges, optional peers, example lockfiles, and release version. This is a maintenance candidate, not a release; no merge, tag or publish.
+- **Candidate:** `@types/node` 26.6.5 → 26.6.12, Prettier 3.9.10 → 3.10.3, tsx 4.23.15 → 4.23.16, and runtime js-yaml 5.4.3 → 5.6.0. The js-yaml release introduces a nested argparse 3.0.4 while the existing development-only argparse 2.0.1 remains for other tooling.
+- **Evidence before integration:** the four incoming PRs are based on the same main SHA and each reports a successful ordinary CI run. The consolidated lock JSON was compared structurally against all four exact PR heads: six dependency records changed and the root package metadata is identical. The combined PR's hosted checks must still run. Do not treat individual green PRs as aggregate verification.
+- **Review gate:** run clean install/CVE and peer checks on the candidate. Use the existing verification workflow before treating the runtime YAML change as release-ready. Example upgrades and repository-wide audit follow-ups remain on this plan. Leave incoming bot PRs open until the consolidation is reviewed.
+
+### Release-candidate handoff — 2026-12-22
+
+- **Current scope:** [draft PR #226](https://github.com/sentzunhat/zacatl/pull/226) prepares the single `0.0.68` → `0.0.69` patch release. The root manifest, root and nine example lockfiles, and changelog agree. Example lockfile edits only synchronize the linked Zacatl version; runtime and optional peer ranges, public APIs, and release workflows are unchanged.
+- **Verified implementation:** `1d72a98904dcf06cc2f28aa7314a022c48e05dea`; [GitHub Actions run 50653108196](https://github.com/sentzunhat/zacatl/actions/runs/50653108196) passed all 12 jobs, including the publish dry run and eight Docker example smokes. This handoff edit does not change the tested implementation. Check CI for the current PR head before merging.
+- **Next:** Maintainer reviews the draft and verifies the current head and branch requirements before choosing to merge. No merge, tag, or publication is part of this handoff.
