@@ -37,12 +37,31 @@ Low-risk documentation work. Keep the existing UI, API, database, dependencies a
 
 ## Output and acceptance checks
 
-- [ ] The linked guide works from an isolated full checkout with no global tsx or existing build output. Follow only the published instructions and log revision, platform, versions, cache and any overrides.
-- [ ] Submit “Hello Winnipeg” with `EN`, refresh and verify the same greeting shows `en`. Record the POST and subsequent GET. Separate observed results from untested alternatives.
-- [ ] Check relative links, paths and commands against the same revision. Include a repeatable smoke-test checklist and identify any follow-up for CI without expanding this item into infrastructure work.
+- [x] The linked guide works from an isolated full checkout with no global tsx or existing build output. Follow only the published instructions and log revision, platform, versions, cache and any overrides.
+- [x] Submit “Hello Winnipeg” with `EN`, refresh and verify the same greeting shows `en`. Record the POST and subsequent GET. Separate observed results from untested alternatives.
+- [x] Check relative links, paths and commands against the same revision. Include a repeatable smoke-test checklist and identify any follow-up for CI without expanding this item into infrastructure work.
 
 ## Backlog + Plan Link
 
-**Status now:** plan-ready
-**Plan file:** `.hawp/work/active/d5a3da63/plan.md`
-**Backlog:** [Active work](../../BACKLOG.md)
+**Status now:** done (branch implementation; not released)
+**Plan file:** `.hawp/work/closed/2026/12/22/d5a3da63/plan.md`
+**Backlog:** [Work index](../../../../../BACKLOG.md)
+
+## Outcome
+
+The example and both entry guides now describe a full checkout, the root build, example-local dependencies, and the first real UI check. The original UI, data model, endpoints and persistence behavior are unchanged. This implementation also includes the separately requested dependency maintenance and single patch candidate (0.0.70).
+
+## Verification
+
+- Tested a clean candidate snapshot derived from development `95a0ebb3` (the work item on top of released `v0.0.69`). macOS arm64, Node 26.14.0/npm 12.2.3: empty npm cache, no existing build output, no global tsx. Root `npm ci` and `npm run build`, example `npm ci` and `npm run dev` passed. The separate example production build passed too.
+- Headless Chrome followed the documented local UI flow: entered **Hello Winnipeg** and **EN**, POST returned 200 and ID 1 with language `en`; after a page reload, GET returned 200 with the same ID, text and `en`. A fresh temporary checkout and SQLite file prevented interference with existing user data.
+- Repeated the root build, example installation and same browser check on the minimum declared Node version (26.3.0) with npm 11.17.0 and a warm cache. npm 11.0.0 itself and native Windows were not tested.
+- Docker (Linux arm64): fresh image and non-root container healthy on loopback port 8086. The same Chrome form, POST and GET passed, and the SQLite row survived restarting the container. The test used a unique Compose project/name and temporary bind-mounted data.
+- All ten source links in the example guide resolve. Repository-wide HAWP checks found no new broken links or work-index inconsistencies. The existing historical closed-task-completeness check still fails on the same prior records.
+- CI follow-up if desired: automate the same UI acceptance on an isolated SQLite file in addition to the existing HTTP/Docker checks. No new CI workflow or product release was introduced.
+
+## Close Checklist
+
+- [x] Example-specific guide, runnable path, request-flow links and persistence check provided.
+- [x] Verified against actual sources and disposable app data; limits recorded separately.
+- [x] Synced the work index. Companion HAWP item `a2b95b34` owns the Markdown teaching handoff, not these install commands.

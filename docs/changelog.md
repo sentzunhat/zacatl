@@ -2,9 +2,16 @@
 
 ---
 
+## [0.0.70] - Unreleased
+
+- Document a fresh-checkout path for the Fastify/SQLite/Svelte greetings example and how to verify the saved row after a refresh.
+- Declare the backend's `tsx` development dependency and import Fastify's Zod compilers through Zacatl's public module. No framework API changes.
+- Refresh compatible lockfile resolutions for the root and this Svelte example, including Fastify, js-yaml, tsc-alias, Vite, Svelte and test tooling. Keep existing root dependency and optional-peer ranges; no TypeScript, Vitest or ESLint major migrations.
+- Bind the example's development UI, API and published Compose port to loopback by default. The production process inside the container still listens on its container network.
+
 ## [0.0.69] - 2026-12-19
 
-**Status**: Release candidate; not published
+**Status**: Published on npm
 
 ### 🔧 Dependency maintenance
 

@@ -1,12 +1,15 @@
 # Zacatl Framework Examples
 
-A catalog of standalone reference applications demonstrating different patterns and use cases. Each example is runnable and follows the same domain logic across different server frameworks and databases.
+A catalog of reference applications demonstrating different patterns and use cases. Each example is runnable and follows the same domain logic across different server frameworks and databases.
 
 > **🐳 For Docker:** See [DOCKER.md](./DOCKER.md) — Complete Docker deployment guide and architecture explanation.
 > **💾 For Databases:** See [DOCKER.md](./DOCKER.md) for MongoDB + PostgreSQL container setup.
 > **Note**: Examples use **Node.js 26+** with **npm**.
 > **📦 Dependencies:** Framework imports use the public `@sentzunhat/zacatl/*` paths — see [shared/zacatl-build-paths.json](./shared/zacatl-build-paths.json) for the standard tsconfig mapping. Run `npm run build` at the repo root before type-checking examples against compiled output.
 > **🗄️ Schema setup:** Sequelize examples call `sync()` to create missing tables for local demos. Use versioned database migrations for production schema changes.
+
+**First time here?** [Run the Svelte greetings app from a fresh checkout](./fastify-sqlite-svelte/README.md).
+Save one greeting and refresh the page to see how Svelte, Fastify, Zacatl, Sequelize and SQLite fit together.
 
 ## Screenshots
 
@@ -54,7 +57,7 @@ npm run screenshots:examples:capture   # requires Docker
 
 - **Fastify** ⭐ **RECOMMENDED** - Fastest & most polished
   - `fastify-sqlite-react/` - Fastify + SQLite + React (Backend: 8081, < 1s startup)
-  - `fastify-sqlite-svelte/` - Fastify + SQLite + Svelte (Backend: 8081, < 1s startup)
+  - [Fastify + SQLite + Svelte](./fastify-sqlite-svelte/README.md) - local UI on 5001, API on 8081
   - `fastify-mongodb-react/` - Fastify + MongoDB + React (Backend: 8082, < 2s startup)
   - `fastify-postgres-react/` - Fastify + PostgreSQL + React (Backend: 8083, < 2s startup)
 - **Express** - Traditional Node.js patterns

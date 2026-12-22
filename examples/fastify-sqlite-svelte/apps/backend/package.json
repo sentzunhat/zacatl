@@ -7,8 +7,10 @@
   "scripts": {
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
-    "build": "tsc && npx tsx ../../../../scripts/build/fix-esm.ts dist",
+    "build": "tsc && tsx ../../../../scripts/build/fix-esm.ts dist",
     "clean": "rm -rf dist database.sqlite"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "tsx": "^4.23.16"
+  }
 }
