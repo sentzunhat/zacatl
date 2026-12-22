@@ -46,6 +46,7 @@ Each row links to its plan file when one exists.
 
 | ID | Type | Title | Reason | Detail | Updated |
 | -- | ---- | ----- | ------ | ------ | ------- |
+| `9a0ca85b-7c60-4378-b01c-3aaea8738ca2` | tooling | Reconcile Zacatl runtime version settings | Parked; document current behavior now, review pin roles and drift checks later. | [plan](parked/9a0ca85b-7c60-4378-b01c-3aaea8738ca2.md) | 2026-12-22 |
 | `DEVX-001` | improvement | Devcontainer configuration for local development | Parked; non-blocking contributor experience work. | [plan](parked/DEVX-001.md) | 2026-10-15 |
 | `FEAT-001` | feature | RequestContextHook with per-request AsyncLocalStorage | Parked; optional feature, not a v0.1.0 blocker. | [plan](parked/FEAT-001-REQUEST-CONTEXT-HOOK.md) | 2026-10-15 |
 | `ESLINT-010` | tooling | Upgrade ESLint from 9 to 10 | Parked pending compatible `eslint-plugin-import` support; re-check before resuming. | [plan](parked/ESLINT-010.md) | 2026-10-15 |
