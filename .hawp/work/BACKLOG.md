@@ -41,6 +41,7 @@ Each row links to its plan file when one exists.
 | `94ff341d-ea84-422c-a848-94e0636efd12` | task | Reconcile Zacatl marketing assets for review | in-progress | [plan](active/94ff341d-ea84-422c-a848-94e0636efd12/plan.md) | 2026-12-14 | Review PR #205 and resolve CI dependency findings; select and verify public host before release |
 | `04b3e320` | task | Audit documentation for current source layout and public module paths | in-progress | [plan](active/04b3e320/plan.md) | 2026-10-22 | Archive-index link, MongoDB URI example, and ESLint source map corrected; HAWP Markdown index verified; broader doc consistency review remains |
 | `b74c989a` | bug | Restore the publish dry-run lint gate after the Service alias migration | in-progress | [plan](active/b74c989a/plan.md) | 2026-10-22 | Local publish dry-run passes; verify the pushed-head CI run before closing |
+| `d5a3da63` | improvement | Document fresh setup and verification for the Zacatl Svelte greetings example | plan-ready | [plan](active/d5a3da63/plan.md) | 2026-12-22 | - |
 
 ## Blocked / Parked
 
