@@ -2,6 +2,12 @@
 
 ---
 
+## [0.0.74] - Unreleased
+
+### Security and database diagnostics
+
+- Omit database connection URLs and raw adapter or callback errors from database configuration failure diagnostics. Keep the vendor, named connection, service context, known failure reason and recognized connection error codes for investigation. Database setup and cleanup behavior is unchanged.
+
 ## [0.0.73] - Unreleased
 
 ### Security and error handling

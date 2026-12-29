@@ -13,6 +13,57 @@ const getAdapterKey = (vendor: string, connectionName?: string): string => {
   return normalizedName === vendor ? vendor : `${vendor}:${normalizedName}`;
 };
 
+// Driver and callback errors may include a connection URI or private values
+// in their message, stack, or nested metadata. Retain only known categories.
+const safeSetupReasons = new Set([
+  'database connection URL not provided',
+  'duplicate database connection key',
+  'database instance not provided',
+  'database vendor not supported',
+  'SQLite open failed',
+]);
+const safeConnectionCodes = new Set([
+  'ECONNREFUSED',
+  'ECONNRESET',
+  'ENOTFOUND',
+  'EAI_AGAIN',
+  'ETIMEDOUT',
+  'EACCES',
+  'ENOENT',
+  '28P01',
+]);
+
+const safeSetupCause = (error: unknown): CustomError => {
+  const fallback = 'database adapter setup failed';
+  try {
+    const isCustom = error instanceof CustomError;
+    const candidateReason: unknown = isCustom
+      ? Object.getOwnPropertyDescriptor(error, 'reason')?.value
+      : undefined;
+    const reason = typeof candidateReason === 'string' && safeSetupReasons.has(candidateReason)
+      ? candidateReason
+      : fallback;
+    const driverError: unknown = isCustom
+      ? Object.getOwnPropertyDescriptor(error, 'error')?.value
+      : error;
+    const code: unknown = driverError instanceof Error
+      ? Object.getOwnPropertyDescriptor(driverError, 'code')?.value
+      : undefined;
+    const diagnosticCode = typeof code === 'string' && safeConnectionCodes.has(code)
+      ? code
+      : undefined;
+    return new CustomError({
+      message: diagnosticCode == null ? reason : `${reason} (${diagnosticCode})`,
+      reason,
+      code: 500,
+    });
+  } catch {
+    // Unknown thrown values may themselves throw during inspection. Never
+    // propagate an introspection failure or retain the original value.
+    return new CustomError({ message: fallback, reason: fallback, code: 500 });
+  }
+};
+
 /**
  * DatabaseServer - Encapsulates database connection logic
  * Handles multiple database connections and configuration
@@ -99,12 +150,11 @@ export class DatabaseServer {
         message: `failed to configure database for service "${this.serviceName}"`,
         code: 500,
         reason: 'database configuration failed',
-        error: error as Error,
+        error: safeSetupCause(error),
         metadata: currentDatabase != null
           ? {
             database: {
               vendor: currentDatabase.vendor,
-              connectionUrl: currentDatabase.connection?.url,
               connectionName: currentDatabase.connection?.name,
             },
           }
