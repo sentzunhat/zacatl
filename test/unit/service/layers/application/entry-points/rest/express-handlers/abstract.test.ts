@@ -4,6 +4,7 @@ import { describe, it, expect, vi } from 'vitest';
 import {
   BadRequestError,
   ForbiddenError,
+  InternalServerError,
   NotFoundError,
   UnauthorizedError,
   ValidationError,
@@ -261,6 +262,23 @@ describe('Express AbstractRouteHandler', () => {
     // Verify that statusCode was not included in the sent data
     const sendCall = mockReply.send.mock.calls[0]?.[0];
     expect(sendCall).not.toHaveProperty('statusCode');
+  });
+
+  it('redacts typed internal error messages from the public reply', async () => {
+    const mockRequest = createMockRequest();
+    const mockReply = createMockReply() as ExecuteReply;
+    const error = new InternalServerError({ message: 'synthetic-internal-detail' });
+
+    const handler = new (class extends TestExpressRouteHandler {
+      override async handler(): Promise<TestResponse> {
+        throw error;
+      }
+    })();
+
+    await expect(handler.execute(mockRequest, mockReply)).rejects.toBe(error);
+    expect(mockReply.status).toHaveBeenCalledWith(500);
+    expect(mockReply.send).toHaveBeenCalledWith({ message: 'Internal Server Error' });
+    expect(error.message).toBe('synthetic-internal-detail');
   });
 
   it('sends statusCode 500 for unrecognized error types', async () => {
