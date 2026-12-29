@@ -4,19 +4,49 @@ Production-grade Zacatl example with zero-config SQLite database.
 
 ## Quick Start
 
+Use the full Zacatl checkout with Node.js 26.3.0 or newer and npm 11 or newer.
+This example links to the local framework package at `file:../../` and needs
+its compiled modules and build tooling.
+
+From the repository root:
+
 ```bash
+npm ci --include=dev
+npm run build
 cd examples/fastify-sqlite-react
-npm install
-npm run dev
+npm ci --include=dev
 ```
 
-**Ports**: Backend: 8081, Frontend: 5001
+If the root dependencies and build output are already current, resume at the
+example install step. No separate database server is needed.
+
+Run one example at a time. Start the backend and frontend in separate
+terminals, both from the example root:
+
+```bash
+# Terminal 1
+npm run backend:dev
+
+# Terminal 2
+npm run frontend:dev
+```
+
+On macOS/Linux, `npm run dev` also starts both commands concurrently without
+stopping existing listeners. If a port is occupied, identify the process and
+stop only your own previous example. Use Ctrl+C to stop your development
+commands.
+
+Open the Local URL printed by Vite (normally <http://localhost:5001>).
+The API is at <http://localhost:8081/api/greetings>; Vite proxies
+`/api` to the default backend port. The development frontend binds to all
+interfaces, so use a trusted development network.
 
 ## Database Setup
 
-- **Storage**: SQLite file at `data/database.sqlite` (mounted volume)
+- **Local storage**: `database.sqlite` in the example root
+- **Compose storage**: `data/database.sqlite` by default (mounted at `/app/data`)
 - **Auto-init**: Schema is created on app start
-- **Connection**: `apps/backend/src/config.ts`
+- **Connection**: `apps/backend/src/config.ts`; set `DATABASE_URL=sqlite:/absolute/path/to/test.sqlite` to use separate test data
 
 ## What's Included
 

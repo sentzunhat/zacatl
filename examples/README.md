@@ -186,19 +186,16 @@ Use this as the primary example for release cleanup and onboarding. It has zero 
 ##### fastify-sqlite-react
 
 **Stack:** Fastify + SQLite + React + Tailwind
-**Setup:** < 1 minute
+**Setup:** Full checkout and compiled framework; no separate database server
 
-```bash
-cd fastify-sqlite-react && npm install && npm run dev
-# → http://localhost:8081 (full-stack)
-```
+[Full checkout and development setup](./fastify-sqlite-react/README.md#quick-start).
 
 **What it shows:**
 
 - Monorepo structure (backend/, frontend/)
 - Class-token DI with `@singleton()` and `@inject()`
 - React + Tailwind CSS frontend included
-- SQLite + Knex for persistence
+- SQLite + Sequelize for persistence
 - Full-stack setup in one folder
 
 ##### fastify-mongodb-react
@@ -339,7 +336,7 @@ Pick one and run it:
 
 ```bash
 # Option 1: Fastify + SQLite + React (recommended minimal baseline)
-cd fastify-sqlite-react && npm install && npm run dev
+# Follow fastify-sqlite-react/README.md for root build and workspace commands.
 
 # Option 2: Fastify + MongoDB + React (scale-up path)
 docker run -d -p 27017:27017 --name mongo mongo:latest
