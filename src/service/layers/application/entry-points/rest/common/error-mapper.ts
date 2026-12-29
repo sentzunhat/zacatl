@@ -57,7 +57,7 @@ export const mapErrorToStatusCode = (error: Error): {
   }
   if (error instanceof InternalServerError) {
     return {
-      message: error.message,
+      message: error.toJSON().message,
       statusCode: 500,
     };
   }
