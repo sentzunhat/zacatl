@@ -72,6 +72,13 @@ by the Service; names may be reused with different vendors. If shutdown is
 requested while database setup is still connecting, cleanup waits for that
 setup to settle before disconnecting and releasing adapter ownership.
 
+Database configuration failures retain service context, database vendor and
+connection name, a known failure reason, and recognized connection error
+codes. The wrapper omits connection URLs and raw adapter or callback error
+messages, stacks, and nested metadata because they may contain credentials.
+This applies to failures wrapped by DatabaseServer during configuration;
+it does not sanitize unrelated errors or direct driver logging.
+
 Calling `start()` again after `stop()` is not a documented restart contract.
 Do not rely on restarting the same Service instance; create a new instance or
 process for a new lifecycle. The current Fastify plus in-memory SQLite restart
