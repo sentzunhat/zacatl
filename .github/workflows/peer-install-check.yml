@@ -5,7 +5,6 @@ name: Peer install check
 
 on:
   workflow_call: {}
-  workflow_dispatch: {}
 
 permissions:
   contents: read

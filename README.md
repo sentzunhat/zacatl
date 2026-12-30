@@ -13,7 +13,6 @@
 **Quality**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/sentzunhat/zacatl/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/sentzunhat/zacatl/actions/workflows/ci.yml)
-[![CVE scan](https://img.shields.io/github/actions/workflow/status/sentzunhat/zacatl/cve-scan.yml?branch=main&style=flat-square&label=CVE%20scan)](https://github.com/sentzunhat/zacatl/actions/workflows/cve-scan.yml)
 [![Release](https://img.shields.io/github/actions/workflow/status/sentzunhat/zacatl/release.yml?style=flat-square&label=release)](https://github.com/sentzunhat/zacatl/actions/workflows/release.yml)
 [![Tests: 738](https://img.shields.io/badge/tests-738%20passing-brightgreen.svg?style=flat-square)](#-testing)
 [![Coverage: 92.16%](https://img.shields.io/badge/coverage-92.16%25-brightgreen.svg?style=flat-square)](#-testing)
