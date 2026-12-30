@@ -2,6 +2,13 @@
 
 ---
 
+## [0.0.71] - Unreleased
+
+### 🔧 Dependency maintenance
+
+- Refresh the root development-only Vite lockfile resolution from 8.4.5 to 8.4.6, including its Rolldown 1.6.0 toolchain (based on Dependabot PR #233). Existing dependency and peer ranges and the Zacatl public API are unchanged.
+- Synchronize the framework version metadata in all nine example locks without changing their resolved example dependencies.
+
 ## [0.0.70] - Unreleased
 
 - Document a fresh-checkout path for the Fastify/SQLite/Svelte greetings example and how to verify the saved row after a refresh.
