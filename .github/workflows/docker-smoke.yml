@@ -6,12 +6,10 @@ name: Docker smoke
 # would have caught the 2026-07 breakage where the Dockerfile read driver
 # versions from a package.json section that no longer existed.
 #
-# Reusable component, invoked by ci.yml. Also supports manual trigger and
-# label-based triggering (see ci.yml for docker-smoke and release-check labels).
+# Reusable component, invoked only by ci.yml after full dry verification.
 
 on:
   workflow_call: {}
-  workflow_dispatch: {}  # Manual trigger from Actions tab anytime
 
 permissions:
   contents: read
