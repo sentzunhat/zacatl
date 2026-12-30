@@ -2,6 +2,13 @@
 
 ---
 
+## [0.0.76] - Unreleased
+
+### Contributor setup
+
+- Explain optional Node version selection on macOS, Linux, and native Windows, and distinguish local compatibility floors, version-manager defaults, and hosted CI pins.
+- Link the Fastify SQLite Svelte starter to the setup guide. Preserve existing runtime/toolchain pins, framework API, and dependency resolutions.
+
 ## [0.0.75] - Unreleased
 
 ### CI verification
