@@ -17,42 +17,65 @@ a `workflow_call` trigger.
 
 ## What Runs Where
 
-| Event | CVE + peers | Full package dry-run | Eight Docker smokes | Publish |
-|---|---|---|---|---|
-| PR opened/reopened/synchronized, any base, including draft | Yes | Only with `release-check` | After dry success | No |
-| Add `release-check` | Yes | Yes | After dry success | No |
-| Other label added/removed | Yes | Only if `release-check` remains present | After dry success | No |
-| Remove `release-check` | Yes | No | No | No |
-| Push to feature/dev | No direct run | No | No | No |
-| Push to main, untagged version | Yes | Yes | After dry success | Separate merge-only gate |
-| Push to main, version already tagged | Yes | No | No | Existing recovery only |
-| Weekly schedule | Yes | No | No | No |
-| CI manual dispatch | Yes | Yes | After dry success | No |
+The CI selector takes the **union** of current PR labels. CVE and peers
+are always required, along with the routing check and final **Quality** verification receipt.
+
+| PR labels | CVE + peers | Package dry-run | Eight Docker smokes | Actual successful jobs |
+|---|---|---|---|---:|
+| None or unrelated labels | Yes | No | No | 4 |
+| `dependency-check` | Yes | No | No | 4 |
+| `publish-dry-run` | Yes | Yes | No | 5 |
+| `docker-smoke` | Yes | No | Yes, after fast gates | 12 |
+| `publish-dry-run` + `docker-smoke` | Yes | Yes | After dry success | 13 |
+| `release-check` (alone or combined) | Yes | Yes | After dry success | 13 |
+
+Adding `dependency-check` to another label never disables its selection.
+It is an explicit request for the default dependency checks, not a separate
+workflow. The label name is recognized in the routing policy; its repository
+metadata may be created later by the owner. No label grants approval, merge,
+release or publication authority.
+
+| Other event | Selected verification | Actual successful jobs |
+|---|---|---:|
+| Push to feature/dev | No direct run | 0 |
+| Push to main, untagged version | Full release verification | 13 |
+| Push to main, already tagged version | Default dependency checks | 4 |
+| Weekly schedule | Default dependency checks | 4 |
+| CI manual dispatch | Full release verification | 13 |
 
 ### Pull requests, including stacked feature bases
 
-For general review, CVE and peers are the default fast gates. Add only
-`release-check` for an actual release candidate. The pending-version check
-also verifies the routing-policy fixtures. CVE and peer success precede the
-full package verification, and the eight Docker jobs follow only after dry
-verification succeeds. A complete release-check contains all 12 successful
-jobs for the exact reviewed head; skipped, cancelled, stale or missing jobs
-are not equivalent to a full check.
+All PR open/reopen/synchronize/label/unlabel events evaluate current selection.
+The pending-version check runs routing and gate fixtures; CVE and peer success
+precedes expensive verification. The package dry-run includes unit tests,
+type checking, lint, build, packed consumer smokes and npm **dry-run**.
+Docker's matrix independently checks out and builds each example; Docker-only
+does not require a package dry artifact. When both are selected, dry must
+actually succeed before Docker can start. A failed, cancelled or unexpectedly
+skipped selected dry run cannot enable Docker.
 
-Prior to 0.0.75, `publish-dry-run` and `docker-smoke` selected partial
-verification paths. Those labels remain on historical PRs during migration,
-but do not select full verification in the 0.0.75 workflow. Do not remove repository labels or
-change earlier drafts merely to migrate; retire them after the older stack
-has been reviewed and integrated. A new release candidate uses only
-`release-check`. The label is a request for verification, not approval,
-readiness or permission to publish.
+The final `Quality` check requires successful routing, CVE and peers, successful
+selected jobs and skipped unselected jobs. If a selected job is missing,
+failed or skipped, the receipt fails. A cancelled run does not publish.
+A full 0.0.78 release-check must have all **13 actual successful jobs** for the
+exact reviewed head, including all eight Docker jobs and `Quality`.
+Earlier 0.0.75–0.0.77 workflow full checks had 12 jobs; the receipt is new.
+A partial or skipped result is never full release readiness even if the
+workflow summary is green.
 
-Every PR event checks the currently selected policy. A new event supersedes
-prior in-flight work for that PR. Adding or removing unrelated labels also
-rechecks the current selection, rather than creating an all-skipped suite
-that could obscure required check contexts. GitHub can emit more than one
-event when a PR opens with labels; superseded runs may be cancelled. Removing
-`release-check` returns to fast verification, not release readiness.
+After 0.0.78 lands and hosted check names are verified, maintainers can
+separately approve adding the stable `Quality` context to branch protection.
+It covers the always-required CVE and peer checks plus selected work; it
+does **not** replace the required full-release review of all 13 successful
+jobs on the exact head. No ruleset or protection change is part of this PR.
+
+A new event supersedes stale in-flight work for the same PR. Other label
+changes rerun the current selection. Removing a selector removes only its
+contribution to the union; it cannot silently cancel an independent selection.
+Existing labels are retained. The older 0.0.75–0.0.77 workflow only recognizes
+`release-check` for full checks; the restored partial selectors take effect
+only when reviewing the 0.0.78 workflow or a descendant containing it.
+Do not rewrite earlier labels or PR heads merely to migrate.
 
 ### Push to dev (after merge)
 
@@ -100,6 +123,8 @@ tip of `main` before creating the release tag and dispatching npm publish.
       ↓                 (skipped if should-release says nothing is pending)
   [docker-smoke.yml] ← eight example jobs across three database families
       ↓                 (skipped if should-release says nothing is pending)
+  [Quality] ← verify actual selected results
+      ↓
     CI completes successfully
       ↓
   [release-tag.yml] ← merged PR + current main tip guard
@@ -138,15 +163,16 @@ should-release:
   runs-on: ubuntu-latest
   outputs:
     pending: ${{ steps.check.outputs.pending }}
-    full: ${{ steps.check.outputs.full }}
+    dry_requested: ${{ steps.check.outputs.dry_requested }}
+    docker_requested: ${{ steps.check.outputs.docker_requested }}
   # Policy uses event labels, dispatch, and pending version on main
 ```
 
-On a main push, `full` is true only when the version is not already tagged.
-For a PR, the canonical label selects full verification; manual CI dispatch
-also selects it. `dry` requires fast gates to pass, and `docker` requires dry
-success. After successful CI on a main push, `release-tag.yml` is the merge-only
-release gate:
+On a main push, both selectors are true only when the version is not already
+tagged. The PR label union and manual CI dispatch select as above. The
+receipt verifies actual selected outcomes and prevents unexpected skips from
+becoming green release evidence. After successful CI on a main push,
+`release-tag.yml` is the merge-only release gate:
 
 ```yaml
 on:

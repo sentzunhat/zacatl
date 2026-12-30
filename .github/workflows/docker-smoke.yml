@@ -6,7 +6,9 @@ name: Docker smoke
 # would have caught the 2026-07 breakage where the Dockerfile read driver
 # versions from a package.json section that no longer existed.
 #
-# Reusable component, invoked only by ci.yml after full dry verification.
+# Reusable component, invoked only by ci.yml. Fast gates must pass, and
+# full dry verification must also pass when selected. Each matrix job
+# checks out its own source and builds the example independently.
 
 on:
   workflow_call: {}

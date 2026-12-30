@@ -30,7 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       pending: ${{ steps.check.outputs.pending }}
-      full: ${{ steps.check.outputs.full }}
+      dry_requested: ${{ steps.check.outputs.dry_requested }}
+      docker_requested: ${{ steps.check.outputs.docker_requested }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -57,13 +58,36 @@ jobs:
     # Full verification includes unit tests, type checks, lint, build and
     # packed consumer smoke. A failed fast gate prevents expensive work.
     needs: [should-release, cve, peers]
-    if: ${{ needs.should-release.outputs.full == 'true' }}
+    if: ${{ needs.should-release.outputs.dry_requested == 'true' }}
     uses: ./.github/workflows/publish-dry.yml
 
   docker:
     name: Docker smoke
-    # No standalone label path. All eight jobs run only after successful dry
-    # verification. GitHub's default success() prevents a skipped/failed dry
-    # check from looking like Docker verification.
-    needs: [dry]
+    # Docker checks out and builds independently. Permit a skipped dry job
+    # ONLY if dry was deliberately unselected. !cancelled() overrides the
+    # default success() skip behavior without permitting failed/cancelled
+    # fast gates or a selected-but-unsuccessful dry run.
+    needs: [should-release, cve, peers, dry]
+    if: ${{ !cancelled() && needs.should-release.result == 'success' && needs.cve.result == 'success' && needs.peers.result == 'success' && needs.should-release.outputs.docker_requested == 'true' && ((needs.should-release.outputs.dry_requested == 'true' && needs.dry.result == 'success') || (needs.should-release.outputs.dry_requested == 'false' && needs.dry.result == 'skipped')) }}
     uses: ./.github/workflows/docker-smoke.yml
+
+  receipt:
+    name: Quality
+    # Fail closed if any requested job was unexpectedly skipped. A cancelled
+    # workflow cannot publish; unlike always(), this does not run on cancel.
+    needs: [should-release, cve, peers, dry, docker]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check requested job outcomes
+        env:
+          PENDING: ${{ needs.should-release.outputs.pending }}
+          DRY_REQUESTED: ${{ needs.should-release.outputs.dry_requested }}
+          DOCKER_REQUESTED: ${{ needs.should-release.outputs.docker_requested }}
+          ROUTING_RESULT: ${{ needs.should-release.result }}
+          CVE_RESULT: ${{ needs.cve.result }}
+          PEERS_RESULT: ${{ needs.peers.result }}
+          DRY_RESULT: ${{ needs.dry.result }}
+          DOCKER_RESULT: ${{ needs.docker.result }}
+        run: bash scripts/ci/verify-receipt.sh

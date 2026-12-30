@@ -2,6 +2,14 @@
 
 ---
 
+## [0.0.78] - Unreleased
+
+### CI verification labels
+
+- Restore focused package dry-run and eight-example Docker checks as independent, additive selectors within one CI orchestrator. `release-check` selects both; `dependency-check` is an explicit request for the baseline CVE and peer checks.
+- Docker-only builds from source after fast gates; selected dry verification must actually succeed before Docker. Add a stable, fail-closed `Quality` check for requested results, keeping real publication separate and unchanged.
+- Preserve existing repository labels during rollout; no dependency-resolution or framework API changes.
+
 ## [0.0.77] - Unreleased
 
 ### Work reconciliation
