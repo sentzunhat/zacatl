@@ -2,6 +2,13 @@
 
 ---
 
+## [0.0.77] - Unreleased
+
+### Work reconciliation
+
+- Reconcile existing architecture, typed HTTP error, database diagnostic, dependency and trusted-publishing work records with dated evidence and explicit verification gates.
+- Retain schema parity, TypeScript compatibility and single-executable investigations as separate bounded scopes. No new runtime implementation, dependency resolution, credential changes or publication.
+
 ## [0.0.76] - Unreleased
 
 ### Contributor setup
