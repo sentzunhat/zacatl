@@ -4,11 +4,9 @@ Minimal React + Vite frontend for the Fastify + SQLite + React example.
 
 ## Quick Start
 
-```bash
-cd ../..
-npm install
-npm run dev
-```
+Follow the [example setup](../../README.md#quick-start) first, including the
+framework build and workspace install. Then run `npm run frontend:dev` from the
+example root.
 
 - Frontend: http://localhost:5001
 - Backend proxy target: http://localhost:8081

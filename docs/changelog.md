@@ -2,6 +2,14 @@
 
 ---
 
+## [0.0.72] - Unreleased
+
+### 🛠️ Starter setup and safety
+
+- Remove the Fastify SQLite React example's port-wide force-stop script and its automatic invocation. The combined development command still invokes the existing backend and frontend commands without terminating unrelated listeners.
+- Document the full-checkout framework build, locked workspace installation, separate terminal startup, and local versus Compose SQLite storage. Align the example and catalog setup links.
+- Synchronize the framework version metadata in all nine example locks without changing dependency resolutions or the Zacatl public API.
+
 ## [0.0.71] - Unreleased
 
 ### 🔧 Dependency maintenance

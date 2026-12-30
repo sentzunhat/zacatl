@@ -4,11 +4,9 @@ Minimal Fastify backend for the Fastify + SQLite + React example.
 
 ## Quick Start
 
-```bash
-cd ../..
-npm install
-npm run dev
-```
+Follow the [example setup](../../README.md#quick-start) first, including the
+framework build and workspace install. Then run `npm run backend:dev` from the
+example root.
 
 - API: http://localhost:8081
 - Default DB: sqlite:<example-root>/database.sqlite

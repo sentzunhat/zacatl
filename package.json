@@ -1,7 +1,7 @@
 {
   "name": "@sentzunhat/zacatl",
   "type": "module",
-  "version": "0.0.71",
+  "version": "0.0.72",
   "packageManager": "npm@12.2.3",
   "repository": {
     "type": "git",
