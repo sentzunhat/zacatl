@@ -2,6 +2,12 @@
 
 ---
 
+## [0.0.73] - Unreleased
+
+### Security and error handling
+
+- Redact typed internal server error messages from both Fastify and Express default REST handler responses, using the existing public error serialization contract. Preserve the original error for trusted diagnostic handling and retain existing 4xx behavior.
+
 ## [0.0.72] - Unreleased
 
 ### 🛠️ Starter setup and safety

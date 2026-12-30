@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 import {
   BadRequestError,
   ForbiddenError,
+  InternalServerError,
   NotFoundError,
   UnauthorizedError,
   ValidationError,
@@ -196,6 +197,23 @@ describe('AbstractRouteHandler', () => {
     expect(fakeReply.send).toHaveBeenCalledWith({
       message: 'Forbidden',
     });
+  });
+
+  it('redacts typed internal error messages from the public reply', async () => {
+    const fakeRequest = createFakeFastifyRequest() as TestRequest;
+    const fakeReply = createFakeFastifyReply() as ExecuteReply;
+    const error = new InternalServerError({ message: 'synthetic-internal-detail' });
+
+    const handler = new (class extends TestRouteHandler {
+      override async handler(): Promise<{ id: number; name: string }> {
+        throw error;
+      }
+    })();
+
+    await expect(handler.execute(fakeRequest, fakeReply)).rejects.toBe(error);
+    expect(fakeReply.code).toHaveBeenCalledWith(500);
+    expect(fakeReply.send).toHaveBeenCalledWith({ message: 'Internal Server Error' });
+    expect(error.message).toBe('synthetic-internal-detail');
   });
 
   it('handles unknown errors with 500 status', async () => {
