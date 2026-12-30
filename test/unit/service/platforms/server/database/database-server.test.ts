@@ -1,3 +1,5 @@
+import { inspect } from 'node:util';
+
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const mockConnect = vi.fn();
@@ -58,7 +60,6 @@ describe('DatabaseServer', () => {
       expect((error as CustomError).metadata).toEqual({
         database: {
           vendor: DatabaseVendor.SEQUELIZE,
-          connectionUrl: undefined,
           connectionName: undefined,
         },
       });
@@ -100,6 +101,131 @@ describe('DatabaseServer', () => {
 
       await expect(server.configure()).rejects.toBeInstanceOf(CustomError);
       expect(mockDisconnect).toHaveBeenCalledOnce();
+    });
+
+    it('does not retain a connection URL or raw driver cause in startup diagnostics', async () => {
+      const username = 'synthetic-db-user';
+      const password = 'synthetic-db-password';
+      const url = `postgres://${username}:${password}@localhost/db`;
+      const driverError = Object.assign(
+        new Error(`dial failed for ${username}: ${password}`),
+        { code: 'ECONNREFUSED' },
+      );
+      mockConnect.mockRejectedValueOnce(driverError);
+
+      const server = new DatabaseServer('svc', [
+        { vendor: DatabaseVendor.SEQUELIZE, connection: { url, name: 'primary' } },
+      ]);
+
+      const error = await server.configure().catch((caught: unknown) => caught);
+      expect(error).toBeInstanceOf(CustomError);
+      const diagnosticError = error as CustomError;
+      expect(diagnosticError.metadata).toEqual({
+        database: { vendor: DatabaseVendor.SEQUELIZE, connectionName: 'primary' },
+      });
+      expect(diagnosticError.error).not.toBe(driverError);
+      expect(diagnosticError.error?.message).toContain('ECONNREFUSED');
+      for (const output of [
+        JSON.stringify(diagnosticError),
+        JSON.stringify(diagnosticError.toDiagnosticJSON()),
+        diagnosticError.toString(),
+        inspect(diagnosticError, { depth: null }),
+      ]) {
+        expect(output).not.toContain(url);
+        expect(output).not.toContain(username);
+        expect(output).not.toContain(password);
+      }
+      expect(mockDisconnect).toHaveBeenCalledOnce();
+    });
+
+    it('does not retain arbitrary nested adapter error content', async () => {
+      const marker = 'synthetic-private-connection-detail';
+      const adapterError = new CustomError({
+        message: marker,
+        reason: 'SQLite open failed',
+        metadata: { url: marker },
+        error: new Error(marker),
+        code: 500,
+      });
+      mockConnect.mockRejectedValueOnce(adapterError);
+      const server = new DatabaseServer('svc', [
+        { vendor: DatabaseVendor.SQLITE, connection: { url: marker, name: 'local' } },
+      ]);
+
+      const error = await server.configure().catch((caught: unknown) => caught);
+      expect(error).toBeInstanceOf(CustomError);
+      const diagnosticError = error as CustomError;
+      expect(diagnosticError.error?.message).toBe('SQLite open failed');
+      expect(JSON.stringify(diagnosticError.toDiagnosticJSON())).not.toContain(marker);
+      expect(diagnosticError.toString()).not.toContain(marker);
+      expect(inspect(diagnosticError, { depth: null })).not.toContain(marker);
+    });
+
+    it.each([
+      ['throwing prototype trap', () => new Proxy(new Error('private driver message'), {
+        getPrototypeOf: () => { throw new Error('synthetic-private-introspection'); },
+      })],
+      ['throwing reason getter', () => Object.defineProperty(
+        new CustomError({ message: 'private driver message' }), 'reason',
+        { get: () => { throw new Error('synthetic-private-introspection'); } },
+      )],
+      ['throwing code descriptor', () => new Proxy(new Error('private driver message'), {
+        getOwnPropertyDescriptor: () => { throw new Error('synthetic-private-introspection'); },
+      })],
+      ['throwing nested cause getter', () => Object.defineProperty(
+        new CustomError({ message: 'private driver message' }), 'error',
+        { get: () => { throw new Error('synthetic-private-introspection'); } },
+      )],
+    ])('fails closed for %s', async (_label, makeError) => {
+      mockConnect.mockRejectedValueOnce(makeError());
+      const server = new DatabaseServer('svc', [
+        { vendor: DatabaseVendor.SEQUELIZE, connection: { url: 'postgres://localhost/db' } },
+      ]);
+
+      const error = await server.configure().catch((caught: unknown) => caught);
+      expect(error).toBeInstanceOf(CustomError);
+      const diagnosticError = error as CustomError;
+      expect(diagnosticError.message).toBe('failed to configure database for service "svc"');
+      expect(diagnosticError.error?.message).toBe('database adapter setup failed');
+      expect(diagnosticError.toString()).not.toContain('synthetic-private-introspection');
+      expect(inspect(diagnosticError, { depth: null })).not.toContain('private driver message');
+      expect(mockDisconnect).toHaveBeenCalledOnce();
+    });
+
+    it('does not evaluate accessors for a custom error reason or cause', async () => {
+      const reasonGetter = vi.fn(() => 'SQLite open failed');
+      const causeGetter = vi.fn(() => new Error('synthetic-private-introspection'));
+      const driverError = Object.defineProperties(new CustomError({ message: 'private' }), {
+        reason: { get: reasonGetter },
+        error: { get: causeGetter },
+      });
+      mockConnect.mockRejectedValueOnce(driverError);
+      const server = new DatabaseServer('svc', [
+        { vendor: DatabaseVendor.SQLITE, connection: { url: ':memory:' } },
+      ]);
+      const error = await server.configure().catch((caught: unknown) => caught) as CustomError;
+      expect(error.error?.message).toBe('database adapter setup failed');
+      expect(reasonGetter).not.toHaveBeenCalled();
+      expect(causeGetter).not.toHaveBeenCalled();
+    });
+
+    it('does not execute a code getter or expose an unrecognized error code', async () => {
+      const codeGetter = vi.fn(() => { throw new Error('synthetic-private-introspection'); });
+      for (const driverError of [
+        Object.defineProperty(new Error('private driver message'), 'code', { get: codeGetter }),
+        Object.assign(new Error('private driver message'), { code: 'synthetic-private-code' }),
+        { reason: 'synthetic-private-reason', code: 'ECONNREFUSED' },
+      ]) {
+        mockConnect.mockRejectedValueOnce(driverError);
+        const server = new DatabaseServer('svc', [
+          { vendor: DatabaseVendor.SEQUELIZE, connection: { url: 'postgres://localhost/db' } },
+        ]);
+        const error = await server.configure().catch((caught: unknown) => caught) as CustomError;
+        expect(error.error?.message).toBe('database adapter setup failed');
+        expect(error.toString()).not.toContain('synthetic-private-');
+        expect(error.toString()).not.toContain('private driver message');
+      }
+      expect(codeGetter).not.toHaveBeenCalled();
     });
 
     it('releases earlier database adapters when a later connection fails', async () => {
