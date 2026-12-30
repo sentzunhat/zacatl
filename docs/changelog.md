@@ -2,6 +2,14 @@
 
 ---
 
+## [0.0.75] - Unreleased
+
+### CI verification
+
+- Make `release-check` the single full PR verification request, including stacked drafts. Run CVE and peer checks first, then unit/type/lint/build/consumer checks and npm dry-run, followed by all eight Docker smokes.
+- Remove duplicate component dispatch and weekly CVE triggers; one CI entry point handles manual verification, PRs, main and drift. Retire legacy label selection in this version without deleting historical repository labels. Re-evaluate current selection on label changes instead of emitting all-skipped suites.
+- Preserve the separate merge-only release/tag and actual package publication gates. No framework API or dependency resolution changes.
+
 ## [0.0.74] - Unreleased
 
 ### Security and database diagnostics

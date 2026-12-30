@@ -4,61 +4,55 @@ Zacatl uses a centralized CI orchestrator to gate development, testing, and rele
 
 ## Workflow Architecture
 
-**Single orchestrator** — `.github/workflows/ci.yml` is the only workflow responding to branch/PR events. It invokes reusable component workflows:
+**Single orchestrator:** `.github/workflows/ci.yml` owns PR, main push,
+weekly, and manual verification events. The four reusable components have only
+a `workflow_call` trigger.
 
-- `cve-scan.yml` — Production dependency CVE audit (`npm audit --omit=dev --audit-level=high`)
-- `peer-install-check.yml` — Verify peerDependencies can be installed and imported
-- `publish-dry.yml` — Full verification chain: tests, type check, lint, build, the optional-peer entry point check (`npm run check:optional-peers`), consumer smoke tests, and `npm publish --dry-run`; opt in on a PR with `publish-dry-run` or the combined `release-check` label
-- `docker-smoke.yml` — Build and smoke-test eight example jobs covering SQLite, PostgreSQL, and MongoDB; `release-check` runs these after publish verification, with up to six matrix jobs at once
-
-All component workflows are **`workflow_call`-only** with no direct `push`/`pull_request` triggers, eliminating duplicate runs on those events.
-
-**Deliberate exception**: `cve-scan.yml` also carries its own weekly `schedule` trigger (same cron as `ci.yml`'s). `workflow_call` invocations never register as a top-level run of the *called* file, so without this, `cve-scan.yml`'s own badge/run-history would freeze on stale history regardless of how often the check itself runs inside `ci.yml`. This means the Monday 03:17 UTC scan genuinely runs twice — once as `ci.yml`'s scheduled `cve` job, once as `cve-scan.yml`'s own direct trigger. Accepted tradeoff: one extra ~15s job per week for a CVE Scan badge that's actually live (see the root README's badge section).
+- `cve-scan.yml`: production dependency audit at HIGH severity.
+- `peer-install-check.yml`: install and import peers.
+- `publish-dry.yml`: unit tests, type checking, lint, build, optional peer
+  checks, packed consumer smokes, and `npm publish --dry-run`.
+- `docker-smoke.yml`: eight example builds and CRUD/SPA smokes across SQLite,
+  PostgreSQL, and MongoDB, with up to six parallel jobs.
 
 ## What Runs Where
 
-### Pull Request → dev or main
+| Event | CVE + peers | Full package dry-run | Eight Docker smokes | Publish |
+|---|---|---|---|---|
+| PR opened/reopened/synchronized, any base, including draft | Yes | Only with `release-check` | After dry success | No |
+| Add `release-check` | Yes | Yes | After dry success | No |
+| Other label added/removed | Yes | Only if `release-check` remains present | After dry success | No |
+| Remove `release-check` | Yes | No | No | No |
+| Push to feature/dev | No direct run | No | No | No |
+| Push to main, untagged version | Yes | Yes | After dry success | Separate merge-only gate |
+| Push to main, version already tagged | Yes | No | No | Existing recovery only |
+| Weekly schedule | Yes | No | No | No |
+| CI manual dispatch | Yes | Yes | After dry success | No |
 
-**Default:** CVE scan, peer install check (fast, ~5–10 min)  
-**Blocks merge:** cve or peers failure  
-**Optional:** Add `docker-smoke` to run only Docker smoke before merge,
-`publish-dry-run` to run only package verification and npm dry-run, or
-`release-check` to run both, with Docker smoke starting after package verification passes.
+### Pull requests, including stacked feature bases
 
-```
-  pull_request -> dev/main
-      ├─ [cve-scan]
-      ├─ [peer-install-check]
-      ├─ [publish-dry-run] ← 'publish-dry-run' or 'release-check'
-      ├─ [docker-smoke] ← 'docker-smoke' (standalone)
-      └─ [docker-smoke] ← also 'release-check', after publish-dry-run passes
-```
+For general review, CVE and peers are the default fast gates. Add only
+`release-check` for an actual release candidate. The pending-version check
+also verifies the routing-policy fixtures. CVE and peer success precede the
+full package verification, and the eight Docker jobs follow only after dry
+verification succeeds. A complete release-check contains all 12 successful
+jobs for the exact reviewed head; skipped, cancelled, stale or missing jobs
+are not equivalent to a full check.
 
-**Why not docker on all PRs?** Docker builds eight example jobs, up to six at once, and boots Postgres/Mongo containers (~15 min). Too expensive for routine PRs.
+Prior to 0.0.75, `publish-dry-run` and `docker-smoke` selected partial
+verification paths. Those labels remain on historical PRs during migration,
+but do not select full verification in the 0.0.75 workflow. Do not remove repository labels or
+change earlier drafts merely to migrate; retire them after the older stack
+has been reviewed and integrated. A new release candidate uses only
+`release-check`. The label is a request for verification, not approval,
+readiness or permission to publish.
 
-**When to add the docker-smoke label:**
-- Before merging to main if you changed dockerfile, examples, or deployment config
-- To run only Docker smoke before release
-- Anytime you want manual confidence — just add the label, wait ~20 min, then remove it
-
-**When to add the publish-dry-run label:**
-
-- Before merging a release candidate
-- After changing package metadata, exports, dependencies, or publish scripts
-- To verify the packed consumer fixtures and `npm publish --dry-run`
-
-**When to add the release-check label:**
-- To run both full package verification and Docker smoke on a PR
-- Docker smoke starts only after full package verification passes
-- The two legacy labels together also select both checks in that order
-
-Adding any of these opt-in labels emits a new `pull_request:labeled` event and starts a new
-orchestrator run, which supersedes the PR's in-flight run. Removing a label does
-not cancel an already-running job; it only prevents that label from selecting
-the next run. Any other label is ignored: its run gets a separate concurrency
-group (so it can't cancel the PR's real run) and every job skips. Opening a PR
-with labels already attached still fires one event per label; the superseded
-runs show as cancelled, and the last one runs the full selection.
+Every PR event checks the currently selected policy. A new event supersedes
+prior in-flight work for that PR. Adding or removing unrelated labels also
+rechecks the current selection, rather than creating an all-skipped suite
+that could obscure required check contexts. GitHub can emit more than one
+event when a PR opens with labels; superseded runs may be cancelled. Removing
+`release-check` returns to fast verification, not release readiness.
 
 ### Push to dev (after merge)
 
@@ -123,34 +117,17 @@ the publish-workflow dispatch if tag creation succeeded but the first dispatch a
 
 ### Weekly schedule
 
-**Drift detection** — Same as a plain PR run (cve, peers), no dry-run or docker. Two separate schedule
-triggers fire at the same cron: `ci.yml`'s own (running `cve` + `peers` as jobs) and
-`cve-scan.yml`'s standalone one (badge freshness — see the exception noted above). `peers` only
-runs once, via `ci.yml`.
-
-```
-  schedule (Monday 03:17 UTC)
-      ↓                              ↓
-    [cve-scan] (via ci.yml)     [cve-scan.yml] (standalone, badge only)
-      ↓
-  [peer-install-check]
-      ↓
-   Alerts on changes
-```
+Only CI schedules the Monday 03:17 UTC CVE and peer drift checks; the CVE
+component no longer runs separately. The README uses the CI status badge
+rather than a stale standalone CVE badge.
 
 ## Concurrency
 
-The orchestrator uses GitHub's concurrency group to supersede in-flight runs:
-
-```yaml
-concurrency:
-  group: ci-${{ github.event.pull_request.number || github.head_ref || github.ref_name }}
-  cancel-in-progress: true
-```
-
-Keying by PR number (falling back to branch) avoids cross-PR/fork collisions when two PRs
-happen to share a source branch name, while still superseding in-flight runs when you push
-again before the previous check finishes.
+Runs share a concurrency group keyed by event type and PR number (or ref for
+non-PR triggers), so newer work supersedes stale in-flight runs without
+cross-stack interference. Scheduled and manual verification cannot cancel
+a tag-eligible main push. No branch push duplicates a feature PR event; every
+label event re-evaluates the current selection rather than producing all-skipped checks.
 
 ## Release Gate
 
@@ -161,12 +138,15 @@ should-release:
   runs-on: ubuntu-latest
   outputs:
     pending: ${{ steps.check.outputs.pending }}
-  # Checks git tags for v<package.json version>; sets pending=false if it already exists
+    full: ${{ steps.check.outputs.full }}
+  # Policy uses event labels, dispatch, and pending version on main
 ```
 
-`dry` and `docker` only run when `needs.should-release.outputs.pending == 'true'` (in addition to
-being a push to main). After the CI workflow completes successfully, `release-tag.yml` is the
-merge-only release gate:
+On a main push, `full` is true only when the version is not already tagged.
+For a PR, the canonical label selects full verification; manual CI dispatch
+also selects it. `dry` requires fast gates to pass, and `docker` requires dry
+success. After successful CI on a main push, `release-tag.yml` is the merge-only
+release gate:
 
 ```yaml
 on:
@@ -226,9 +206,7 @@ Check which job failed:
 **`dry` failing with "Version X is already published to npm"** — this shouldn't happen anymore on a
 normal push to main; `should-release` is supposed to skip `dry` entirely once the current version is
 tagged. If you see it, either `should-release` mis-detected the tag (check `git fetch --tags` locally
-and confirm `v<version>` exists), or you triggered `publish-dry.yml` directly via manual dispatch
-(bypassing `should-release` — expected there, since a manual dry-run check on an already-published
-version is a legitimate thing to want to confirm).
+and confirm `v<version>` exists), or you requested a full manual CI check of an already-published version. Use an unreleased candidate.
 
 ### Release workflow fails after tag is pushed
 
@@ -244,20 +222,15 @@ The tag is already created and public. Manual recovery:
 
 ## Triggering Checks Manually
 
-All workflows support manual trigger via GitHub Actions:
-
-1. **GitHub UI:** Actions → [Workflow Name] → Run workflow → Choose branch
-2. **CLI:** `gh workflow run <workflow-file.yml> -r <branch>`
-
-### Manual docker-smoke
-
-Useful for testing on any branch without a PR:
+Use the sole verification entry point on an explicitly selected branch:
 
 ```bash
-gh workflow run docker-smoke.yml -r dev
+gh workflow run ci.yml -r <branch>
 ```
 
-The docker-smoke workflow will run immediately in the background (~20 min).
+The manual trigger runs full verification (including the npm dry-run);
+it does not publish or tag. Run it on an unreleased version. Do not dispatch
+individual components or the release workflow for PR review.
 
 ## Adding New Checks
 
@@ -270,7 +243,7 @@ To add a new check (e.g., security linting, license audit):
      name: New Check
      uses: ./.github/workflows/new-check.yml
    ```
-3. Update the `tag` job's `needs:` clause if this should gate the release.
+3. Wire the new gate into CI dependencies if required for release; the separate tag workflow requires successful CI.
 
 Example — adding a SPDX license audit:
 
@@ -294,8 +267,8 @@ license:
   name: License audit
   uses: ./.github/workflows/license-audit.yml
 
-tag:
-  needs: [cve, peers, dry, docker, license]  # Add to release gate if needed
+dry:
+  needs: [should-release, cve, peers, license]  # Gate full verification if needed
 ```
 
 ## Performance Notes
@@ -306,9 +279,9 @@ tag:
   - Build: ~3 min
   - Consumer smoke tests: ~5 min
   - Docker smoke tests (8 example jobs): ~15 min
-- **Weekly schedule:** Same as main (full drift detection)
+- **Weekly schedule:** CVE and peers only
 
-Docker smoke is the slowest step. If you need faster feedback on main, docker can be moved to a nightly schedule and dry-run kept on main. Contact the maintainers to discuss.
+Docker smoke is the slowest step. Keep it on pending-version main CI and on full release-check requests; performance tuning must not weaken the release gate.
 
 ## Rollback
 

@@ -26,6 +26,7 @@ Each row links to its plan file when one exists.
 
 | ID | Type | Title | Status | Detail | Updated | Next Action |
 | -- | ---- | ----- | ------ | ------ | ------- | ----------- |
+| `a67efedd-11d5-4ae3-8526-fbfa9826fe43` | tooling | Consolidate release-check workflow and stacked PR routing | in-progress | [plan](active/a67efedd-11d5-4ae3-8526-fbfa9826fe43/plan.md) | 2026-12-30 | Draft 0.0.75; confirm exact-head full hosted verification before owner review |
 | `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-18 | Review 0.0.70 branch verification; keep major migrations and consumer-owned SQL advisories separate |
 | `c875af4f-bf21-452e-a60d-cb1efa4c3d9f` | security | Replace npm publish token with GitHub Actions OIDC | plan-ready | [plan](active/c875af4f-bf21-452e-a60d-cb1efa4c3d9f/plan.md) | 2026-12-02 | Review and approve the trusted-publisher migration plan; implement and verify before npm's January 2027 cutoff |
 | `19965b11` | improvement | Design reusable modular ServiceConfig composition | in-progress | [plan](active/19965b11/plan.md) | 2026-10-22 | Keep the PR description aligned with the breaking DI path move; complete the three-config transitive Vitest smoke test |
