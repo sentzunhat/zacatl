@@ -26,6 +26,7 @@ Each row links to its plan file when one exists.
 
 | ID | Type | Title | Status | Detail | Updated | Next Action |
 | -- | ---- | ----- | ------ | ------ | ------- | ----------- |
+| `7b1bbcc0-f190-45a3-9a2f-219abb0b656c` | tooling | Restore focused CI label selection and fail-closed receipt | in-progress | [plan](active/7b1bbcc0-f190-45a3-9a2f-219abb0b656c/plan.md) | 2026-12-30 | Review draft 0.0.78 and exact-hosted selector checks before label migration |
 | `a67efedd-11d5-4ae3-8526-fbfa9826fe43` | tooling | Consolidate release-check workflow and stacked PR routing | in-progress | [plan](active/a67efedd-11d5-4ae3-8526-fbfa9826fe43/plan.md) | 2026-12-30 | Draft 0.0.75; confirm exact-head full hosted verification before owner review |
 | `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-22 | After the starter changes land, refresh out-of-date example locks in range; keep runtime versions and the TypeScript 7 investigation separate |
 | `c875af4f-bf21-452e-a60d-cb1efa4c3d9f` | security | Replace npm publish token with GitHub Actions OIDC | plan-ready | [plan](active/c875af4f-bf21-452e-a60d-cb1efa4c3d9f/plan.md) | 2026-12-02 | Review and approve the trusted-publisher migration plan; implement and verify before npm's January 2027 cutoff |
