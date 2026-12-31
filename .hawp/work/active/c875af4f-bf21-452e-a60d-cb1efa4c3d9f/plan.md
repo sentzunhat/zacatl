@@ -144,3 +144,26 @@ path succeeds without a publish token and provenance is verified.
 - GitHub Actions OIDC: https://docs.github.com/en/actions/reference/security/oidc
 - npm's 2026 granular-token direct-publish cutoff: January 2027; exact date
   not specified in [npm access-token policy](https://docs.npmjs.com/about-access-tokens/)
+
+## Reconciliation checkpoint — 2026-12-29
+
+Read-only evidence: public main v0.0.70 at
+`c01a91489543bd2f1f9fef32170f841f9fb7716a`,
+`.github/workflows/release.yml:119` still sets `NODE_AUTH_TOKEN` from
+`secrets.NPM_TOKEN`. No token contents, token type, account settings or
+actual trusted-publisher configuration were inspected.
+
+The newer [npm product-manager update of December 10, 2026](https://github.com/orgs/community/discussions/215216)
+reports a revised target of February 28, 2027 for the direct-publishing
+cutoff, while the older documentation still says January 2027.
+Record the discrepancy rather than treating the later date as a guaranteed
+extension; prioritize migration independently of framework releases and
+reconfirm the live policy before implementation. New trusted-publisher
+configuration needs a successful publish within two days for validation.
+Prepare the exact workflow/configuration and first approved publish together;
+the first successful publish remains an external release gate.
+
+Status stays plan-ready. No npm account change, credential access or
+revocation, workflow edit, app/config change, tag, approval, merge or
+release was performed. Existing schedule and historical checkpoint text
+above are retained as originally recorded.

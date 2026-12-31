@@ -27,7 +27,7 @@ Each row links to its plan file when one exists.
 | ID | Type | Title | Status | Detail | Updated | Next Action |
 | -- | ---- | ----- | ------ | ------ | ------- | ----------- |
 | `a67efedd-11d5-4ae3-8526-fbfa9826fe43` | tooling | Consolidate release-check workflow and stacked PR routing | in-progress | [plan](active/a67efedd-11d5-4ae3-8526-fbfa9826fe43/plan.md) | 2026-12-30 | Draft 0.0.75; confirm exact-head full hosted verification before owner review |
-| `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-18 | Review 0.0.70 branch verification; keep major migrations and consumer-owned SQL advisories separate |
+| `0b959aed` | infrastructure | Audit and refresh Zacatl dependencies after 0.0.64 | in-progress | [plan](active/0b959aed/plan.md) | 2026-12-22 | After the starter changes land, refresh out-of-date example locks in range; keep runtime versions and the TypeScript 7 investigation separate |
 | `c875af4f-bf21-452e-a60d-cb1efa4c3d9f` | security | Replace npm publish token with GitHub Actions OIDC | plan-ready | [plan](active/c875af4f-bf21-452e-a60d-cb1efa4c3d9f/plan.md) | 2026-12-02 | Review and approve the trusted-publisher migration plan; implement and verify before npm's January 2027 cutoff |
 | `19965b11` | improvement | Design reusable modular ServiceConfig composition | in-progress | [plan](active/19965b11/plan.md) | 2026-10-22 | Keep the PR description aligned with the breaking DI path move; complete the three-config transitive Vitest smoke test |
 | `0ab7e9b2` | improvement | Document real-world Zacatl Service composition lessons | in-progress | [plan](active/0ab7e9b2/plan.md) | 2026-10-22 | Website local 0.0.66 symlink and dev/API/HTML+JSON 404 checks pass; Mongo URI example corrected; update website dependency/lock after publication |
@@ -42,6 +42,9 @@ Each row links to its plan file when one exists.
 | `94ff341d-ea84-422c-a848-94e0636efd12` | task | Reconcile Zacatl marketing assets for review | in-progress | [plan](active/94ff341d-ea84-422c-a848-94e0636efd12/plan.md) | 2026-12-14 | Review PR #205 and resolve CI dependency findings; select and verify public host before release |
 | `04b3e320` | task | Audit documentation for current source layout and public module paths | in-progress | [plan](active/04b3e320/plan.md) | 2026-10-22 | Archive-index link, MongoDB URI example, and ESLint source map corrected; HAWP Markdown index verified; broader doc consistency review remains |
 | `b74c989a` | bug | Restore the publish dry-run lint gate after the Service alias migration | in-progress | [plan](active/b74c989a/plan.md) | 2026-10-22 | Local publish dry-run passes; verify the pushed-head CI run before closing |
+| `54a619c4-609e-44a9-b997-272a572db92b` | bug | Redact typed 500 errors at both REST adapters | in-progress | [plan](active/54a619c4-609e-44a9-b997-272a572db92b/plan.md) | 2026-12-30 | Recheck current exact-head CI and owner review of draft #237 |
+| `89233b23-ed4f-4d1b-8904-fce12798f153` | security | Remove database connection secrets from diagnostic failures | in-progress | [plan](active/89233b23-ed4f-4d1b-8904-fce12798f153/plan.md) | 2026-12-30 | Recheck current exact-head CI and owner review of draft #238 |
+| `7f2439c9-c6d4-4cdb-95c8-7c609f925a75` | improvement | Define and verify Fastify and Express route schema parity | plan-ready | [plan](active/7f2439c9-c6d4-4cdb-95c8-7c609f925a75/plan.md) | 2026-12-29 | Review required-header contract and parity tests |
 
 ## Blocked / Parked
 
@@ -52,6 +55,8 @@ Each row links to its plan file when one exists.
 | `FEAT-001` | feature | RequestContextHook with per-request AsyncLocalStorage | Parked; optional feature, not a v0.1.0 blocker. | [plan](parked/FEAT-001-REQUEST-CONTEXT-HOOK.md) | 2026-10-15 |
 | `ESLINT-010` | tooling | Upgrade ESLint from 9 to 10 | Parked pending compatible `eslint-plugin-import` support; re-check before resuming. | [plan](parked/ESLINT-010.md) | 2026-10-15 |
 | `e7a20d15` | milestone | v0.1.0 — bring CLI, desktop and server platforms to minimum support | Parked per owner direction; resume when the owner reprioritizes the v0.1.0 platform roadmap. | [plan](parked/e7a20d15-v0.1.0-milestone.md) | 2026-10-15 |
+| `cf483d70-9a71-4f09-940d-fb9e7a48357f` | investigation | Evaluate Node.js single-executable packaging for one Zacatl starter | Parked; optional distribution path, not a release gate. | [plan](parked/cf483d70-9a71-4f09-940d-fb9e7a48357f/plan.md) | 2026-12-22 |
+| `5af38a2c` | tooling | Investigate TypeScript 7 compatibility | Parked; the current lint toolchain excludes TypeScript 7 and the example configs need a compatibility pass. | [plan](parked/5af38a2c-typescript-7.md) | 2026-12-22 |
 
 ---
 
