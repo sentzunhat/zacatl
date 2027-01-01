@@ -359,7 +359,7 @@ import { singleton } from '@sentzunhat/zacatl/third-party/dependency-injection/t
 | `mongoose`  | ^9.0.0  | MongoDB/Mongoose repositories |
 | `sequelize` | ^6.0.0  | SQL database ORM              |
 | `sqlite3`   | ^6.0.1  | SQLite ecosystem support      |
-| `mongodb`   | ^7.2.0  | Native MongoDB driver support |
+| `mongodb`   | ^7.2.0 or ^8.0.0 | Native MongoDB driver support |
 | `pg`        | ^8.18.0 | PostgreSQL ecosystem support  |
 
 ### Development Tools
