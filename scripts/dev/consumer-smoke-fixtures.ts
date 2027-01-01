@@ -88,17 +88,44 @@ const fixtures: Fixture[] = [
   },
   {
     name: 'mongoose',
-    description: 'Mongoose/MongoDB consumer with explicit optional peers',
+    description: 'Mongoose with MongoDB 7 optional peer (existing consumers)',
     dependencies: {
       mongodb: '^7.2.0',
       mongoose: '^9.7.4',
     },
     expectedAuditClean: true,
     source: `
-      import { Schema } from '@sentzunhat/zacatl/third-party/databases/mongoose';
+      import { ObjectId } from 'mongodb';
+      import { Schema, Types } from '@sentzunhat/zacatl/third-party/databases/mongoose';
 
       const schema = new Schema({ message: { type: String, required: true } });
-      console.log(JSON.stringify({ paths: Object.keys(schema.paths).sort() }));
+      const nativeId = new ObjectId();
+      const mongooseId = new Types.ObjectId(nativeId.toHexString());
+      if (nativeId.toHexString() !== mongooseId.toHexString()) {
+        throw new Error('MongoDB and Mongoose string ID interoperability failed');
+      }
+      console.log(JSON.stringify({ paths: Object.keys(schema.paths).sort(), id: mongooseId.toHexString() }));
+    `,
+  },
+  {
+    name: 'mongoose-mongodb8',
+    description: 'Mongoose with MongoDB 8 optional peer (separate driver/BSON majors)',
+    dependencies: {
+      mongodb: '^8.0.0',
+      mongoose: '^9.7.4',
+    },
+    expectedAuditClean: true,
+    source: `
+      import { ObjectId } from 'mongodb';
+      import { Schema, Types } from '@sentzunhat/zacatl/third-party/databases/mongoose';
+
+      const schema = new Schema({ message: { type: String, required: true } });
+      const nativeId = new ObjectId();
+      const mongooseId = new Types.ObjectId(nativeId.toHexString());
+      if (nativeId.toHexString() !== mongooseId.toHexString()) {
+        throw new Error('MongoDB and Mongoose string ID interoperability failed');
+      }
+      console.log(JSON.stringify({ paths: Object.keys(schema.paths).sort(), id: mongooseId.toHexString() }));
     `,
   },
   {

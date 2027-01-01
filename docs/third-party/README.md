@@ -104,7 +104,7 @@ Zacatl uses these third-party versions:
 ### Optional Peer Dependencies (install based on adapter usage)
 
 - **mongoose**: ^9.7.4 (MongoDB adapter)
-- **mongodb**: ^7.2.0 (MongoDB driver)
+- **mongodb**: ^7.2.0 or ^8.0.0 (MongoDB driver; Mongoose manages its own driver). Do not pass BSON objects across driver major versions; use their string IDs.
 - **sequelize**: ^6.37.8 (SQL adapter)
 - **sqlite3**: ^6.0.1 (SQLite ecosystem support)
 - **pg**: ^8.22.0 (PostgreSQL ecosystem support)
